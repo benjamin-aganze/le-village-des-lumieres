@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 760 205" font-family="Arial,sans-serif">
+<title>Conditions de progression du Village</title><desc>Le sceau chez Mira ouvre les miroirs chez Éloi. Les miroirs ouvrent l’assemblage chez Alba. Après les trois quêtes, le Sapin donne accès au Studio et au Grand Atelier. La réussite au Pont débloque la famille Constellation.</desc>
+<rect width="760" height="205" fill="#f1ebdf" rx="8"/>
+<g fill="#254348"><rect x="18" y="15" width="215" height="58" rx="5"/><rect x="271" y="15" width="215" height="58" rx="5"/><rect x="524" y="15" width="218" height="58" rx="5"/></g>
+<g fill="#fff" text-anchor="middle"><g font-size="20" font-weight="bold"><text x="125" y="40">Poste de Mira</text><text x="378" y="40">Atelier d’Éloi</text><text x="633" y="40">Chalet d’Alba</text></g><g font-size="16"><text x="125" y="61">Sceller le souhait</text><text x="378" y="61">Guider le rayon</text><text x="633" y="61">Confier le cadeau</text></g></g>
+<g stroke="#735630" stroke-width="2.5" fill="none"><path d="M239 44h26m-8-7 8 7-8 7M493 44h24m-8-7 8 7-8 7"/></g>
+<g fill="#383b35" font-size="18"><text x="22" y="107" font-weight="bold">Trois quêtes accomplies</text><text x="285" y="107">Accès au Grand Sapin et aux rues de la Place</text>
+<text x="22" y="145" font-weight="bold">Sapin illuminé</text><text x="285" y="145">Ouverture du Studio et du Grand Atelier</text>
+<text x="22" y="183" font-weight="bold">Cinq étoiles reliées et confiées</text><text x="317" y="183">Famille Constellation ouverte à l’établi</text></g>
+<path d="M18 119h724M18 156h724" stroke="#d3c5b2"/></svg>
