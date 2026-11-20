@@ -1,0 +1,17 @@
+# Architecture du Village
+
+`site/index.html` est le point d’entrée. Le serveur de développement expose le contenu de `site/`. Les chemins relatifs, l’affichage mobile et l’ordre de chargement des bundles reprennent l’édition du 20 novembre 2026.
+
+| Sources | Responsabilité |
+|---|---|
+| `src/v2-integrated/activities.js`, `state.js`, `narrative.js` | Registre des activités, progression, migrations et choix narratifs |
+| `src/v2-integrated/experience.js`, `streets.js`, `bridge.js`, `adventure.js` | Déplacements, maisons, pont, jeux, Carnet et Galerie |
+| `src/v2-integrated/grand-atelier.js`, `gift-model.js`, `gift-renderer.js`, `gift-art.js` | Confection en cinq étapes, paramètres et dessin des sept familles |
+| `src/v2-integrated/studio.js`, `printed-cards.js`, `src/studio-model.js` | Brouillon de carte, cadrage et export |
+| `src/creative-brief.js`, `creative-engine.js`, `creative-studio.js`, `src/v2-integrated/creative-writing.js` | Catégories de création, propositions locales et contrat du transport optionnel |
+| `src/v2-integrated/audio.js`, `music-bed.js`, `memory-music.js`, `calendar.js` | Ambiances, activation par geste, WAV et calendrier |
+| `site/v2-integrated/reveil.js`, `atelier-objects.js`, CSS et médias du site | Introduction de session, objets en perspective, rendu final et crédits |
+
+Le script `src/v2-integrated/build-editorial.cjs` fixe l’ordre d’assemblage. Les fichiers autonomes servis directement se modifient dans `site/`. Les sources des bundles se modifient dans `src/`. Les dimensions des cadeaux et les réglages des cartes nourrissent les aperçus et les exports. Les médias du pont sont quatre films, aller et retour dans deux cadrages, issus d’une trajectoire de 16,83 m et 112 poses de caméra.
+
+La copie de présentation utilise le moteur local. La configuration privée du serveur de génération et les directives propres à l’hébergement restent dans l’exploitation du site officiel. Aucun flux GitHub Actions ni déploiement automatique n’accompagne cette distribution.

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<base href="/">
+  <meta charset="utf-8">
+  <meta name="author" content="Benjamin Aganze M.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a18">
+  <meta name="description" content="Le Village des Lumières, une aventure hivernale interactive de Benjamin Aganze M. Explorez trois maisons et rallumez la magie du village.">
+  <title>Le Village des Lumières — La nuit des fenêtres vivantes</title>
+  <link rel="icon" href="v2-integrated/assets/marque/favicon.png">
+  <link rel="apple-touch-icon" href="v2-integrated/assets/marque/apple-touch-icon.png">
+  <link rel="preload" as="image" media="(max-width:500px)" type="image/avif" imagesrcset="v2-integrated/assets/village-ouverture-540.avif 540w, v2-integrated/assets/village-ouverture-810.avif 810w, v2-integrated/assets/village-mobile.avif 900w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(500px < width <= 900px)" href="v2-integrated/assets/village-mobile.avif" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(width > 900px)" href="v2-integrated/assets/village-desktop.avif" fetchpriority="high">
+  <link rel="preload" href="v2-integrated/assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="v2-integrated/assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="v2-integrated/edition.css">
+
+  <link rel="stylesheet" href="v2-integrated/reveil.css">
+  <script defer src="v2-integrated/reveil.js"></script>
+  <script defer src="v2-integrated/village-core.js"></script>
+  <script defer src="v2-integrated/village-ateliers.js"></script>
+</head>
+<body>
+  <a href="#village" class="skip-link">Aller au village interactif</a>
+  <div class="app-shell">
+    <header class="site-header">
+      <a href="#accueil" class="brand" aria-label="Retour à l'accueil du Village des Lumières">
+        <picture class="village-signature"><source media="(max-width: 600px)" srcset="v2-integrated/assets/marque/lanterne.webp"><img src="v2-integrated/assets/marque/horizontal.webp" width="540" height="156" alt="Le Village des Lumières"></picture>
+        <span class="brand-title compact-name" aria-hidden="true">LE VILLAGE <small>DES LUMIÈRES</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="season-tag">ÉDITION HIVER 2026</span>
+        <button class="icon-button sound-button" id="sound-toggle" aria-label="Activer les sons" aria-pressed="false" title="Activer les sons">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="sound-slash" d="m16 9 5 6m0-6-5 6"/></svg>
+        </button>
+        <label class="volume-label">Volume <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.25"></label><button class="text-button" id="help-button">Comment jouer <span aria-hidden="true">↗</span></button><button type="button" id="explore-streets" class="text-button" hidden>Explorer les rues ↗</button><button id="open-journal" class="text-button">Carnet</button>
+      </div>
+    </header>
+
+    <main id="accueil">
+
+      <section class="world-controls" aria-label="Ambiance du village"><label for="theme-select">Ambiance <select id="theme-select"><option value="warm">Noël chaleureux</option><option value="aurora">Aurore boréale</option><option value="golden">Réveillon doré</option></select></label><p id="theme-welcome">Une fenêtre allumée, un chemin vers les autres.</p></section>
+      <section class="village-section" id="village" aria-labelledby="village-heading">
+        <div class="section-strap"><span class="small-line"></span><span id="village-heading">LE VILLAGE ENDORMI</span><span class="small-line"></span></div>
+        <div class="scene-frame" id="scene-frame">
+          <div class="photo-scene"><picture class="scene-opening"><source media="(max-width:500px)" srcset="v2-integrated/assets/village-ouverture-540.avif 540w, v2-integrated/assets/village-ouverture-810.avif 810w, v2-integrated/assets/village-mobile.avif 900w" sizes="100vw"><source media="(max-width:900px)" srcset="v2-integrated/assets/village-mobile.avif"><img src="v2-integrated/assets/village-desktop.avif" width="1672" height="941" fetchpriority="high" alt=""></picture><svg id="photo-village" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="light-soft"><feGaussianBlur stdDeviation="12"/></filter></defs><image id="photo-base" width="1672" height="941"/><g id="living-lights"></g><image id="photo-incoming" width="1672" height="941" opacity="0"/></svg></div><div class="photo-markers" aria-label="Repères du village"><button data-scene-action="wishes" aria-label="Entrer : Poste aux souhaits">1</button><button data-scene-action="snow" aria-label="Entrer : Atelier des flocons">2</button><button data-scene-action="gifts" aria-label="Entrer : Chalet des cadeaux">3</button><button data-scene-action="tree" aria-label="Entrer : Grand Sapin">✦</button></div>
+          <div class="scene-moonshine" aria-hidden="true"></div>
+          <svg class="village-art" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" aria-labelledby="scene-title scene-description" role="group">
+            <title id="scene-title">Un village enneigé sous les étoiles</title>
+            <desc id="scene-description">Trois maisons interactives entourent un grand sapin. Sélectionne une maison pour accomplir sa mission.</desc>
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#111c3b"/><stop offset=".66" stop-color="#24375d"/><stop offset="1" stop-color="#50617b"/></linearGradient>
+              <linearGradient id="snowGround" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4ebed"/><stop offset="1" stop-color="#95abc5"/></linearGradient>
+              <linearGradient id="houseBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8199a9"/><stop offset="1" stop-color="#3c5b73"/></linearGradient>
+              <linearGradient id="housePlum" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a6808e"/><stop offset="1" stop-color="#66546b"/></linearGradient>
+              <linearGradient id="houseGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#729b9e"/><stop offset="1" stop-color="#3a6167"/></linearGradient>
+              <linearGradient id="treeFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2a6965"/><stop offset="1" stop-color="#153d46"/></linearGradient>
+              <linearGradient id="pathFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c4ccdb"/><stop offset="1" stop-color="#a3b3c7"/></linearGradient>
+              <radialGradient id="starGlow"><stop stop-color="#fffad4" stop-opacity=".95"/><stop offset=".28" stop-color="#ffe19a" stop-opacity=".5"/><stop offset="1" stop-color="#ffe19a" stop-opacity="0"/></radialGradient>
+              <filter id="warmGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+              <filter id="treeGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="22"/></filter>
+            </defs>
+            <!-- Ciel et montagnes -->
+            <rect width="1200" height="620" fill="url(#sky)"/>
+            <path d="M-40 195 C170 110 240 245 420 150 S750 140 855 126 S1070 205 1240 100" stroke="#88afb2" stroke-opacity=".10" stroke-width="84" fill="none" class="aurora"/>
+            <circle cx="918" cy="88" r="78" fill="url(#starGlow)" opacity=".7"/>
+            <circle cx="918" cy="88" r="29" fill="#e9e8d4"/>
+            <circle cx="909" cy="81" r="27" fill="#f6f2df" opacity=".75"/>
+            <g class="sky-stars" fill="#f5ebd4">
+              <circle cx="50" cy="83" r="2"/><circle cx="148" cy="133" r="2.1"/><circle cx="237" cy="63" r="1.4"/><circle cx="334" cy="103" r="2"/><circle cx="464" cy="62" r="1.8"/><circle cx="526" cy="116" r="2"/><circle cx="608" cy="43" r="1.3"/><circle cx="720" cy="104" r="2.2"/><circle cx="785" cy="53" r="1.5"/><circle cx="1025" cy="142" r="1.6"/><circle cx="1097" cy="53" r="2"/><circle cx="1146" cy="175" r="1.5"/>
+              <path d="m385 58 0 14m-7-7h14M1042 80v14m-7-7h14M190 165v12m-6-6h12" fill="none" stroke="#d9d3ca" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <path d="M0 374 93 313 147 335 256 231 365 347 435 292 516 354 628 233 751 364 837 286 933 337 1063 245 1200 335V620H0" fill="#384c68" opacity=".8"/>
+            <path d="M0 402 112 344 178 381 312 278 397 366 485 335 577 393 709 290 822 390 933 333 1040 362 1131 292 1200 337V620H0" fill="#536982"/>
+            <path d="m252 235 42 47-20-8-22 14-22-17ZM626 236l36 45-30-12-31 24ZM1061 247l40 43-28-10-25 16Z" fill="#c5d3dd" opacity=".72"/>
+            <!-- Lointaine forêt -->
+            <g fill="#294b56" opacity=".72">
+              <path d="m6 386-25 65h50ZM44 361l-30 85h60ZM101 367l-28 76h56ZM180 375l-24 62h48ZM251 364l-27 74h54ZM326 367l-30 84h60ZM716 372l-28 80h56ZM792 366l-30 87h60ZM844 380l-25 70h50ZM1138 370l-30 84h60ZM1196 356l-34 103h68Z"/>
+            </g>
+            <path d="M0 436 Q169 385 334 428T681 426T1200 416V620H0Z" fill="#a9becb"/>
+            <path d="M0 474 Q220 440 394 484T816 474T1200 459V620H0Z" fill="url(#snowGround)"/>
+            <path d="M567 488 C575 530 528 562 470 620 H755 C728 570 720 540 744 492" fill="url(#pathFill)" opacity=".72"/>
+            <g fill="#f9f4e7" opacity=".65"><ellipse cx="126" cy="518" rx="46" ry="4"/><ellipse cx="478" cy="538" rx="51" ry="4"/><ellipse cx="985" cy="528" rx="66" ry="5"/><ellipse cx="655" cy="568" rx="23" ry="2"/></g>
+            <!-- Petits sapins décoratifs -->
+            <g class="background-pines" fill="#25565b">
+              <path d="M55 473v-72l-25 45h9l-17 27ZM68 468v-88l-32 55h11l-23 33ZM359 463v-71l-24 45h8l-16 26ZM384 469v-87l-30 57h11l-20 30ZM840 468v-84l-26 52h9l-19 32ZM1144 468v-104l-32 60h10l-23 44Z"/>
+            </g>
+            <g stroke="#e5ebeb" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="m36 448 28-2M43 430l19-2m287 17 22-1m464-8 22 2m280-7 22 3"/></g>
+            <!-- Maison 1 : la poste -->
+            <g id="house-wishes" class="building interactive-building" tabindex="0" role="button" aria-label="Ouvrir la Poste aux souhaits">
+              <ellipse cx="221" cy="511" rx="139" ry="13" fill="#455a76" opacity=".22"/>
+              <rect x="130" y="322" width="185" height="174" rx="4" fill="url(#housePlum)" stroke="#35475c" stroke-width="4"/>
+              <rect x="288" y="266" width="22" height="64" fill="#605569"/><path d="m282 266 17-15 18 15" fill="#e2e5ec"/>
+              <path d="m101 333 119-116 123 116-23 12-101-93-100 92Z" fill="#503d57"/>
+              <path d="M99 319Q148 275 218 208Q287 279 346 321L335 329Q276 283 218 234Q159 282 113 329Z" fill="#eff2ed"/>
+              <path d="M110 322q23-10 43-3 23-8 46-2 19-9 42-1 21-9 45 1 24-7 52 6" stroke="#cfdde3" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <rect x="155" y="366" width="49" height="55" rx="3" fill="#ffd68a" opacity=".2" class="window-halo wishes-halo" filter="url(#warmGlow)"/>
+              <rect x="155" y="366" width="49" height="55" rx="3" fill="#f2c878" class="window wishes-window" stroke="#f7e7cc" stroke-width="5"/>
+              <path d="M179 367v54m-24-27h49" stroke="#8b676f" stroke-width="4"/>
+              <rect x="244" y="366" width="49" height="55" rx="3" fill="#ffd68a" opacity=".2" class="window-halo wishes-halo" filter="url(#warmGlow)"/>
+              <rect x="244" y="366" width="49" height="55" rx="3" fill="#e7be74" class="window wishes-window" stroke="#f4e4c8" stroke-width="5"/>
+              <path d="M268 367v54m-24-27h49" stroke="#8b676f" stroke-width="4"/>
+              <rect x="205" y="438" width="43" height="58" rx="4" fill="#524e67" stroke="#f0d6b6" stroke-width="3"/><circle cx="238" cy="469" r="3" fill="#f7d987"/>
+              <rect x="194" y="321" width="56" height="23" rx="5" fill="#e7d3b5" stroke="#715c68" stroke-width="3"/><text x="222" y="337" text-anchor="middle" font-size="13" font-family="sans-serif" font-weight="800" letter-spacing="1.2" fill="#55465f">POSTE</text>
+              <path d="M128 499q48-14 94-4 55-13 96 0" stroke="#f9f8f0" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <circle cx="217" cy="264" r="10" fill="#d0b0b9"/><path d="M215 260h6m-3-3v11" stroke="#fff7e8" stroke-width="2"/>
+              <g class="done-emblem" data-emblem="wishes"><circle cx="320" cy="282" r="19" fill="#f3d58e"/><path d="m311 282 7 7 13-15" fill="none" stroke="#314e50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </g>
+            <!-- Maison 2 : atelier de neige -->
+            <g id="house-snow" class="building interactive-building" tabindex="0" role="button" aria-label="Ouvrir l'Atelier des flocons">
+              <ellipse cx="478" cy="514" rx="128" ry="12" fill="#455a76" opacity=".22"/>
+              <rect x="398" y="321" width="173" height="182" fill="url(#houseBlue)" stroke="#3f546a" stroke-width="4"/>
+              <path d="m367 336 110-126 118 126-24 10-94-101-86 101Z" fill="#43556a"/>
+              <path d="M362 323Q407 280 476 205Q548 280 598 325L583 332Q528 281 477 230Q422 284 379 332Z" fill="#e9f0f1"/>
+              <path d="M369 331q24-8 43-1 18-8 40-3 27-6 49 2 25-9 49 1 22-5 38 2" stroke="#d2e0e9" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <circle cx="480" cy="284" r="25" fill="#f5d898" opacity=".5" class="window-halo snow-halo" filter="url(#warmGlow)"/>
+              <circle cx="480" cy="284" r="25" fill="#f1dbac" stroke="#e8edf0" stroke-width="6" class="window snow-window"/>
+              <path d="M480 262v44m-22-22h44" stroke="#7e9bad" stroke-width="4"/>
+              <rect x="417" y="360" width="44" height="66" rx="4" fill="#e3bc84" class="window snow-window" stroke="#ecf3f0" stroke-width="5"/><path d="M439 362v63m-20-31h40" stroke="#70869b" stroke-width="4"/>
+              <rect x="506" y="360" width="44" height="66" rx="4" fill="#e3bc84" class="window snow-window" stroke="#ecf3f0" stroke-width="5"/><path d="M528 362v63m-20-31h40" stroke="#70869b" stroke-width="4"/>
+              <rect x="461" y="435" width="39" height="65" rx="3" fill="#37546d" stroke="#e8ded5" stroke-width="3"/><circle cx="491" cy="471" r="3" fill="#ead38e"/>
+              <path d="M391 502q38-10 74-5 55-9 105 4" stroke="#f9f8f0" stroke-width="13" fill="none" stroke-linecap="round"/>
+              <path d="m468 206 10-14 12 14" fill="#fff3df"/>
+              <g class="done-emblem" data-emblem="snow"><circle cx="565" cy="279" r="19" fill="#f3d58e"/><path d="m556 279 7 7 13-15" fill="none" stroke="#314e50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </g>
+            <!-- Grand sapin -->
+            <g id="world-tree" class="interactive-building world-tree" tabindex="0" role="button" aria-label="Voir le grand sapin, encore endormi">
+              <ellipse cx="739" cy="510" rx="110" ry="15" fill="#2d4359" opacity=".27"/>
+              <ellipse cx="739" cy="338" rx="103" ry="155" fill="#f6d388" opacity="0" class="tree-aura" filter="url(#treeGlow)"/>
+              <rect x="727" y="452" width="25" height="69" rx="3" fill="#74544b"/>
+              <path d="m737 167-62 127h26l-55 99h35l-57 91q104 20 221 0l-57-91h35l-55-99h26Z" fill="url(#treeFill)" stroke="#2f615e" stroke-width="5"/>
+              <path d="m737 175-44 114h25l-40 102h29l-44 84" stroke="#76a5a0" stroke-opacity=".35" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="m737 167-62 127h26l-55 99h35l-57 91 26 3 40-89-7-12 45-97-6-15Z" fill="#123d47" opacity=".28"/>
+              <path d="M692 288q51 36 100 0M659 384q83 57 161 0M639 458q100 66 203 0" stroke="#d3c99d" stroke-width="4" stroke-dasharray="3 10" opacity=".5" fill="none" stroke-linecap="round"/>
+              <g class="tree-ornaments"><circle cx="723" cy="284" r="7"/><circle cx="757" cy="311" r="7"/><circle cx="685" cy="374" r="7"/><circle cx="790" cy="371" r="7"/><circle cx="724" cy="409" r="7"/><circle cx="770" cy="445" r="7"/><circle cx="665" cy="463" r="7"/><circle cx="822" cy="465" r="7"/></g>
+              <path class="tree-star" d="m738 148 8 18 19 3-14 14 3 20-16-10-17 10 3-20-14-14 20-3Z" fill="#c0ad84" stroke="#e4ce9c" stroke-width="2"/>
+              <circle cx="739" cy="175" r="46" class="tree-star-halo" fill="url(#starGlow)"/>
+              <g class="done-emblem" data-emblem="tree"><circle cx="835" cy="253" r="18" fill="#f3d58e"/><path d="m827 253 6 6 10-12" fill="none" stroke="#314e50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </g>
+            <!-- Maison 3 : cadeaux -->
+            <g id="house-gifts" class="building interactive-building" tabindex="0" role="button" aria-label="Ouvrir le Chalet des cadeaux">
+              <ellipse cx="1014" cy="519" rx="130" ry="13" fill="#455a76" opacity=".22"/>
+              <rect x="923" y="327" width="192" height="182" rx="3" fill="url(#houseGreen)" stroke="#34545e" stroke-width="4"/>
+              <rect x="1084" y="254" width="21" height="83" fill="#51777b"/><path d="m1078 254 16-12 18 12" fill="#e7ebea"/>
+              <path d="m889 336 129-119 131 119-20 15-110-103-110 103Z" fill="#38565f"/>
+              <path d="M887 323Q952 260 1018 211Q1082 269 1151 326L1137 337Q1079 289 1018 238Q959 286 902 338Z" fill="#eaf0eb"/>
+              <path d="M898 332q25-10 44-5 25-10 49-4 23-8 46-2 32-5 58 4 25-6 45 6" stroke="#d8e3e3" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <rect x="941" y="364" width="48" height="65" rx="3" fill="#e6bf80" class="window gifts-window" stroke="#f3e9d7" stroke-width="5"/><path d="M965 365v64m-24-32h48" stroke="#7c8a78" stroke-width="4"/>
+              <rect x="1051" y="364" width="48" height="65" rx="3" fill="#e6bf80" class="window gifts-window" stroke="#f3e9d7" stroke-width="5"/><path d="M1075 365v64m-24-32h48" stroke="#7c8a78" stroke-width="4"/>
+              <rect x="992" y="444" width="45" height="64" rx="4" fill="#37585b" stroke="#e6dfd0" stroke-width="3"/><circle cx="1028" cy="475" r="3" fill="#e7cb7e"/>
+              <rect x="985" y="312" width="65" height="22" rx="5" fill="#ead8ab" stroke="#4a6669" stroke-width="3"/><text x="1017" y="327" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="800" letter-spacing=".8" fill="#4c6462">CADEAUX</text>
+              <rect x="1102" y="476" width="27" height="30" rx="2" fill="#b87d7e"/><path d="M1115 476v30m-13-16h27" stroke="#e9d5a8" stroke-width="4"/>
+              <path d="M921 509q43-11 98-5 50-10 100 5" stroke="#f9f8f0" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <g class="done-emblem" data-emblem="gifts"><circle cx="1123" cy="289" r="19" fill="#f3d58e"/><path d="m1114 289 7 7 13-15" fill="none" stroke="#314e50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </g>
+            <!-- Détails au premier plan -->
+            <g fill="#f3f5f2" opacity=".88"><ellipse cx="62" cy="570" rx="4" ry="2"/><ellipse cx="274" cy="556" rx="7" ry="3"/><ellipse cx="388" cy="586" rx="5" ry="2"/><ellipse cx="869" cy="555" rx="5" ry="3"/><ellipse cx="1173" cy="574" rx="7" ry="3"/><ellipse cx="800" cy="590" rx="3" ry="2"/></g>
+            <g class="lamp"><rect x="611" y="476" width="5" height="56" fill="#50616b"/><path d="m602 472 12-21 12 21Z" fill="#4b5964"/><rect x="606" y="473" width="17" height="19" fill="#f1d79d" opacity=".9"/><circle cx="614" cy="483" r="24" fill="#ffd78c" opacity=".24" filter="url(#warmGlow)"/></g>
+          </svg>
+          <canvas id="snow-canvas" aria-hidden="true"></canvas>
+          <div class="scene-overlay" aria-hidden="true"></div>
+          <div class="location-chip chip-wishes" aria-hidden="true"><span class="chip-symbol">✉</span> La Poste aux souhaits <span class="chip-arrow">↗</span></div>
+          <div class="location-chip chip-snow" aria-hidden="true"><span class="chip-symbol">❄</span> L'Atelier des flocons <span class="chip-arrow">↗</span></div>
+          <div class="location-chip chip-tree" aria-hidden="true"><span class="chip-symbol">✦</span> Le Grand Sapin <span class="chip-arrow">↗</span></div>
+          <div class="location-chip chip-gifts" aria-hidden="true"><span class="chip-symbol">🎁</span> Le Chalet des cadeaux <span class="chip-arrow">↗</span></div>
+          <div class="scene-finale" id="scene-finale" role="status" aria-live="polite"><span>✧</span> La magie est revenue au village ! <span>✧</span></div>
+        </div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span> UNE AVENTURE AU CŒUR DE L'HIVER</div>
+          <h1 id="hero-title"><span><b>La nuit des</b></span><span><em>Lumières.</em></span></h1>
+          <p id="hero-description">Une quête relie les trois maisons. Dans chacune, des découvertes différentes nourriront vos cadeaux.</p>
+          <button type="button" id="hero-action" class="primary-link">Commencer l’aventure ↗</button>
+        </div>
+        <div class="progress-panel" aria-live="polite" aria-atomic="true">
+          <span class="progress-kicker">TA QUÊTE</span>
+          <div class="progress-line"><strong id="progress-number">00</strong><span>/ 03</span></div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-label="Éclats de lumière retrouvés" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-caption" id="progress-caption">Les trois éclats t'attendent.</div>
+          <div class="progress-stars" aria-hidden="true"><span data-star="wishes">✦</span><span data-star="snow">✦</span><span data-star="gifts">✦</span></div>
+        </div>
+      </section>
+        <div class="finale-tools" id="finale-tools" hidden><button class="dialog-secondary" id="show-tree">Voir le Grand Sapin</button><button class="dialog-secondary" id="meet-santa">Rencontrer le Père Noël</button><button class="dialog-primary" id="open-studio">Écrire au Studio des souhaits</button><button id="open-souvenirs" class="dialog-secondary">Galerie des souvenirs</button></div>
+        <div class="scene-destinations" aria-label="Lieux du village"><button data-chapter="wishes" class="spot spot-wishes">1 · Poste aux souhaits</button><button data-chapter="snow" class="spot spot-snow">2 · Atelier des flocons</button><button data-chapter="gifts" class="spot spot-gifts">3 · Chalet des cadeaux</button><button data-chapter="tree" class="spot spot-tree">✦ Grand Sapin</button></div>
+        <details class="camera-disclosure"><summary>Explorer le village sans entrer</summary><div class="camera-controls" aria-label="Cadrage du village"><span>Explorer sans entrer :</span><button data-camera="wishes">Poste</button><button data-camera="snow">Atelier</button><button data-camera="gifts">Chalet</button><button data-camera="tree">Sapin</button><button data-camera="overview">Vue d’ensemble</button></div>
+        </details>
+        <p id="scene-media-status" role="status" hidden></p>
+        <div class="scene-legend"><span><span class="legend-dot"></span> Sélectionne une maison pour entrer</span><span>Trois maisons. Trois éclats. Une grande surprise.</span></div>
+      </section>
+      <section class="countdown" aria-label="Compte à rebours du Nouvel An"><span>Vers le 1er janvier <span id="countdown-year"></span></span><div id="countdown-values" role="timer" aria-live="off"></div></section>
+      <footer class="story-footer" aria-label="Informations sur l'aventure"><p class="creator-credit">Une création originale de <strong>Benjamin Aganze M.</strong></p><a class="credits-link" href="v2-integrated/credits.html">Crédits et à propos</a><button id="reset-button" class="reset-button">Recommencer l'aventure ↺</button></footer>
+    </main>
+  </div>
+
+  <dialog id="mission-dialog" class="story-dialog" aria-labelledby="mission-title">
+    <button class="dialog-close" id="mission-close" aria-label="Fermer">×</button>
+    <div id="mission-content"></div>
+  </dialog>
+  <dialog id="help-dialog" class="story-dialog help-dialog" aria-labelledby="help-title">
+    <button class="dialog-close" id="help-close" aria-label="Fermer">×</button>
+    <span class="dialog-eyebrow">PETIT GUIDE</span>
+    <h2 id="help-title">La magie est entre tes mains.</h2>
+    <p>Oriente les trois anneaux à la Poste, guide le faisceau de l’Atelier, puis assemble ton cadeau au Chalet. Tes choix se retrouveront dans la finale et le Studio.</p>
+    <p>Quand tu as trouvé les trois éclats, clique sur le grand sapin : une surprise t'attend.</p>
+    <div class="help-icons" aria-hidden="true"><span>✉</span><span>❄</span><span>🎁</span><span>✦</span></div>
+    <button class="dialog-primary" id="help-go">C'est parti ! <span aria-hidden="true">↗</span></button>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

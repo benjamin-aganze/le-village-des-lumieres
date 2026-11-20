@@ -1,0 +1,13 @@
+#seasonal-snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.snow-controls{margin:3px clamp(18px,3.8vw,55px);font-size:12px;color:var(--soft)}
+.snow-controls summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--gold)}
+.snow-controls label{display:flex;align-items:center;gap:12px}.snow-controls select{min-height:44px;background:#10203a;color:var(--ink);border:1px solid #7c90ab;border-radius:4px;padding:8px}
+.snow-controls p{max-width:600px;margin:8px 0}.snow-controls select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.christmas-teaser{margin:12px 0}.christmas-teaser summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--gold);font-size:13px}
+.story-variation{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}.story-variation p{font-style:italic}
+.christmas-day .scene-frame{box-shadow:0 0 55px #e3b9782b}.christmas-preparing .scene-frame{border-color:#c7ac74}
+@media(prefers-reduced-motion:reduce){#seasonal-snow{display:none}}
+
+.snow-controls summary,.christmas-teaser summary { color:var(--premium-light); }
+.snow-controls select { border-color:#ffffff26; background:#171a23; border-radius:var(--radius-sm); padding:11px 15px; color:var(--premium-ivory); }
+.story-variation { border-color:var(--edge-glass); }

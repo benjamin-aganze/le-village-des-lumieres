@@ -1,0 +1,17 @@
+.reveil-voile {
+  position:fixed; inset:0; z-index:999; pointer-events:none; display:grid; place-items:center;
+  background:rgba(12,24,39,.76); animation:reveil-voile 1.95s both;
+}
+.reveil-lampe { position:relative; width:clamp(108px,17vw,172px); aspect-ratio:1; }
+.reveil-lampe img { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.reveil-lampe img:first-child { filter:brightness(.29) saturate(.58); }
+.reveil-verre { animation:reveil-laiton 1.48s ease both; }
+.reveil-lampe::after {
+  content:""; position:absolute; inset:27% 27% 26%; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 67%,rgba(255,211,130,.52),rgba(246,180,83,.12) 37%,transparent 68%);
+  animation:reveil-flamme 1.32s ease-out both;
+}
+@keyframes reveil-flamme { 0%,13%{opacity:0;transform:scale(.23)} 60%{opacity:1} 100%{opacity:.45;transform:scale(1)} }
+@keyframes reveil-laiton { 0%,18%{opacity:0} 75%{opacity:.9} 100%{opacity:1} }
+@keyframes reveil-voile { 0%,68%{opacity:1} 100%{opacity:0} }
+@media(prefers-reduced-motion:reduce){.reveil-voile{display:none}}

@@ -1,0 +1,160 @@
+/* Lot C. Every position on the table is relative to the photographic frame. */
+#grand-atelier,#studio-dialog:has(.bench-stage),#gift-inspect {
+  --desk-ground:#251f1a; --desk-rule:#5f5142; --desk-paper:#ede2ca;
+  --desk-ink:#302d23; --desk-wine:#662f37; --desk-light:#f3e9d8;
+  font-family:var(--village-read); color:var(--desk-light); background:var(--desk-ground);
+}
+#grand-atelier { overflow:auto; overscroll-behavior:contain }
+#grand-atelier .atelier-toolbar { position:static; height:auto; min-height:54px; background:#211d19; padding:4px clamp(12px,3vw,45px); border-bottom:1px solid var(--desk-rule) }
+#grand-atelier .atelier-toolbar>span { display:block; font-size:11px; letter-spacing:.15em; color:#e4d5b8 }
+#grand-atelier .atelier-toolbar button { color:var(--desk-light); border-radius:2px }
+#grand-atelier .atelier-workbench { display:grid; grid-template-columns:minmax(0,1.95fr) minmax(315px,1fr); gap:0; align-items:start; height:auto; min-height:calc(100svh - 54px); overflow:visible; padding:0; background:var(--desk-ground) }
+#grand-atelier .atelier-preview { position:sticky; top:0; inset-inline:auto; width:100%; height:auto; min-height:0; margin:0; padding:0; display:block; perspective:none; background:none; border:0; box-shadow:none; overflow:visible }
+#grand-atelier .atelier-preview::before,#grand-atelier .atelier-preview::after { content:none }
+.bench-stage { position:relative; isolation:isolate; width:100%; aspect-ratio:16/9; overflow:hidden; background:#3d2c1b; container-type:inline-size }
+.bench-stage>picture,#grand-atelier .bench-stage .atelier-room { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none }
+.bench-stage>picture>img,#grand-atelier .bench-stage .atelier-room img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; opacity:1 }
+#grand-atelier .atelier-room::after { content:none }
+.bench-print { position:absolute; left:55%; top:80%; width:26%; height:31%; display:grid; place-items:center; transform:translate(-50%,-50%) perspective(47cqw) rotateX(53deg) rotateZ(-10deg) skewX(-5deg); transform-style:preserve-3d }
+#grand-atelier .bench-print canvas,#studio-dialog .bench-print canvas { display:block; object-fit:contain; border:0; border-radius:0; width:auto; height:auto; max-width:100%; max-height:100%; min-width:0; min-height:0; margin:0; transform:none; filter:sepia(.12) brightness(.91); box-shadow:0 1px #d0b48d,1px 2px 1px #40230ee8,3px 4px 4px #43250c8c; animation:none }
+#grand-atelier[data-workshop-family=letter] .bench-print { width:29%; height:40%; transform:translate(-50%,-50%) perspective(47cqw) rotateX(56deg) rotateZ(-8deg) skewX(-7deg) }
+#grand-atelier[data-workshop-family=constellation] .bench-print { transform:translate(-50%,-50%) perspective(47cqw) rotateX(50deg) rotateZ(-16deg) }
+#grand-atelier[data-workshop-family=musical-memory] .bench-print { width:33%; height:38% }
+.bench-lantern { position:absolute; height:39%; width:auto; left:53%; bottom:14%; transform:translateX(-50%); filter:brightness(.89) saturate(.9) drop-shadow(2px 2px 1px #40220ab2); z-index:2 }
+.has-lantern::before { content:""; position:absolute; left:43%; bottom:13%; width:20%; height:3.5%; transform:rotate(-6deg); background:radial-gradient(ellipse,#3a1d0ce3 12%,#522e1670 47%,transparent 73%) }
+#grand-atelier .has-lantern .bench-print { left:66%; top:83%; width:13%; height:16%; transform:translate(-50%,-50%) perspective(47cqw) rotateX(54deg) rotateZ(6deg) }
+#grand-atelier .bench-caption { padding:clamp(18px,3vw,46px); display:grid; gap:18px; border-top:1px solid #66533e }
+#grand-atelier .atelier-companion { position:static; width:auto; max-width:650px; padding:0; background:none; border:0; border-radius:0; box-shadow:none }
+#grand-atelier .atelier-companion::before { content:"Le Père Noël"; display:block; position:static; color:#d9c5a4; font:500 12px/1.5 var(--village-read); letter-spacing:.04em; margin-bottom:6px }
+#grand-atelier .atelier-companion p { color:var(--desk-light); font:italic 400 clamp(21px,2.1vw,34px)/1.22 var(--village-display) }
+#grand-atelier .bench-gestures { display:flex; flex-wrap:wrap; align-items:start; gap:6px 16px }
+#grand-atelier .bench-gestures>* { position:static; inset:auto; width:auto; max-width:100%; max-height:none; min-height:44px; margin:0; padding:0; color:var(--desk-light); background:none; border:0; box-shadow:none; border-radius:0; font:500 13px/1.5 var(--village-read) }
+#grand-atelier .bench-gestures button,#grand-atelier .bench-gestures summary { text-decoration:underline; text-underline-offset:5px; min-height:44px; display:flex; align-items:center }
+#grand-atelier .bench-gestures details[open] { flex-basis:100% }
+#grand-atelier #atelier-summary { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--desk-light) }
+#grand-atelier .atelier-controls { position:static; width:auto; max-height:none; min-height:calc(100svh - 54px); min-width:0; padding:clamp(20px,2.6vw,44px); margin:0; overflow:visible; color:var(--desk-ink); background:var(--desk-paper); border:0; border-radius:0; box-shadow:inset 1px 0 #e6cfac }
+#grand-atelier .mission-eyebrow { color:#624f3d; font:600 11px/1.5 var(--village-read); letter-spacing:.1em }
+#grand-atelier #atelier-title { margin:9px 0 18px; font:400 clamp(35px,3.3vw,59px)/1.01 var(--village-display); color:var(--desk-ink); letter-spacing:-.025em }
+#grand-atelier .atelier-controls nav { grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin:0 0 18px; border-bottom:1px solid #a99b80 }
+#grand-atelier .atelier-controls nav button { min-height:46px; border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; color:#554a39; font:500 12px/1.35 var(--village-read); padding:3px }
+#grand-atelier .atelier-controls nav button[aria-current] { color:var(--desk-wine); border-bottom-color:var(--desk-wine); font-weight:700 }
+#grand-atelier .gift-families { gap:0 }
+#grand-atelier .gift-families button { position:relative; display:grid; gap:2px; width:100%; min-height:55px; padding:9px 24px 9px 8px; text-align:left; border:0; border-bottom:1px solid #bbae93; border-radius:0; color:var(--desk-ink); background:none; box-shadow:none }
+#grand-atelier .gift-families strong { color:inherit; font:400 clamp(21px,1.65vw,28px)/1.08 var(--village-display); letter-spacing:0 }
+#grand-atelier .gift-families span { color:#594d3c; font:400 12px/1.35 var(--village-read) }
+#grand-atelier .gift-families button[aria-pressed=true] { background:#e1d2b5; box-shadow:inset 3px 0 var(--desk-wine) }
+#grand-atelier .gift-families button[aria-pressed=true]::after { content:"✓"; position:absolute; right:7px; top:13px; color:var(--desk-wine) }
+#grand-atelier .atelier-controls :is(p,summary,label),#grand-atelier #atelier-status { color:#4b4133; font:400 14px/1.5 var(--village-read) }
+#grand-atelier .atelier-controls :is(input,textarea,select),#gift-inspect select { width:100%; border:1px solid #94846a; border-radius:2px; background:#fbf4e6; color:#302d23; padding:9px; font:400 16px/1.45 var(--village-read); min-height:44px }
+#grand-atelier .atelier-controls button:not([data-family],[data-step],.material-swatch) { background:#e5d8bf; color:var(--desk-ink); border:1px solid #99886f; border-radius:2px; padding:9px 12px; min-height:44px; font:500 13px/1.45 var(--village-read) }
+#grand-atelier .atelier-controls :is(#atelier-next,#atelier-wrap,#atelier-download) { background:var(--desk-wine); color:#fff6e8; border-color:var(--desk-wine) }
+#grand-atelier .atelier-controls>details { border-color:#aa9a7d }
+#grand-atelier .bench-tools { position:static; display:flex; flex-wrap:wrap; justify-content:start; gap:8px; margin:14px 0 }
+#grand-atelier .material-swatch { width:44px; height:44px; border:4px solid #ebe0ca; border-radius:50%; box-shadow:inset 0 0 0 1px #645949 }
+#grand-atelier .material-swatch[aria-pressed=true] { outline:2px solid #57383b; outline-offset:0 }
+#grand-atelier :is(button,summary):enabled:hover,#studio-dialog #studio-examiner:hover { text-decoration:underline; text-underline-offset:3px }
+#grand-atelier :focus-visible,#studio-dialog:has(.bench-stage) :focus-visible,#gift-inspect :focus-visible { outline:3px solid #885f32; outline-offset:1px; box-shadow:0 0 0 5px #f8edcf }
+#studio-dialog:has(.bench-stage) { width:min(1450px,100%); max-height:100dvh; padding:clamp(18px,3vw,46px); border:0; border-radius:0; scroll-padding:14px }
+#studio-dialog .studio-layout:has(.bench-stage) { grid-template-columns:minmax(0,1.2fr) minmax(23rem,1fr); gap:clamp(16px,2.5vw,40px); align-items:start }
+#studio-dialog .studio-preview-wrap { grid-column:1; grid-row:1; min-width:0 }
+#studio-dialog .studio-layout > section { min-inline-size:0 }
+/* A proposal lives inside the editor, whose width is independent of the viewport. */
+#studio-dialog .creative-workshop { min-inline-size:0; border-radius:6px }
+#studio-dialog .creative-workshop #creative-proposal { grid-template-columns:minmax(0,1fr); gap:12px }
+#studio-dialog #creative-proposal > * { min-inline-size:0; max-inline-size:100%; margin-block:0 }
+#studio-dialog #creative-proposal #creative-canvas { width:100%; max-width:600px; height:auto; border-radius:4px }
+#studio-dialog #creative-proposal #creative-message { max-inline-size:65ch; white-space:pre-line; word-break:normal; overflow-wrap:break-word; font:400 16px/1.6 var(--font-body) }
+#studio-dialog .creative-workshop :is(summary,#creative-title) { color:var(--desk-ink) }
+#studio-dialog .creative-workshop #creative-apply { min-height:44px; padding:10px 15px; border:0; border-radius:4px; background:var(--desk-wine); color:var(--desk-light); font:600 14px/1.45 var(--font-body) }
+@media(min-width:1025px) and (min-height:840px) {
+  #studio-dialog .studio-preview-wrap { position:sticky; top:0 }
+}
+#studio-dialog .studio-layout>section[aria-label="Éditer ma carte"] { grid-column:2; grid-row:1; padding:clamp(16px,2vw,30px); background:var(--desk-paper); color:var(--desk-ink) }
+@media(max-width:1024px) {
+  #studio-dialog .studio-layout:has(.bench-stage) { grid-template-columns:minmax(0,1fr) }
+  #studio-dialog .studio-layout>section[aria-label="Éditer ma carte"] { grid-column:1; grid-row:2 }
+}
+#studio-dialog .studio-layout>section[aria-label="Éditer ma carte"] :is(label,p,legend,.studio-count) { color:var(--desk-ink) }
+#studio-dialog .studio-layout>section[aria-label="Éditer ma carte"] :is(input:not([type=range]),select,textarea,option) { background:#faf4e6; color:var(--desk-ink); border:1px solid #978870; border-radius:2px }
+#studio-dialog .studio-layout>section[aria-label="Éditer ma carte"] .studio-photo { background:#e8dcc2; border-radius:2px }
+#studio-dialog .studio-preview:has(.bench-stage) { margin:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none }
+#studio-dialog .bench-print { width:27%;height:40%;left:55%;top:77% }
+#studio-dialog #studio-examiner { color:var(--desk-light); background:transparent; border:0; border-bottom:1px solid #9c896c; border-radius:0; min-height:44px; margin:4px 0 12px; font:500 14px var(--village-read) }
+#gift-inspect { box-sizing:border-box; padding:clamp(14px,3vw,42px); overflow:auto; text-align:left }
+#gift-inspect [hidden] { display:none }
+#gift-inspect header,#gift-inspect nav { display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px; max-width:1050px; margin:auto }
+#gift-inspect h2 { font:400 clamp(32px,4vw,56px)/1.05 var(--village-display); margin:0 }
+#gift-inspect button { border-radius:2px; background:transparent; color:var(--desk-light); border:1px solid #94836b; min-height:44px; font:500 14px var(--village-read) }
+#gift-inspect nav { gap:4px; padding:16px 0; border-bottom:1px solid #73634e }
+#gift-inspect nav button { border-color:transparent; padding:8px 12px }
+#gift-inspect nav button[aria-pressed=true] { border-bottom-color:#dbb87f; background:#383028 }
+#gift-inspect .proof-content { max-width:1000px; margin:clamp(16px,3vw,40px) auto }
+#gift-inspect canvas { display:block; max-width:100%; height:auto; max-height:68svh; width:auto; object-fit:contain; margin:auto }
+#gift-inspect .proof-letter { max-width:650px; margin:auto; padding:clamp(20px,5vw,65px); background:var(--desk-paper); color:var(--desk-ink) }
+#gift-inspect .proof-letter h3 { font:400 34px/1.1 var(--village-display); margin:0 0 24px }
+#gift-inspect .proof-letter p { color:inherit; white-space:pre-wrap; overflow-wrap:anywhere; font:400 18px/1.65 var(--village-read) }
+#gift-inspect .proof-paper { display:grid; grid-template-columns:minmax(190px,.8fr) minmax(0,1.2fr); gap:24px; align-items:start }
+#gift-inspect .proof-paper label { display:block; margin-bottom:8px }
+#gift-inspect .proof-paper figure { margin:0 }
+#gift-inspect #paper-download { margin:12px 0; width:100% }
+@media(max-width:900px) {
+  #grand-atelier .atelier-workbench { grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr) }
+}
+@media(max-width:640px) {
+  #grand-atelier .atelier-workbench { display:block }
+  #grand-atelier .atelier-preview { position:static }
+  #grand-atelier .atelier-toolbar>span { display:none }
+  .bench-stage { aspect-ratio:1.09 }
+  .bench-stage>picture>img,#grand-atelier .bench-stage .atelier-room img { object-position:50% 27% }
+  .bench-print,#studio-dialog .bench-print { left:61%; top:80%; width:37%; height:37% }
+  #grand-atelier[data-workshop-family=letter] .bench-print { width:39%; height:41% }
+  #grand-atelier[data-workshop-family=musical-memory] .bench-print { width:45%; height:40% }
+  .bench-lantern { height:38%; left:59%; bottom:12% }
+  .has-lantern::before { left:47%; bottom:10%; width:25% }
+  #grand-atelier .has-lantern .bench-print { left:77%; top:86%; width:17% }
+  #grand-atelier .bench-caption { gap:6px; padding:14px 18px 8px }
+  #grand-atelier .atelier-companion p { font-size:22px }
+  #grand-atelier .atelier-controls { min-height:0; padding:19px 18px 35px }
+  #grand-atelier #atelier-title { font-size:36px }
+  #grand-atelier .atelier-controls nav button { font-size:11px }
+  #gift-inspect .proof-paper { grid-template-columns:minmax(0,1fr) }
+  #gift-inspect nav { gap:0 }
+  #gift-inspect nav button { padding:7px; font-size:13px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-effects=off],[data-effects=reduced],[data-ambience-paused=true]) #grand-atelier .bench-caption { animation:desk-caption 260ms ease-out both }
+  @keyframes desk-caption { from { opacity:.65; transform:translateY(3px) } to { opacity:1; transform:none } }
+}
+.bench-ticket { display:none }
+#grand-atelier .bench-stage:is(.has-volume,.has-lantern) .bench-print { left:69%; top:83%; width:15%; height:9% }
+#grand-atelier .bench-stage:is(.has-volume,.has-lantern) .bench-print canvas { opacity:0 }
+#grand-atelier .bench-stage:is(.has-volume,.has-lantern) .bench-ticket {
+  position:absolute; inset:0; display:grid; place-items:center; background:#ddcba4;
+  color:#3f2d1d; border-block:1px solid #ad936c; font:italic 400 2cqw/1 var(--village-display);
+  box-shadow:1px 2px 1px #4c341cbf; white-space:nowrap
+}
+#grand-atelier canvas.bench-volume { position:absolute; left:54%; bottom:12%; width:auto; height:32%; max-width:none; max-height:none; border:0; border-radius:0; transform:translateX(-50%); box-shadow:none; filter:drop-shadow(1px 2px 1px #44280f8c); z-index:2 }
+.has-volume::before { content:""; position:absolute; bottom:12.3%; left:46%; width:18%; height:3%; background:radial-gradient(ellipse,#35200edf,transparent 72%); transform:rotate(-5deg) }
+#grand-atelier .atelier-preview[data-family=snowglobe][data-snowfall=true] .has-volume::after { content:""; position:absolute; left:54%; bottom:20%; width:10%; height:17%; border-radius:50%; transform:translateX(-50%); background:radial-gradient(circle,#fff8e2a8 1px,transparent 1.6px) 0 0 / 21px 26px; pointer-events:none; z-index:3 }
+#grand-atelier .atelier-preview[data-effect]:not([data-effect=none]) .has-lantern::after { content:""; position:absolute; left:53%; bottom:19.5%; width:2.2%; height:8%; transform:translateX(-50%); background:radial-gradient(ellipse at center,#fff4bf,#ffd27a7a 38%,transparent 72%); z-index:3; pointer-events:none }
+#studio-dialog:has(.bench-stage) .studio-actions :is(button,a),#studio-dialog:has(.bench-stage) #studio-close { border-radius:2px }
+#studio-dialog:has(.bench-stage) .studio-actions :is(button,a) { background:#3e352b; color:#fff4e3; border:1px solid #8e7d62 }
+#studio-dialog:has(.bench-stage) .studio-actions .studio-primary { background:var(--desk-light); color:var(--desk-ground) }
+#studio-dialog:has(.bench-stage) .creative-workshop { margin:26px 0 0; border:0; border-top:1px solid #aa9878; border-radius:0; padding:20px 0 0; background:transparent; box-shadow:none }
+#studio-dialog:has(.bench-stage) .creative-workshop h3 { font:400 31px/1.1 var(--village-display); color:var(--desk-ink) }
+#studio-dialog:has(.bench-stage) .creative-workshop details { color:var(--desk-ink) }
+@media(max-width:640px){
+  #grand-atelier canvas.bench-volume { height:32%; left:57%; bottom:12% }
+  #grand-atelier .bench-stage:is(.has-volume,.has-lantern) .bench-print { left:78%; top:87%; width:23%; height:8% }
+  #grand-atelier .bench-stage .bench-ticket { font-size:3cqw }
+  #grand-atelier .atelier-preview[data-family=snowglobe][data-snowfall=true] .has-volume::after { left:57%; width:19% }
+  #grand-atelier .atelier-preview[data-effect]:not([data-effect=none]) .has-lantern::after { left:59%; bottom:17.5%; width:3.3% }
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-effects=off],[data-effects=reduced],[data-ambience-paused=true]) #grand-atelier .atelier-preview[data-snowfall=true] .has-volume::after { animation:desk-snow 7s linear infinite }
+  @keyframes desk-snow { to { background-position:0 26px } }
+}
+#grand-atelier #atelier-title { font:600 clamp(34px,3.1vw,52px)/1.08 var(--font-heading); letter-spacing:-.045em }
+#studio-dialog:has(.bench-stage) .studio-actions :is(button,a),
+#grand-atelier .atelier-controls .atelier-actions button:not([data-step]) { border-radius:4px }
+#studio-dialog .studio-layout>section[aria-label="Éditer ma carte"] :is(input:not([type=range]),select,textarea) { font:400 16px/1.55 var(--font-body); border-radius:5px }

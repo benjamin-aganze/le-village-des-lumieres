@@ -1,0 +1,13 @@
+'use strict';
+// Art-only decoration. Read the canonical state; send gestures to existing native controls.
+window.ActivityMaterials=(()=>{
+ const dialog=document.querySelector('#adventure-dialog'),base='v2-integrated/assets/atelier-vivant/';let pending=false;const effects={paper:0,bells:0,finds:0};
+ function refresh(){pending=false;if(!dialog.open)return;const view=VillageAdventure.view;if(view?.kind!=='activity'){dialog.removeAttribute('data-material-scene');return;}const id=view.id;dialog.dataset.materialScene=id;const stage=dialog.querySelector('#activity-stage');if(!stage)return;const p=state.adventure.activities[id]?.progress;if(!p)return;
+ if(id==='mail')stage.querySelectorAll('[data-letter]').forEach((b,i)=>{b.dataset.delivered=String(p.assignments[i]>=0);if(!b.dataset.physical){b.dataset.physical='true';b.addEventListener('dragstart',()=>VillageAudio.effect('paper'));}});
+ if(id==='bells')stage.querySelectorAll('[data-note]').forEach((b,i)=>{if(b.dataset.physical)return;b.dataset.physical='true';const im=document.createElement('img');im.src=base+'bell-'+i+'.webp';im.alt='';im.draggable=false;b.prepend(im);b.addEventListener('click',()=>{effects.bells++;if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.documentElement.dataset.effects!=='off')b.animate([{transform:'rotate(0)'},{transform:'rotate(3deg)',offset:.28},{transform:'rotate(-2deg)',offset:.6},{transform:'rotate(0)'}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'});});});
+ if(id==='objects')stage.querySelectorAll('[data-find]').forEach((b,i)=>{if(p.found[i]&&!b.dataset.highlighted){b.dataset.highlighted='true';effects.finds++;if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.documentElement.dataset.effects!=='off')b.animate([{boxShadow:'0 0 0 0 #ffe7a1aa'},{boxShadow:'0 0 0 16px #ffe7a100'}],{duration:1100});}});
+ if(id==='wrap'){const parcel=stage.querySelector('#parcel');if(parcel&&!parcel.dataset.physical){parcel.dataset.physical='true';stage.querySelectorAll('[data-fold]').forEach(b=>b.addEventListener('click',()=>VillageAudio.effect('paper')));dialog.querySelector('#wrap-paper')?.addEventListener('change',()=>VillageAudio.effect('paper'));dialog.querySelector('#wrap-ribbon')?.addEventListener('change',()=>VillageAudio.effect('ribbon'));dialog.querySelector('#wrap-decoration')?.addEventListener('click',()=>VillageAudio.effect('wrap'));}}
+ }
+ const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('.activity-material-layer')))return;if(!pending){pending=true;queueMicrotask(refresh);}});observer.observe(dialog,{subtree:true,childList:true});dialog.addEventListener('close',()=>dialog.removeAttribute('data-material-scene'));
+ return {refresh,effects};
+})();

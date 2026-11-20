@@ -1,0 +1,85 @@
+#explore-streets[hidden] { display:none }
+/* Keep the journal's return trip usable when the Studio eyebrow spans the phone. */
+.studio-dialog #studio-close { z-index:2 }
+.adventure-dialog[data-street-view] {
+  background:#102026; color:#f2eee5; font-family:var(--font-body,Arial,sans-serif);
+}
+[data-street-view] .adventure-toolbar {
+  position:relative; padding:.6rem clamp(1rem,3vw,3rem); background:#102026;
+  border:0; border-bottom:1px solid #415052; gap:.4rem;
+}
+[data-street-view] .adventure-toolbar button[hidden] { display:none }
+[data-street-view] .adventure-toolbar #adventure-book { margin-left:auto }
+.adventure-dialog[data-street-view] .adventure-body {
+  min-height:calc(100svh - 72px); display:grid; align-content:center; align-items:center;
+  grid-template-columns:minmax(0,1.92fr) minmax(18rem,1fr); gap:clamp(1.5rem,3.75vw,4rem);
+  max-width:1600px; margin:auto; padding:clamp(1rem,3.5vw,3.6rem); background:none;
+}
+.street-frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#18292d }
+.street-photo, .street-photo img, .street-screen, .street-screen video {
+  display:block; width:100%; height:100%; object-fit:cover;
+}
+.street-screen,.street-screen video { position:absolute; inset:0 }
+.street-screen video:not(.present) { opacity:0 }
+.street-frame progress { position:absolute; inset:auto 0 0; width:100%; height:4px; accent-color:#edc28b; border:0 }
+.adventure-dialog[data-street-view] .adventure-content {
+  display:block; width:100%; min-width:0; max-width:unset; min-height:0; margin:0; padding:0;
+  color:#f2eee5; background:none; border:0; box-shadow:none; animation:street-arrival .22s ease-out;
+}
+@keyframes street-arrival { from { opacity:.5 } to { opacity:1 } }
+.adventure-dialog[data-street-view] .adventure-content > h1 {
+  font:normal clamp(2.5rem,4.6vw,5rem)/.99 "Instrument Serif",Georgia,serif;
+  letter-spacing:-.025em; margin:.48rem 0 1.25rem; color:#faf3e6; max-width:17ch;
+}
+.adventure-dialog[data-street-view] .adventure-content > p { font-size:1rem; line-height:1.55; color:#e1e2db; margin:.7rem 0 1.2rem }
+.adventure-dialog[data-street-view] .adventure-content > .street-bank {
+  color:#edc28b; font-size:.8rem; letter-spacing:.085em; margin:0;
+}
+.street-index { display:grid; border-top:1px solid #536060; margin:1.4rem 0 .6rem }
+.adventure-dialog .street-index button {
+  display:grid; grid-template-columns:1fr auto; align-items:center; text-align:left; gap:1px 1rem;
+  padding:.66rem .4rem; background:transparent; color:#faf3e6;
+  border:0; border-bottom:1px solid #536060; border-radius:0;
+}
+.street-index button span { font:normal 1.45rem/1.18 "Instrument Serif",Georgia,serif }
+.street-index button small { color:#c3cfca; grid-column:1; font-size:.8rem }
+.street-index button b { color:#edc28b; grid-column:2; grid-row:1/3; font-size:1.15rem }
+.street-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; margin:1.25rem 0 .5rem }
+.adventure-dialog .street-actions button,.adventure-dialog[data-street-view] .activity-actions button {
+  border:1px solid #677373; border-radius:4px; background:#1a2b31; color:#f2eee5;
+}
+.adventure-dialog .street-actions .street-primary { background:#f2dfbb; color:#18262a; border-color:#f2dfbb; font-weight:600 }
+.street-primary span { margin-inline-start:.5em }
+.street-motion { display:inline-flex; align-items:center; min-height:44px; gap:.55rem; color:#d6ded9; cursor:pointer }
+.street-motion input { width:18px; height:18px; accent-color:#e8c18a }
+.adventure-dialog[data-street-view] :focus-visible { outline:3px solid #ffce87; outline-offset:2px }
+.adventure-dialog[data-street-view] #activity-stage { margin:.8rem 0; perspective:none }
+.adventure-dialog[data-street-view] :is(.route-board,.constellation-board,.collective-board) {
+  box-shadow:none; border-radius:4px; background-color:#16282f;
+}
+.adventure-dialog[data-street-view] .adventure-body:has(#activity-stage) {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); align-items:start;
+}
+.adventure-dialog[data-street-view] .street-frame:has(+ section #activity-stage) { position:sticky; top:1rem }
+.adventure-dialog[data-street-view] .sector-lights { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.adventure-dialog[data-street-view] .sector-lights article { min-height:72px }
+.adventure-dialog[data-street-view] #activity-controls { font-size:.92rem }
+.adventure-dialog[data-street-view] .activity-actions { display:flex; flex-wrap:wrap; gap:.5rem }
+.adventure-dialog[data-street-view] .activity-actions button:disabled { opacity:.58 }
+.adventure-dialog[data-street-view][data-still=true] * { animation:none!important;transition:none!important }
+@media(max-width:900px) {
+  .adventure-dialog[data-street-view] .adventure-body,
+  .adventure-dialog[data-street-view] .adventure-body:has(#activity-stage) {
+    display:block; min-height:0; padding:0 0 2rem;
+  }
+  .adventure-dialog[data-street-view] .street-frame:has(+ section #activity-stage) { position:relative; top:0 }
+  .adventure-dialog[data-street-view] .adventure-content { padding:1.3rem clamp(1rem,5vw,3rem) }
+  .adventure-dialog[data-street-view] .adventure-content > h1 { margin:.35rem 0 .8rem }
+}
+@media(max-width:680px) {
+  .street-frame { aspect-ratio:6/5 }
+  .adventure-dialog[data-street-view] .adventure-toolbar { padding:.3rem .5rem; gap:0 }
+}
+@media(prefers-reduced-motion:reduce) {
+  .adventure-dialog[data-street-view] * { animation:none!important;transition:none!important }
+}

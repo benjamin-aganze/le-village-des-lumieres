@@ -1,0 +1,506 @@
+/* Distinct matter and scale for each existing mechanic, not a common card skin. */
+.adventure-dialog[data-material-scene] .adventure-room img{opacity:.86}
+.adventure-dialog[data-material-scene] .adventure-room:after{background:linear-gradient(90deg,#0d171b0d,#0d171b33 65%,#0d171be8)}
+.adventure-dialog[data-material-scene] .adventure-content{display:grid;grid-template-columns:minmax(0,1fr) 315px;column-gap:35px;row-gap:12px;padding:30px 3.5% 50px;min-height:calc(100svh - 70px)}
+.adventure-dialog[data-material-scene] .adventure-content>h1{grid-column:2;grid-row:1;font:35px/1.05 Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+.adventure-dialog[data-material-scene] .adventure-content>p:first-of-type{grid-column:2;grid-row:2;font-size:13px;margin:0}
+.adventure-dialog[data-material-scene] #activity-stage{grid-column:1;grid-row:1/7;min-width:0;align-self:center;position:relative;margin-top:100px;perspective:1100px}
+.adventure-dialog[data-material-scene] #activity-controls{grid-column:2;grid-row:3;font-size:12px}
+.adventure-dialog[data-material-scene] #activity-status{grid-column:2;grid-row:4;align-self:end;margin:0;font-size:12px}
+.adventure-dialog[data-material-scene] .activity-actions{grid-column:2;grid-row:5;align-self:start;margin:0;gap:8px}
+.adventure-dialog[data-material-scene] .activity-actions button{font-size:11px;padding:10px;min-height:44px}
+.adventure-dialog[data-material-scene] #activity-result{grid-column:2;grid-row:6}
+.adventure-dialog[data-material-scene] .activity-reward{padding:15px;font-size:12px}
+.adventure-dialog[data-material-scene] .activity-reward h2{font-size:24px}
+.adventure-dialog[data-material-scene] .mail-table{padding:25px 15px;background:transparent;box-shadow:none}
+.adventure-dialog[data-material-scene] .letters{gap:16px;align-items:start}
+.adventure-dialog[data-material-scene] .paper-letter{position:relative;min-height:240px;background:repeating-linear-gradient(0deg,#f3e8ce,#f1e5c9 2px,#f5ead1 3px);border:1px solid #bdab8777;border-radius:1px;box-shadow:3px 12px 12px #27130e55,inset 0 0 30px #ae87521c;transform:perspective(800px) rotateX(12deg) rotateZ(-5deg);transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s}
+.adventure-dialog[data-material-scene] .paper-letter:nth-child(2){transform:perspective(800px) rotateX(12deg) rotateZ(3deg)}
+.adventure-dialog[data-material-scene] .paper-letter[data-delivered=true]{transform:perspective(800px) rotateX(22deg) translateY(18px) rotateZ(2deg);box-shadow:1px 5px 5px #27130e66}
+.paper-letter:after{content:'';position:absolute;right:15px;top:12px;width:25px;height:30px;border:1px dashed #95435399;background:linear-gradient(45deg,#95435322,#e4cc9f66);pointer-events:none}
+.adventure-dialog[data-material-scene] .paper-letter p{font:20px/1.45 var(--font-editorial,Georgia,serif);color:var(--letter-ink,#102118)}
+.adventure-dialog[data-material-scene] .paper-letter :is(span,small){font-size:12px;color:var(--letter-ink,#102118)}
+.adventure-dialog[data-material-scene] .mailboxes{gap:12px;margin-top:45px}
+.adventure-dialog[data-material-scene] .mailboxes button{position:relative;min-height:90px;padding:50px 10px 10px;background:linear-gradient(#1b171411,#1b1714e8),url('assets/post-thumb.avif') center/cover;box-shadow:2px 8px 10px #120d0944;text-shadow:0 2px 3px #000;font-size:12px;border-color:#c4a47766}
+.adventure-dialog[data-material-scene] .mailboxes button:nth-child(2){background-image:linear-gradient(#12202b22,#12202be8),url('assets/workshop-thumb.avif')}
+.adventure-dialog[data-material-scene] .mailboxes button:nth-child(3){background-image:linear-gradient(#361a1f11,#361a1fe8),url('assets/chalet-thumb.avif')}
+.adventure-dialog[data-material-scene] .ink-letter{padding:65px 40px;transform:perspective(1000px) rotateX(12deg) rotateZ(-3deg);min-height:360px;border-radius:1px;background:repeating-linear-gradient(0deg,#f1e5c5,#f4e9cd 2px,#eee0bf 3px);box-shadow:3px 18px 20px #160c0866,inset 0 0 70px #a9854a30}
+.adventure-dialog[data-material-scene] .ink-words{gap:55px 16px;font-style:italic;font-size:clamp(19px,2.4vw,29px)}
+.adventure-dialog[data-material-scene] .ink-lamp{background:radial-gradient(ellipse 180px 160px at var(--beam-x,30%) var(--beam-y,40%),#ffe5a87a,#e7b55e11 70%,transparent)}
+.adventure-dialog[data-material-scene] .ink-words span{opacity:.015}
+.adventure-dialog[data-material-scene] .ink-words .revealed{opacity:.94}
+.adventure-dialog[data-material-scene=flake] .flake-table{background:radial-gradient(ellipse,#e1f3f52e,#19303a33 65%,transparent 70%);box-shadow:none;filter:drop-shadow(2px 15px 9px #14232a88);transform:perspective(1000px) rotateX(10deg) rotateZ(-8deg)}
+.adventure-dialog[data-material-scene] .bell-rack{background:transparent;border:0;padding:15px 25px 45px;gap:12px;align-items:end}
+.adventure-dialog[data-material-scene] [data-note]{height:300px;width:25%;max-width:none;min-width:0;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;transform-origin:50% 18%;filter:drop-shadow(3px 12px 9px #160d0977);display:flex;align-items:end}
+.adventure-dialog[data-material-scene] [data-note]>img{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.adventure-dialog[data-material-scene] [data-note]>span{position:absolute;bottom:-34px;left:20%;width:60%;font:16px Georgia;color:#f6e2bf;background:#271c15c9;padding:5px;line-height:1.4}
+.adventure-dialog[data-material-scene] .ringing{animation:physical-bell .6s cubic-bezier(.22,1,.36,1);filter:drop-shadow(3px 10px 12px #ffcf6855)}
+@keyframes physical-bell{25%{transform:rotate(3deg)}65%{transform:rotate(-2deg)}}
+.adventure-dialog[data-material-scene] .wrapping-table{max-width:850px;background:transparent;perspective:1100px;padding:50px 20px;transform:rotateX(12deg) rotateZ(-5deg)}
+.adventure-dialog[data-material-scene] #parcel{--paper:#e8d8b4;filter:drop-shadow(5px 18px 15px #1b100b80);transform:scale(1.4);margin:70px auto}
+.adventure-dialog[data-material-scene] .paper-flap{border-radius:1px;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 3px),linear-gradient(125deg,#fff6,transparent 50%,#2c1c1222),var(--paper);box-shadow:inset 0 0 0 1px #fff4,inset -4px 0 6px #251a1222;border-color:#9f865477;color:#392e27;font:12px Georgia}
+.adventure-dialog[data-material-scene] #parcel[data-paper=red] .paper-flap,.adventure-dialog[data-material-scene] #parcel[data-paper=forest] .paper-flap{color:#f7e8c9}
+.adventure-dialog[data-material-scene] .parcel-core{background:linear-gradient(130deg,#fff4,transparent),var(--paper)}
+.adventure-dialog[data-material-scene] .parcel-ribbon{background:linear-gradient(90deg,#0003,transparent 30%,#fff3 65%,#0003),var(--ribbon-color);box-shadow:2px 1px 4px #0006}
+.adventure-dialog[data-material-scene] .parcel-decor{text-shadow:1px 2px 3px #4c2517aa}
+.adventure-dialog[data-material-scene=objects] #activity-stage{margin-top:0;align-self:center}
+.adventure-dialog[data-material-scene=objects]:has(.search-plane) .adventure-room{display:none}
+.adventure-dialog[data-material-scene=objects]:has(.search-plane) .adventure-body{background:#20272f}
+.adventure-dialog[data-material-scene=objects] .search-plane{box-shadow:none}
+.adventure-dialog[data-material-scene] .search-hotspot.found{border-radius:50%;background:#ffd67f16;box-shadow:0 0 20px #ffe5a155;border:1px solid #ffe5a180;font-size:18px;color:#fff0c9}
+.adventure-dialog[data-material-scene] details>summary{cursor:pointer;min-height:44px;padding:9px 0}
+.adventure-dialog[data-material-scene] .flake-grid button{font-size:11px;min-height:44px;padding:6px}
+
+.photo-physical-lamp{position:absolute;left:40%;top:21%;width:29%;height:65%;filter:drop-shadow(6px 10px 5px #25120866);pointer-events:none}
+.photo-piece{position:absolute;inset:0;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .65s;pointer-events:none}
+.photo-piece img{width:100%;height:100%;object-fit:contain}
+.photo-piece:nth-child(1){clip-path:inset(82% 0 0 0);transform-origin:50% 91%}
+.photo-piece:nth-child(2){clip-path:inset(40% 0 18% 0);transform-origin:50% 60%}
+.photo-piece:nth-child(3){clip-path:inset(0 0 60% 0);transform-origin:50% 20%}
+.photo-physical-lamp .local-wick{position:absolute;left:53%;top:55%;width:5%;height:5%;background:radial-gradient(ellipse,#fffad8,#ffcb60aa 40%,transparent 70%);filter:drop-shadow(0 0 15px #ffd38c);opacity:0;transition:opacity .8s}
+.photo-physical-lamp.complete .local-wick{opacity:.9}
+.assembly-part .part-icon{display:block!important;width:100%;height:80px;background-image:url('assets/atelier-vivant/lantern.webp');background-repeat:no-repeat;background-size:contain;background-position:center;color:transparent!important;font-size:0}
+.assembly-part:nth-child(1) .part-icon{clip-path:inset(70% 0 0 0)}
+.assembly-part:nth-child(2) .part-icon{clip-path:inset(35% 0 20% 0)}
+.assembly-part:nth-child(3) .part-icon{clip-path:inset(0 0 55% 0)}
+/* Spatial controls keep their original coordinates and transform. */
+.photo-workbench .photo-handle{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:#fff6df;font:600 11px/1 var(--font-body);display:grid;place-items:center;isolation:isolate;transition:none}
+.photo-workbench .photo-handle:before{content:'';position:absolute;inset:8px;border:1px solid #d5bd91;background:#26313a;border-radius:50%;z-index:-1;box-shadow:0 2px 5px #0006}
+.photo-workbench .photo-handle:hover:before,.photo-workbench .photo-handle:focus-visible:before{background:#654132;border-color:#fff1c9}
+.photo-workbench .photo-handle.done:before{background:#695132;border-color:#f0d39c}
+.photo-workbench .photo-handle span{top:46px;max-width:72px;padding:4px 6px;border-radius:4px;background:#24303a;color:#f5f4f0;font:500 10px/1.3 var(--font-body);white-space:nowrap}
+.photo-workbench .photo-handle:nth-child(odd) span{top:auto;bottom:46px}
+@media(max-width:1000px) and (min-width:701px){.adventure-dialog[data-material-scene] .adventure-content{grid-template-columns:minmax(0,1fr) 265px;gap:18px}
+.adventure-dialog[data-material-scene] [data-note]{height:220px}
+.adventure-dialog[data-material-scene] .letters{gap:8px}
+.adventure-dialog[data-material-scene] .paper-letter{padding:15px}
+.adventure-dialog[data-material-scene] .paper-letter p{font-size:17px}
+.adventure-dialog[data-material-scene] #parcel{transform:scale(1.05)}
+}
+
+@media(max-width:700px){.adventure-dialog[data-material-scene] .adventure-content{display:block;min-height:0;padding:25px 16px 40px}
+.adventure-dialog[data-material-scene] .adventure-room img{opacity:.8;object-position:50% 0}
+.adventure-dialog[data-material-scene] .adventure-room:after{background:linear-gradient(0deg,#111b20f2,#111b2070 50%,#111b2050)}
+.adventure-dialog[data-material-scene] .adventure-content>h1{font-size:34px;max-width:340px}
+.adventure-dialog[data-material-scene] .adventure-content>p:first-of-type{font-size:13px;margin:15px 0 22px}
+.adventure-dialog[data-material-scene] #activity-stage{margin:15px 0 25px}
+.adventure-dialog[data-material-scene] .letters{display:grid;grid-template-columns:1fr;gap:12px}
+.adventure-dialog[data-material-scene] .paper-letter{display:grid;grid-template-columns:55px 1fr;min-height:125px;padding:18px;transform:perspective(800px) rotateX(4deg) rotateZ(-2deg)}
+.adventure-dialog[data-material-scene] .paper-letter:nth-child(2){transform:perspective(800px) rotateX(4deg) rotateZ(2deg)}
+.adventure-dialog[data-material-scene] .paper-letter p{font-size:18px}
+.adventure-dialog[data-material-scene] .paper-letter small{grid-column:2;min-height:25px}
+.adventure-dialog[data-material-scene] .mailboxes{margin-top:25px;grid-template-columns:repeat(3,1fr);gap:6px}
+.adventure-dialog[data-material-scene] .mailboxes button{font-size:10px;min-height:105px;padding:50px 6px 10px}
+.adventure-dialog[data-material-scene] .ink-letter{min-height:290px;padding:55px 20px;transform:perspective(800px) rotateX(5deg) rotateZ(-2deg)}
+.adventure-dialog[data-material-scene] .ink-words{font-size:19px;gap:40px 12px}
+.adventure-dialog[data-material-scene] .bell-rack{padding:15px 0 40px;gap:4px;min-height:200px}
+.adventure-dialog[data-material-scene] [data-note]{height:200px}
+.adventure-dialog[data-material-scene] [data-note]>span{font-size:13px;left:15%;width:70%}
+.adventure-dialog[data-material-scene] #parcel{transform:scale(1);margin:25px auto}
+.adventure-dialog[data-material-scene] .wrapping-table{padding:30px 0}
+.adventure-dialog[data-material-scene] .activity-actions{margin:20px 0}
+.adventure-dialog[data-material-scene] #activity-status{margin:18px 0}
+.adventure-dialog[data-material-scene=objects] .search-plane{min-width:660px}
+.photo-physical-lamp{left:38%;width:33%}
+}
+
+@media(prefers-reduced-motion:reduce){.adventure-dialog[data-material-scene] *,.photo-physical-lamp *{animation:none!important;transition:none!important}
+}
+html[data-effects=off] .adventure-dialog[data-material-scene] *{animation:none!important;transition:none!important}
+
+.adventure-dialog[data-material-scene=flake] #activity-stage{align-self:end;margin:250px 0 10px}
+.adventure-dialog[data-material-scene=flake] .flake-table{max-width:420px;margin:auto;transform:perspective(1000px) rotateX(48deg) rotateZ(-9deg);filter:drop-shadow(2px 10px 7px #14232a88);background:transparent}
+.classic-object>svg{width:100%;height:100%}
+.legacy-gift-forms{margin:12px 0;font-size:12px}
+.legacy-gift-forms summary{cursor:pointer;min-height:44px;padding:10px 0}
+.legacy-gift-forms p{font-size:11px;color:#d3b789}
+.legacy-gift-forms .choice-row{margin-top:8px}
+
+@media(max-width:700px){.adventure-dialog[data-material-scene=flake] #activity-stage{margin:5px 0 10px}
+.adventure-dialog[data-material-scene=flake] .flake-table{max-width:350px}
+}
+
+html[data-effects=off] .photo-physical-lamp *,html[data-effects=off] .photo-handle{animation:none!important;transition:none!important}
+
+.adventure-dialog[data-material-scene=wrap] #activity-stage{overflow:clip;padding:12px 0}
+
+.mission-composition.legacy-form .assembly-part .part-icon{background-image:none;clip-path:none!important;font-size:25px!important;color:#ead7b6!important;height:44px}
+
+.adventure-dialog[data-material-scene=flake] #activity-stage{overflow:clip;padding:15px 0}
+
+@media(max-width:700px){.adventure-dialog[data-material-scene=flake] .flake-table{width:78%;max-width:280px}
+.adventure-dialog[data-material-scene=flake] #activity-stage{perspective:none}
+}
+
+
+/* A.2 — original luminous editorial finish. Canonical tokens; photographs untouched. */
+:root{
+ --color-canvas:#101820;--color-night-deep:#101b2c;--color-night-raised:#1b2936;--color-night-soft:#263746;
+ --color-text-primary:#fff9ef;--color-text-secondary:#cfd6de;--color-text-muted:#abb9c5;
+ --color-gold:#fcd34d;--color-amber:#f59e0b;--color-red-velvet:#a32f46;--color-red-ruby:#c64559;--color-cream:#fffbeb;
+ --font-heading:"Plus Jakarta Sans","Inter","Segoe UI",sans-serif;
+ --font-body:"Inter",Arial,sans-serif;--font-editorial:"Instrument Serif",Georgia,serif;
+}
+
+body{background-color:var(--color-canvas);color:var(--color-text-primary);font-family:var(--font-body)}
+
+button,input,textarea,select,label,summary{font-family:var(--font-body)}
+
+:is(.adventure-dialog,.atelier-dialog,.studio-dialog,.recovery-stage){font-family:var(--font-body);color:var(--color-text-primary)}
+
+:is(h1,h2,h3,.chapter-card h3,.gift-families strong){font-family:var(--font-heading);font-weight:600;letter-spacing:-.03em}
+
+.hero h1{font-family:var(--font-heading);font-weight:600;line-height:1.08}
+
+.hero h1 em{font-family:var(--font-editorial);font-weight:400;font-style:italic}
+
+:is(.adventure-content,.atelier-controls,.mission-copy,.studio-dialog) :is(h1,h2,h3){font-family:var(--font-heading);font-weight:600;line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
+
+:is(.adventure-content,.mission-copy) h1{font-size:clamp(2rem,4vw,3.6rem)}
+
+:is(.adventure-content,.mission-copy) h2{font-size:clamp(1.4rem,2.4vw,2rem)}
+
+:is(.adventure-content,.mission-copy,.studio-dialog,.atelier-controls) p{line-height:1.65}
+
+:is(.adventure-dialog,.atelier-dialog,.recovery-stage,.studio-dialog) :is(button,input,textarea,select){font-family:var(--font-body)}
+
+:is(.adventure-dialog,.atelier-dialog,.recovery-stage,.studio-dialog) :is(input,textarea,select){font-size:16px;line-height:1.5}
+
+:is(.adventure-dialog,.atelier-dialog,.recovery-stage,.studio-dialog) :is(button,summary){min-height:44px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+
+:is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid #ffe5a3;outline-offset:4px}
+
+:is(.adventure-dialog,.atelier-dialog,.studio-dialog) :is(input,textarea)::placeholder{color:#59616a;opacity:1}
+
+.adventure-toolbar{background:#1b2936f5;border-bottom:1px solid #d7b87955;box-shadow:0 6px 24px #070d1522}
+
+.adventure-toolbar button button{color:#fff9ef;font-weight:600;font-size:12px}
+
+.adventure-dialog button,.atelier-dialog button{background-color:#263746;color:#fff9ef;border-color:#91a3af66;border-radius:var(--radius-game,10px);font-weight:500}
+
+.adventure-dialog button:hover,.atelier-dialog button:hover{background-color:#843047;border-color:#edb5ae}
+
+.adventure-dialog button[aria-pressed=true],.atelier-dialog button[aria-pressed=true]{background:#853248;color:#fff9ef;border-color:#e5c78d}
+
+.adventure-dialog button:disabled,.atelier-dialog button:disabled{opacity:.65}
+
+.adventure-content>p,.place-activities p{color:#eee7d9}
+
+.adventure-room:after{background:linear-gradient(90deg,#192733e8,#19273350)}
+
+.place-activities article{padding:22px 22px 26px;background:linear-gradient(140deg,#263746ee,#1b2936e8);border-top:2px solid #e1bd7d;border-radius:2px 2px 12px 12px;box-shadow:0 16px 35px #0002}
+
+.place-activities article>span{color:#f1d394}
+.place-activities article p{min-height:0}
+
+/* A book, with a warm spine and illuminated chapter leaves. No new dashboard. */
+.adventure-body:has(.journal){background:radial-gradient(ellipse at 100% 0,#7b354044,transparent 45%),radial-gradient(ellipse at 0 50%,#d4ad6322,transparent 55%),#1b2936}
+
+.adventure-content:has(.journal){padding:clamp(28px,5vw,70px) clamp(20px,6vw,95px);max-width:1380px}
+
+.adventure-content:has(.journal)>h1{font-size:clamp(2.1rem,4.4vw,4rem);max-width:850px;margin:0 0 45px;color:#fff3d9}
+
+.journal{gap:35px 48px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);counter-reset:leaf}
+
+.journal section{min-width:0;position:relative;padding:28px 26px 32px;border:0;border-top:1px solid #e3c18588;background:linear-gradient(145deg,#304250,#253541);border-radius:1px 1px 8px 8px;box-shadow:inset 0 1px #fff2,0 18px 30px #0b142322;counter-increment:leaf}
+
+.journal section:before{content:'0' counter(leaf);display:block;font:400 18px/1.4 var(--font-editorial);color:#ecd09e;margin-bottom:15px}
+
+.journal section:first-child{border-left:3px solid #cd9f65;background:linear-gradient(145deg,#3d3e3d,#263746)}
+
+.journal section:nth-child(3){grid-column:1;grid-row:2/4}
+
+.journal section h2{font-size:clamp(1.3rem,2vw,1.8rem);color:#fff5df;line-height:1.25;margin:6px 0 20px}
+
+.journal p{font-size:15px;color:#e4e9ed;margin:15px 0 20px;max-width:65ch}
+
+.journal section>span{color:#f2d8aa;font:600 10px/1.6 var(--font-body);letter-spacing:.1em}
+
+.journal button{background:#1c2d3a;border:1px solid #c8b38a77;padding:12px 16px;font-size:14px;text-align:left;max-width:100%;margin:6px 5px 6px 0}
+
+.journal #journal-next{background:#f4dfb8;color:#1b2936;border-color:#f4dfb8;font-family:var(--font-heading);font-weight:600}
+
+.journal li{align-items:center;gap:14px;padding:8px 0;border-color:#bccbd044;flex-wrap:wrap}
+
+.journal li>button{flex:1 1 195px;margin:0;background:transparent;border:0;padding:10px 0;font-size:14px;color:#fff8e7}
+
+.journal li>span{font-size:12px;color:#e9cfa8;text-align:right;flex:0 1 130px;line-height:1.5}
+
+.journal .journal-reward{padding:14px 17px;margin:12px 0;background:#1e303c;border-left:2px solid #dcb779;box-shadow:inset 0 1px #fff1;color:#fff1ce}
+
+.journal small{display:block;font-size:12px;line-height:1.6;color:#ced8df;margin-top:6px}
+
+.journal [data-creation]{display:block;width:100%;border-left:3px solid #ce8390;background:#3b3040}
+
+/* Raised reading surfaces outside the book, without a photographic filter. */
+.recovery-settings,.recovery-nav,.recovery-santa .santa-copy,.recovery-help{background-color:#1b2936;color:#fff9ef}
+
+.mission-copy{color:#fff9ef}
+.mission-copy p{color:#e1e6eb}
+
+.mission-copy :is(input,textarea,select){background:#f8efdc;color:#26313b}
+
+.mission-copy :is(label,summary){color:#f8ebd1}
+
+.studio-dialog{background:radial-gradient(ellipse at 0 0,#a32f4626,transparent 60%),#1b2936}
+
+.studio-dialog :is(p,label,summary){color:#e0e6ea}
+.studio-preview{background-color:#263746}
+
+.studio-dialog :is(h1,h2,h3){color:#fff6e2}
+
+.recovery-stage :is(.recovery-primary,.recovery-secondary){font-weight:600}
+
+/**** Objects and their nearby tools share a warmer, lighter surface. ****/
+.adventure-dialog[data-material-scene] .adventure-content>h1{font-family:var(--font-heading);font-size:clamp(1.8rem,2.7vw,2.5rem);line-height:1.14}
+
+.adventure-dialog[data-material-scene] #activity-controls{background:linear-gradient(140deg,#30404beF,#23333eeF);border-top:1px solid #d4b78677;border-radius:var(--radius-panel,16px);padding:18px 20px;box-shadow:0 12px 25px #0002;font-size:14px}
+
+.adventure-dialog[data-material-scene] #activity-controls label{color:#fff5e3;font-size:14px;line-height:1.6}
+
+.adventure-dialog[data-material-scene] #activity-status{color:#ffdfa4;background:#21313be6;padding:9px 12px;border-left:2px solid #d8b47a;line-height:1.6}
+
+.adventure-dialog[data-material-scene] .activity-actions button{font-size:13px}
+
+.adventure-dialog[data-material-scene] [data-note]>span{font:500 14px/1.6 var(--font-body);background:#263746f5;border:1px solid #dfbf8255;border-radius:6px;color:#fff6dc}
+
+.adventure-dialog[data-material-scene=flake] .flake-table{transform:perspective(1100px) rotateX(32deg) rotateZ(-6deg);max-width:470px}
+
+.adventure-dialog[data-material-scene=wrap] #activity-stage{padding:25px 0}
+
+/* Living workshop: larger legible object, quieter tools{background:linear-gradient(140deg,#30404bf2,#25343cf5);border-color:#d8bd8577;border-radius:3px 3px 10px 10px;padding:20px}
+
+#gift-inspect>button,#workshop-passage button{font-family:var(--font-body);font-size:14px}
+
+#workshop-passage>p{font-family:var(--font-editorial)}
+
+@media(max-width:700px){
+ .journal{display:block}
+.journal section{margin-bottom:25px;padding:24px 20px}
+.adventure-content:has(.journal){padding:30px 18px 45px}
+.adventure-content:has(.journal)>h1{margin-bottom:30px;font-size:2.1rem}
+
+ .journal li>span{text-align:left;flex-basis:100%;margin-top:-8px}
+.journal li>button{padding-bottom:5px}
+.journal section h2{font-size:1.45rem}
+
+ .adventure-toolbar{padding:8px 12px;gap:5px}
+.adventure-toolbar button{padding:8px 10px;font-size:11px}
+
+ .place-activities article{padding:22px 18px}
+.adventure-content>h1{font-size:2.1rem}
+
+ .adventure-dialog[data-material-scene] #activity-controls{margin-top:18px;padding:16px;background:#293b46ed}
+.adventure-dialog[data-material-scene] .adventure-content>p:first-of-type{font-size:14px}
+
+ .adventure-dialog[data-material-scene] .flake-table{width:78%;max-width:280px}
+}
+
+@media(prefers-reduced-motion:reduce){.journal *, .journal *:before{animation:none!important;transition:none!important}
+}
+
+/* Distinct raised reading planes for the three quests, Santa and the Studio. */
+.recovery-stage .stage-toolbar{background:#1b2936f5;border-bottom-color:#d7b87955}
+
+.recovery-stage .mission-copy{background:linear-gradient(150deg,#273844,#1b2936);border-left:1px solid #cfb57e44}
+
+.recovery-stage .mission-copy:before{background:radial-gradient(ellipse at 10% 80%,#f5c27115,transparent 70%);animation:none}
+
+.recovery-stage .mission-copy h1 em{font-family:var(--font-editorial);font-weight:400;letter-spacing:-.02em}
+
+.recovery-stage .mission-copy .puzzle-status{color:#ffe1a3}
+
+.recovery-stage .mission-copy .puzzle-status:empty{padding:0;min-height:0}
+
+.recovery-stage .mission-copy :is(.rotator-row,.assembly-actions){padding-block:12px;border-top:1px solid #c8ae7866}
+
+.recovery-stage .mission-copy :is(.rotator-row button,.choice-row button,.assembly-actions button){background-color:#263d4c;color:#fff5df;border-color:#9ba6a377}
+
+.recovery-stage .mission-copy .choice-row button[aria-pressed=true]{background:#853248;border-color:#f0d3a1}
+
+.recovery-stage .santa-copy{background:linear-gradient(145deg,#46313b,#21313d);color:#fff9ef}
+
+.recovery-stage .santa-copy h1,.recovery-stage .finale-copy h1{font-family:var(--font-heading);font-weight:600}
+
+.recovery-stage .santa-copy blockquote{font-family:var(--font-editorial);font-size:clamp(23px,3vw,37px);color:#fff0d7;border-left-color:#d69599}
+
+.studio-dialog{background:radial-gradient(ellipse at 0 0,#993a4a33,transparent 60%),#1b2936}
+
+.studio-dialog .studio-preview,.studio-dialog .studio-controls{background-color:#243540}
+
+.adventure-dialog[data-material-scene] #activity-controls{background:linear-gradient(150deg,#30424ee6,#21313de8);border-radius:var(--radius-panel,16px);border-top:1px solid #dab77e77;box-shadow:none}
+
+.adventure-dialog[data-material-scene] #activity-status:empty{padding:0;border:0;background:none;min-height:0}
+
+.adventure-dialog[data-material-scene] #activity-status:not(:empty){background:#213641e8;color:#ffe1ab;padding:12px 16px}
+
+@media(min-width:1001px){.adventure-dialog[data-material-scene=bells] .adventure-content{column-gap:22px}
+.adventure-dialog[data-material-scene=bells] #activity-stage{padding-right:20px}
+.adventure-dialog[data-material-scene=wrap] #activity-controls{align-self:center}
+}
+
+
+/* Final editorial system — scoped to the canonical candidate, no functional DOM changes. */
+:root{--color-canvas:#17191c;--color-night-deep:#1b1d21;--color-night-raised:#24272c;--color-night-soft:#2c3036;--color-text-primary:#f5f4f0;--color-text-secondary:#c1c0bb;--color-text-muted:#b1b0aa;--color-gold:#dbc295;--surface-editorial:#25282d;--surface-editorial-hover:#2e3238;--edge-editorial:#ffffff16;--radius-editorial:24px;--radius-panel:16px;--radius-field:12px;--radius-game:10px;--ease-premium:cubic-bezier(.22,1,.36,1)}
+
+body{background:#17191c;color:#f5f4f0}
+
+/* Reading surfaces never sample the detailed photograph behind them. */
+:is(.adventure-toolbar,.recovery-stage .stage-toolbar,.site-header,.recovery-settings,.recovery-nav,.scene-destinations .spot,.photo-markers button,.santa-portrait figcaption,.object-caption){backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#24272c;border-color:#ffffff16;color:#f5f4f0}
+
+:is(.adventure-dialog,.atelier-dialog,.recovery-stage,.studio-dialog,.dialog){color:#f5f4f0}
+
+:is(.place-activities article,.journal section,.chapter-card,.studio-preview,.studio-photo,.creative-workshop,.dialog,.toast){background:#25282d;border:1px solid #ffffff12;border-radius:24px;box-shadow:0 12px 35px #0000001c;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+:is(.adventure-dialog,.atelier-dialog,.studio-dialog) :is(p,label,summary,small){color:#c1c0bb}
+
+:is(.adventure-content,.atelier-controls,.mission-copy,.studio-dialog) :is(h1,h2,h3){color:#f5f4f0;letter-spacing:-.035em}
+
+.place-activities{counter-reset:chapter}
+
+.place-activities article{position:relative;padding:30px;counter-increment:chapter;transition:background .35s var(--ease-premium),translate .35s var(--ease-premium)}
+
+.place-activities article:before{content:'— 0' counter(chapter);display:block;margin-bottom:28px;font:500 12px/1.5 var(--font-body);letter-spacing:.03em;color:#b1b0aa}
+
+.place-activities article h2{font-size:clamp(21px,2.2vw,29px);line-height:1.18;letter-spacing:-.04em;margin:12px 0 18px}
+
+.place-activities article>span{font-size:9px;letter-spacing:.08em}
+
+.place-activities article>button{border:0;border-radius:999px;background:#f5f4f0;color:#25282d;min-height:44px;padding:12px 22px;font:600 13px/1.5 var(--font-body);margin-top:12px}
+
+/* The book keeps chapters and margins, without gold frames or glass. */
+.adventure-body:has(.journal){background:#1c1f23}
+
+.journal section,.journal section:first-child{background:#292d32;border:1px solid #ffffff12;border-radius:24px;padding:30px;box-shadow:0 12px 35px #0001}
+
+.journal section:before{content:'— 0' counter(leaf);font:500 12px/1.5 var(--font-body);color:#aaaeb3;margin-bottom:24px}
+
+.journal section h2,.adventure-content:has(.journal)>h1{color:#f5f4f0}
+
+.journal p,.journal small{color:#c6c5c0}
+.journal li{border-color:#ffffff14}
+.journal li>span{color:#b1b0aa}
+
+.journal .journal-reward{background:#22252a;border:0;border-radius:16px;color:#f5f4f0;padding:18px;margin:12px 0}
+
+.journal [data-creation]{border:0;background:#343038;color:#f5f4f0;border-radius:16px}
+
+.journal button,.journal li>button{border:0;background:#363a41;color:#f5f4f0;border-radius:999px;padding:12px 18px}
+
+.journal li>button{background:transparent;text-align:left}
+
+.journal #journal-next{background:#f5f4f0;color:#25282d;border:0;border-radius:999px}
+
+/* Game commands: matte islands, photograph intact, all native alternatives retained. */
+.adventure-dialog[data-material-scene] #activity-controls{background:#25282d;border:1px solid #ffffff12;border-radius:var(--radius-panel,16px);padding:24px;box-shadow:0 12px 35px #0001;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+.adventure-dialog[data-material-scene] #activity-status:not(:empty){background:#30343a;color:#f5f4f0;border:0;border-radius:16px}
+
+.adventure-dialog[data-material-scene] #activity-status:empty{border:0;background:none;padding:0}
+
+.recovery-stage .mission-copy{background:#25282d;border-color:#ffffff12}
+.recovery-stage .mission-copy:before{background:none;animation:none}
+
+.recovery-stage .santa-copy{background:#29262b}
+.recovery-stage .santa-copy blockquote{border:0;color:#f5f4f0;padding-left:0}
+
+.recovery-stage .finale-copy{background:#24272c}
+
+/* Editorial navigation only; game and workshop controls belong to their components. */
+:is(.place-activities,.journal,.studio-actions,.dialog) button{border-color:transparent;border-radius:999px;background-color:#363a41;color:#f5f4f0;transition:background .3s var(--ease-premium),translate .3s var(--ease-premium)}
+
+:is(.place-activities,.journal,.studio-actions,.dialog) button:hover{background-color:#454a52;color:#fff}
+
+:is(.place-activities,.journal,.studio-actions) button[aria-pressed=true]{background:#8c3449;border-color:transparent;color:#fff7f3}
+
+:is(.recovery-stage .recovery-primary,.studio-dialog .studio-primary,.dialog .dialog-primary,.adventure-dialog #activity-commit:not(:disabled)){background:#f5f4f0;color:#25282d;border-color:transparent}
+
+:is(.adventure-dialog,.atelier-dialog,.studio-dialog) :is(input,select,textarea){border-color:#ffffff30;border-radius:12px}
+
+:is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid #e3c69d;outline-offset:4px}
+
+.studio-dialog{background:#1c1f23}
+.studio-dialog .studio-controls,.studio-dialog .studio-preview,.studio-dialog .studio-photo,.studio-dialog .creative-workshop{background:#292d32;border-color:#ffffff16;border-radius:24px}
+
+.studio-dialog .creative-workshop:before,.studio-dialog:before{background:none;animation:none}
+
+.studio-dialog .creative-workshop h3{font-family:var(--font-heading);font-weight:600;color:#f5f4f0}
+
+.scene-destinations .spot{border-left:0;border-radius:18px;padding:12px}
+.scene-destinations .spot span{color:#b1b0aa}
+
+.chapter-card{overflow:hidden}
+.chapter-card .chapter-number{color:#b1b0aa}
+
+@media(hover:hover) and (pointer:fine){.place-activities article:hover,.chapter-card:hover{background:#2e3238;translate:0 -3px}
+.journal section:hover{background:#2e3238}
+.place-activities article:focus-within{background:#30343a}
+}
+
+@media(max-width:700px){.place-activities article,.journal section,.journal section:first-child{padding:24px;border-radius:24px}
+.journal{grid-template-columns:minmax(0,1fr);gap:16px}
+.journal section,.journal li,.journal li>*{min-width:0;overflow-wrap:anywhere}
+.adventure-dialog[data-material-scene] #activity-controls{padding:20px}
+.journal li>button{padding-inline:0}
+}
+
+@media(prefers-reduced-motion:reduce){.place-activities article,.chapter-card,.journal section{translate:none!important;transition:none!important}
+}
+
+html[data-effects=off] :is(.place-activities article,.chapter-card,.journal section){translate:none!important;transition:none!important}
+
+/* Remove the inherited grain layers: matte means an actually opaque, quiet surface. */
+.studio-dialog::before,.studio-dialog::after,.creative-workshop::after{display:none}
+
+/* Raised graphite keeps the night luminous without blue/amber glass contamination. */
+.journal section,.journal section:first-child{background:#32363c}
+.journal section:hover{background:#383d44}
+.studio-dialog .creative-workshop,.studio-dialog .studio-preview,.studio-dialog .studio-photo{background:#2e3238}
+
+.studio-dialog :is(input,textarea)::placeholder{color:#b4b5b7;opacity:1}
+
+.chapter-card{border-color:#ffffff16}
+.chapter-card :is(.card-number,.card-label,.chapter-number){color:#b1b0aa}
+
+body::before{display:none}
+
+:is(.eyebrow,.section-strap,.brand-title small .mission-eyebrow){color:#b1b0aa}
+
+.small-line{background:#ffffff24}
+.brand-mark{border-color:#ffffff24;color:#e6e3dc}
+
+.event-panel,.finale-tools{background:#25282d;border-color:#ffffff12;border-radius:24px}
+
+.finale-tools button{background:#363a41;color:#f5f4f0;border-color:transparent;border-radius:999px}
+
+#finale-tools #open-studio{background:var(--editorial-type,#f3eee3);color:var(--editorial-ground,#171a18)}
+#finale-tools #open-studio:is(:hover,:focus-visible){background:var(--editorial-accent,#d5b382);color:var(--editorial-ground,#171a18)}
+#finale-tools #open-studio:active{background:#c1a078;color:#171a18}
+#finale-tools #open-studio:focus-visible{outline:3px solid #fff6e4;outline-offset:3px;box-shadow:0 0 0 6px #1d2821}
+
+@media(max-width:700px){.place-activities{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.place-activities article{margin:0}
+}
+
+
+/* Approved editorial foundation preserved — subtle festive balance only. */
+.adventure-dialog .journal>section{background:#23282f}
+
+.adventure-dialog .journal>section:first-child{background:#36343a}
+
+.adventure-dialog .journal>section:hover{background:#30363e}
+
+.adventure-dialog .journal>section:first-child:hover{background:#3a363c}
+
+.journal .journal-reward{background:#27262b;color:#fffaf0}
+
+.journal .journal-reward:first-of-type{background:#30232c}
+
+.journal .journal-reward small{color:#d0cec6}
+
+.journal [data-creation]{background:#3b2932}
+
+.journal section:first-child:before{color:#d4b88e}
+
+@media(min-width:1200px){.place-activities{max-width:1200px;margin-inline:auto;gap:28px}
+}
