@@ -1,5 +1,5 @@
 // One persistent media element keeps mobile playback permission across scene changes.
-function createVillageMusicBed(context, output, score) {
+function createVillageMusicBed(context, output, score, onPlaybackChange) {
   const tracks = {
     village:'01_accueil_atelier_winter_wonderland.mp3',
     calm:'02_jeux_calme_de_noel.mp3',
@@ -14,6 +14,15 @@ function createVillageMusicBed(context, output, score) {
   meter.fftSize = 512;
   context.createMediaElementSource(player).connect(gain).connect(meter).connect(output);
   let active = false, desired = '', current = '', timer, revision = 0, seasonal = 'winter';
+  let seasonSince=0, blocked=false, align=false;
+  const excerpts={christmas:'03_fete_18s.mp3',newyear:'04_fete_20s.mp3'};
+  player.addEventListener('canplay',()=>{
+    if(!align || !active || !festive() || current!==desired)return;
+    align=false;
+    const phase=(performance.now()-seasonSince)/1000;
+    if(Number.isFinite(player.duration) && phase<player.duration && Math.abs(player.currentTime-phase)>.35)player.currentTime=phase;
+  });
+  const festive=()=>seasonal==='christmas'||seasonal==='newyear';
   function ramp(node, target, time) {
     const now = context.currentTime;
     node.gain.cancelScheduledValues(now);
@@ -25,50 +34,56 @@ function createVillageMusicBed(context, output, score) {
     return document.querySelector('#adventure-dialog[open], #recovery-stage[open], #studio-dialog[open], #mission-dialog[open]') ? 'calm' : 'village';
   }
   function mix(playing) {
-    ramp(score, playing ? .09 : 1, .12);
+    ramp(score, festive()?0:(playing ? .09 : 1), .12);
     ramp(gain, playing ? .72 : 0, .12);
   }
-  player.addEventListener('playing', () => { if(active && current===desired) mix(true); });
+  player.addEventListener('playing', () => { if(active && current===desired) mix(true);onPlaybackChange(); });
   // Quiet tails measured on the four supplied masters. Keep the short pickup.
   const quietTail = {village:0, calm:.65, christmas:1, newyear:.8};
   player.addEventListener('timeupdate', () => {
-    if(active && !player.paused && !player.seeking && quietTail[current] &&
+    if(active && !festive() && !player.paused && !player.seeking && quietTail[current] &&
        player.currentTime >= player.duration - quietTail[current]) player.currentTime = 0;
   });
   for(const event of ['error','waiting','stalled']) player.addEventListener(event, () => mix(false));
   function load(next, token) {
     if (!active || token !== revision) return;
-    if (next !== current) {
+    if (next !== current || (festive()&&player.paused)) {
       player.pause();
       current = next;
       if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);
-      const file='v2-integrated/assets/music/'+tracks[next];
-      player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(window.VillagePublication?.source(file)||file);
+      const file='v2-integrated/assets/music/'+(festive()?excerpts[next]:tracks[next]);
+      player.loop=!festive();align=festive();blocked=false;
+      player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(festive()?file:(window.VillagePublication?.source(file)||file));
+
       gain.gain.cancelScheduledValues(context.currentTime);
       gain.gain.setValueAtTime(0, context.currentTime);
     }
     player.play().then(() => { if(active && token===revision) mix(true); })
-      .catch(() => { if(token===revision) mix(false); });
+      .catch(error => { if(token===revision){blocked=error.name==='NotAllowedError';mix(false);onPlaybackChange();} });
   }
+  player.addEventListener('pause',onPlaybackChange);
   function select(force=false) {
     if(!active) return;
     const scene=key();
-    const next=window.VillagePublication?.track(scene)||scene;
+    const next=festive()?seasonal:(window.VillagePublication?.track(scene)||scene);
     if(!force && next===desired) return;
     desired=next;
+    if(festive())ramp(score,0,.06);
     clearTimeout(timer);
     const token=++revision;
     if(current && current!==next && !player.paused) {
       ramp(gain,0,.06);
-      timer=setTimeout(()=>load(next,token),260);
+      timer=setTimeout(()=>load(next,token),festive()?90:260);
     } else load(next,token);
   }
   document.addEventListener('village:publication',()=>{if(active){current='';select(true);}});
   new MutationObserver(()=>select()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
   return {
-    start(){active=true;select(true);},
+    start(){active=true;blocked=false;select(true);},
     stop(){active=false;revision++;clearTimeout(timer);player.pause();mix(false);},
-    season(name){seasonal=name;select();},
+    season(name,offset=0){if(name!==seasonal||offset)seasonSince=performance.now()-offset;seasonal=name;select();},
+    blocked(){return blocked;},
+    audible(){return active && current===desired && !player.paused && player.readyState>=2;},
     stats(){const samples=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(samples);return {track:current,playing:!player.paused && player.readyState>=2,time:player.currentTime,level:Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)};}
   };
 }

@@ -59,3 +59,12 @@ Les tailles sont exprimées en octets. Les empreintes identifient les fichiers d
 | [site/v2-integrated/assets/workshop-desktop.avif](../site/v2-integrated/assets/workshop-desktop.avif) | Décor ou objet du Village · source OpenAI et dérivé local | 286594 | `b3079061e9a4402272e33dba63cf2f16b48de31e4e3ed1869320e9e80b84cb3b` |
 | [site/v2-integrated/assets/workshop-mobile.avif](../site/v2-integrated/assets/workshop-mobile.avif) | Décor ou objet du Village · source OpenAI et dérivé local | 237094 | `2029f9469073bab5564bfcaf28634cda3bf72b138da98b2997c534a546e39cda` |
 | [site/v2-integrated/assets/workshop-thumb.avif](../site/v2-integrated/assets/workshop-thumb.avif) | Décor ou objet du Village · source OpenAI et dérivé local | 33648 | `9e66ac68703203001f37ad670c3710482b15c19bf214e373cd1505ce4813f30d` |
+
+## Extraits des célébrations · Preview du 22 novembre 2026
+
+Les extraits utilisent les premières secondes des maîtres Suno distribués avec le Village. FFmpeg 7.1 copie leurs trames MP3 sans réencodage. Le calendrier fixe la fin du spectacle. Les notices des maîtres couvrent la provenance des extraits.
+
+| Fichier | Maître | Durée | Octets | SHA-256 |
+|---|---|---:|---:|---|
+| [03_fete_18s.mp3](../site/v2-integrated/assets/music/03_fete_18s.mp3) | 03 · Jingling Sleigh Bells | 18 s | 427628 | e6f5e4be6b31c8a8512297b9a2fcbd6f7be63d1fa8bfc60f8ed7acf8cb6febf2 |
+| [04_fete_20s.mp3](../site/v2-integrated/assets/music/04_fete_20s.mp3) | 04 · Mobile et contrôle partout | 20 s | 465548 | 011adff898a570802aa0db69402b369512755a049c7f797681f8e2d33a56dffb |

@@ -219,7 +219,7 @@ if(typeof module!=='undefined')module.exports=api;else root.VillageStory=api;
 ;
 /* Source: music-bed.js */
 // One persistent media element keeps mobile playback permission across scene changes.
-function createVillageMusicBed(context, output, score) {
+function createVillageMusicBed(context, output, score, onPlaybackChange) {
   const tracks = {
     village:'01_accueil_atelier_winter_wonderland.mp3',
     calm:'02_jeux_calme_de_noel.mp3',
@@ -234,6 +234,15 @@ function createVillageMusicBed(context, output, score) {
   meter.fftSize = 512;
   context.createMediaElementSource(player).connect(gain).connect(meter).connect(output);
   let active = false, desired = '', current = '', timer, revision = 0, seasonal = 'winter';
+  let seasonSince=0, blocked=false, align=false;
+  const excerpts={christmas:'03_fete_18s.mp3',newyear:'04_fete_20s.mp3'};
+  player.addEventListener('canplay',()=>{
+    if(!align || !active || !festive() || current!==desired)return;
+    align=false;
+    const phase=(performance.now()-seasonSince)/1000;
+    if(Number.isFinite(player.duration) && phase<player.duration && Math.abs(player.currentTime-phase)>.35)player.currentTime=phase;
+  });
+  const festive=()=>seasonal==='christmas'||seasonal==='newyear';
   function ramp(node, target, time) {
     const now = context.currentTime;
     node.gain.cancelScheduledValues(now);
@@ -245,50 +254,56 @@ function createVillageMusicBed(context, output, score) {
     return document.querySelector('#adventure-dialog[open], #recovery-stage[open], #studio-dialog[open], #mission-dialog[open]') ? 'calm' : 'village';
   }
   function mix(playing) {
-    ramp(score, playing ? .09 : 1, .12);
+    ramp(score, festive()?0:(playing ? .09 : 1), .12);
     ramp(gain, playing ? .72 : 0, .12);
   }
-  player.addEventListener('playing', () => { if(active && current===desired) mix(true); });
+  player.addEventListener('playing', () => { if(active && current===desired) mix(true);onPlaybackChange(); });
   // Quiet tails measured on the four supplied masters. Keep the short pickup.
   const quietTail = {village:0, calm:.65, christmas:1, newyear:.8};
   player.addEventListener('timeupdate', () => {
-    if(active && !player.paused && !player.seeking && quietTail[current] &&
+    if(active && !festive() && !player.paused && !player.seeking && quietTail[current] &&
        player.currentTime >= player.duration - quietTail[current]) player.currentTime = 0;
   });
   for(const event of ['error','waiting','stalled']) player.addEventListener(event, () => mix(false));
   function load(next, token) {
     if (!active || token !== revision) return;
-    if (next !== current) {
+    if (next !== current || (festive()&&player.paused)) {
       player.pause();
       current = next;
       if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);
-      const file='v2-integrated/assets/music/'+tracks[next];
-      player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(window.VillagePublication?.source(file)||file);
+      const file='v2-integrated/assets/music/'+(festive()?excerpts[next]:tracks[next]);
+      player.loop=!festive();align=festive();blocked=false;
+      player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(festive()?file:(window.VillagePublication?.source(file)||file));
+
       gain.gain.cancelScheduledValues(context.currentTime);
       gain.gain.setValueAtTime(0, context.currentTime);
     }
     player.play().then(() => { if(active && token===revision) mix(true); })
-      .catch(() => { if(token===revision) mix(false); });
+      .catch(error => { if(token===revision){blocked=error.name==='NotAllowedError';mix(false);onPlaybackChange();} });
   }
+  player.addEventListener('pause',onPlaybackChange);
   function select(force=false) {
     if(!active) return;
     const scene=key();
-    const next=window.VillagePublication?.track(scene)||scene;
+    const next=festive()?seasonal:(window.VillagePublication?.track(scene)||scene);
     if(!force && next===desired) return;
     desired=next;
+    if(festive())ramp(score,0,.06);
     clearTimeout(timer);
     const token=++revision;
     if(current && current!==next && !player.paused) {
       ramp(gain,0,.06);
-      timer=setTimeout(()=>load(next,token),260);
+      timer=setTimeout(()=>load(next,token),festive()?90:260);
     } else load(next,token);
   }
   document.addEventListener('village:publication',()=>{if(active){current='';select(true);}});
   new MutationObserver(()=>select()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
   return {
-    start(){active=true;select(true);},
+    start(){active=true;blocked=false;select(true);},
     stop(){active=false;revision++;clearTimeout(timer);player.pause();mix(false);},
-    season(name){seasonal=name;select();},
+    season(name,offset=0){if(name!==seasonal||offset)seasonSince=performance.now()-offset;seasonal=name;select();},
+    blocked(){return blocked;},
+    audible(){return active && current===desired && !player.paused && player.readyState>=2;},
     stats(){const samples=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(samples);return {track:current,playing:!player.paused && player.readyState>=2,time:player.currentTime,level:Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)};}
   };
 }
@@ -306,7 +321,19 @@ function setupAudio(){
  [72,71,69,67,64,67,69,null,71,69,67,66,67,null,null,null]];
  const harmony=[[55,59,62],[52,55,59],[48,52,55],[50,54,57],[55,59,62],[50,54,57],[57,60,64],[50,54,57],[52,55,59],[47,50,54],[48,52,55],[55,59,62],[57,60,64],[50,54,57],[55,59,62],[55,59,62]];
  let score, bed, wanted=false, revision=0, starting=false;
- function paint(){button.setAttribute('aria-pressed',String(soundEnabled));button.setAttribute('aria-label',soundEnabled?'Mettre la musique en pause':'Écouter la musique');}
+ let explicitlyMuted=false,festiveStarted=0;
+ try{explicitlyMuted=localStorage.getItem('village-musique-sourdine')==='1';}catch{}
+ const festive=()=>mode==='christmas'||mode==='newyear';
+ const mayPlay=()=>wanted||(festive()&&!explicitlyMuted&&Number(volume.value)>0);
+ function rememberMute(value){explicitlyMuted=value;try{if(value)localStorage.setItem('village-musique-sourdine','1');else localStorage.removeItem('village-musique-sourdine');}catch{}}
+ function celebration(next,offset=0){
+   if(!['winter','christmas','newyear'].includes(next))return;
+   const previous=mode;mode=next;if(festive())festiveStarted=performance.now()-offset;
+   if(next==='winter'&&!wanted){if(previous!=='winter')quiet(true);bed?.season(next);return;}
+   bed?.season(next,offset);
+   if(festive()&&mayPlay()&&!soundEnabled&&!document.hidden)start();
+ }
+ function paint(){const audible=soundEnabled&&(!festive()||!!bed?.audible());button.setAttribute('aria-pressed',String(audible));button.setAttribute('aria-label',audible?'Mettre la musique en pause':'Écouter la musique');}
  function voice(f,t,duration,gain=.05,type='wood',pan=0,bus=master){if(voices.size>100)return;const osc=audioContext.createOscillator(),amp=audioContext.createGain(),filter=audioContext.createBiquadFilter(),panner=audioContext.createStereoPanner?.()||audioContext.createGain();if(type==='wood')osc.setPeriodicWave(audioContext.createPeriodicWave(new Float32Array(8),new Float32Array([0,1,.15,.07,.025,.015,.005,.002])));else osc.type=type==='pad'?'triangle':'sine';osc.frequency.setValueAtTime(f,t);filter.type='lowpass';filter.frequency.value=type==='pad'?1100:type==='wood'?2100:6000;if(panner.pan)panner.pan.value=pan;amp.gain.setValueAtTime(.0001,t);amp.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),t+(type==='pad'?.75:.025));amp.gain.exponentialRampToValueAtTime(.0001,t+duration);osc.connect(filter).connect(amp).connect(panner).connect(bus);osc.start(t);osc.stop(t+duration+.03);voices.add(osc);osc.onended=()=>{voices.delete(osc);osc.disconnect();filter.disconnect();amp.disconnect();panner.disconnect();};}
  function noise(duration,gain,frequency,band='lowpass'){const size=Math.ceil(audioContext.sampleRate*duration),buffer=audioContext.createBuffer(1,size,audioContext.sampleRate),data=buffer.getChannelData(0);let prior=0;for(let i=0;i<size;i++){seed=seed*16807%2147483647;const n=seed/1073741824-1;prior=.7*prior+.3*n;data[i]=(band==='lowpass'?prior:n)*Math.pow(1-i/size,1.8);}const src=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),amp=audioContext.createGain();src.buffer=buffer;filter.type=band;filter.frequency.value=frequency;filter.Q.value=.8;amp.gain.value=gain;src.connect(filter).connect(amp).connect(master);src.start();voices.add(src);src.onended=()=>{voices.delete(src);src.disconnect();filter.disconnect();amp.disconnect();};}
  function note(index){if(!soundEnabled||audioContext?.state!=='running')return;const f=[523.25,587.33,659.25,783.99][index];if(!f)return;const t=audioContext.currentTime;[[1,.10],[2.756,.022],[4.07,.009]].forEach(([r,g])=>voice(f*r,t,2.4/r,g,'bell',index/6-.25));}
@@ -325,12 +352,12 @@ function setupAudio(){
  function fadeOut(suspend=false){clearInterval(timer);timer=null;clearTimeout(fadeTimer);if(!audioContext||!output)return;output.gain.cancelScheduledValues(audioContext.currentTime);output.gain.setTargetAtTime(0,audioContext.currentTime,.16);fadeTimer=setTimeout(async()=>{stop();if(suspend&&audioContext.state==='running')await audioContext.suspend();},800);}
  function setupGraph() {
    master=audioContext.createGain();compressor=audioContext.createDynamicsCompressor();compressor.threshold.value=-18;compressor.ratio.value=3;analyser=audioContext.createAnalyser();analyser.fftSize=1024;score=audioContext.createGain();score.connect(master);master.connect(compressor);const reverb=audioContext.createConvolver(),wet=audioContext.createGain(),length=Math.floor(audioContext.sampleRate*1.6),impulse=audioContext.createBuffer(2,length,audioContext.sampleRate);for(let channel=0;channel<2;channel++){const data=impulse.getChannelData(channel);for(let i=0;i<length;i++){seed=seed*16807%2147483647;data[i]=(seed/1073741824-1)*Math.pow(1-i/length,3)*.3;}}reverb.buffer=impulse;wet.gain.value=.19;master.connect(reverb).connect(wet).connect(compressor);output=audioContext.createGain();compressor.connect(output).connect(analyser);analyser.connect(audioContext.destination);
-   bed=createVillageMusicBed(audioContext,output,score);
-   bed.season(mode);
+   output.gain.value=0;bed=createVillageMusicBed(audioContext,output,score,paint);
+   bed.season(mode,festive()?performance.now()-festiveStarted:0);
    audioContext.addEventListener('statechange',()=>{
      if(audioContext.state!=='running'){
        starting=false;soundEnabled=false;stop();bed.stop();paint();
-     } else if(wanted && !document.hidden && !starting && !soundEnabled) start();
+     } else if(mayPlay() && !document.hidden && !starting && !soundEnabled) start();
    });
  }
  function quiet(suspend) {
@@ -350,7 +377,7 @@ function setupAudio(){
      if(!master) setupGraph();
      bed.start();
      await resumed;
-     if(token!==revision || !wanted || document.hidden) return;
+     if(token!==revision || !mayPlay() || document.hidden) return;
      if(audioContext.state!=='running') throw Error('audio interrupted');
      stop();soundEnabled=true;
      master.gain.setValueAtTime(2.6,audioContext.currentTime);
@@ -359,13 +386,14 @@ function setupAudio(){
      lastStart=performance.now();tick();timer=setInterval(tick,620);paint();
    } catch {
      if(token!==revision)return;
+     if(festive()){quiet(false);return;}
      wanted=false;quiet(false);showToast('Le son est en pause. Touchez Musique pour réessayer.');
    } finally { if(token===revision) starting=false; }
  }
  button.onclick=()=>{
-   if(soundEnabled || starting){wanted=false;quiet(true);}
+   if(soundEnabled || starting){rememberMute(true);wanted=false;quiet(true);}
    else {
-     wanted=true;
+     rememberMute(false);wanted=true;
      if(Number(volume.value)===0){volume.value=.25;state.audioPreference.volume=.25;}
      start();
    }
@@ -373,15 +401,15 @@ function setupAudio(){
  };
  volume.oninput=()=>{
    const value=Number(volume.value);state.audioPreference.volume=value;
-   if(!value){wanted=false;state.audioPreference.enabled=false;quiet(true);}
+   if(!value){rememberMute(true);wanted=false;state.audioPreference.enabled=false;quiet(true);}
    else if(output && soundEnabled){output.gain.cancelScheduledValues(audioContext.currentTime);output.gain.setTargetAtTime(value,audioContext.currentTime,.04);}
    saveState();
  };
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden) quiet(true);
-   else if(wanted) start();
+   else if(mayPlay()) start();
  });
- const rms=()=>{if(!analyser)return 0;const data=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(data);return Math.sqrt(data.reduce((v,x)=>v+x*x,0)/data.length);};window.VillageAudio={enabled:()=>soundEnabled,setCelebration(next){mode=next;bed?.season(mode);},setFestive(on){mode=on?'newyear':'winter';bed?.season(mode);},setRoom(next){const changed=room!==next;room=next;if(output&&soundEnabled){const t=audioContext.currentTime;output.gain.cancelScheduledValues(t);output.gain.setTargetAtTime(Number(volume.value)*.65,t,.15);output.gain.setTargetAtTime(Number(volume.value),t+.45,.3);if(changed&&next==='studio')effect('wood');}},note,effect,stats:()=>({enabled:soundEnabled,state:audioContext?.state||'not-created',volume:Number(volume.value),music:bed?.stats()||null,voices:voices.size,timer:timer!==null,rms:rms(),room,celebration:mode,lastStart,outputGain:output?.gain.value||0,fadeSeconds:.8,scoreBeat:beat,scoreBeats:64,scoreSeconds:39.68,foley:effects.slice(-20)}),stream:()=>{if(!analyser||!audioContext.createMediaStreamDestination)return;if(!stream){stream=audioContext.createMediaStreamDestination();analyser.connect(stream);}return stream.stream;}};paint();
+ const rms=()=>{if(!analyser)return 0;const data=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(data);return Math.sqrt(data.reduce((v,x)=>v+x*x,0)/data.length);};window.VillageAudio={enabled:()=>soundEnabled,setCelebration:celebration,offerCelebrationSound:()=>festive()&&!explicitlyMuted&&Number(volume.value)>0&&(audioContext?.state!=='running'||!!bed?.blocked()),enableCelebration(){if(festive()&&mayPlay()&&!document.hidden)start();},setFestive(on){mode=on?'newyear':'winter';bed?.season(mode);},setRoom(next){const changed=room!==next;room=next;if(output&&soundEnabled){const t=audioContext.currentTime;output.gain.cancelScheduledValues(t);output.gain.setTargetAtTime(Number(volume.value)*.65,t,.15);output.gain.setTargetAtTime(Number(volume.value),t+.45,.3);if(changed&&next==='studio')effect('wood');}},note,effect,stats:()=>({enabled:soundEnabled,state:audioContext?.state||'not-created',volume:Number(volume.value),music:bed?.stats()||null,voices:voices.size,timer:timer!==null,rms:rms(),room,celebration:mode,lastStart,outputGain:output?.gain.value||0,fadeSeconds:.8,scoreBeat:beat,scoreBeats:64,scoreSeconds:39.68,foley:effects.slice(-20)}),stream:()=>{if(!analyser||!audioContext.createMediaStreamDestination)return;if(!stream){stream=audioContext.createMediaStreamDestination();analyser.connect(stream);}return stream.stream;}};paint();
 }
 
 function setupCountdown(){
@@ -1030,7 +1058,7 @@ window.createVillageSnow=(getState,onFrame)=>{
  }
  function refresh(){cancelAnimationFrame(raf);raf=0;previous=0;stats.enabled=enabled();stats.paused=paused;stats.reason=document.hidden?'hidden':paused?'paused':mode==='off'?'disabled':mode==='auto'&&reduce.matches?'system-reduced-motion':!ctx?'canvas-unavailable':'running';if(enabled())raf=requestAnimationFrame(draw);else{ctx?.clearRect(0,0,w,h);onFrame(null);}}
  new ResizeObserver(resize).observe(host);resize();document.addEventListener('visibilitychange',refresh);reduce.addEventListener('change',refresh);refresh();
- window.RecoveryFX={setMode(value){if(['auto','full','reduced','off'].includes(value))mode=value;refresh();},pause(value){paused=!!value;refresh();},sendLight(name){if(['wishes','snow','gifts'].includes(name))flight={name,elapsed:0};},setEvent(value){event=value;eventStart=performance.now();eventTime=0;stats.event=value;stats.bursts=0;refresh();},stats:()=>({...stats,mode,eventTime:Math.round(eventTime*100)/100,elapsed:performance.now()-eventStart}),stop(){cancelAnimationFrame(raf);paused=true;refresh();}};
+ window.RecoveryFX={setMode(value){if(['auto','full','reduced','off'].includes(value))mode=value;refresh();},pause(value){paused=!!value;refresh();},sendLight(name){if(['wishes','snow','gifts'].includes(name))flight={name,elapsed:0};},setEvent(value,offset=0){if(!['christmas','newyear'].includes(value)&&window.RecoveryCalendar?.stats().current)return;event=value;eventStart=performance.now()-offset;eventTime=offset/1000;stats.event=value;stats.bursts=0;refresh();},stats:()=>({...stats,mode,eventTime:Math.round(eventTime*100)/100,elapsed:performance.now()-eventStart}),stop(){cancelAnimationFrame(raf);paused=true;refresh();}};
  return {stats:()=>({...stats,profile:{enabled:enabled()},raf:!!raf}),stop:()=>RecoveryFX.stop()};
 };
 ;
@@ -1418,22 +1446,37 @@ window.RecoveryObjects=(()=>{
 window.RecoveryCalendar=(()=>{
  const targets={christmas:new Date(2026,11,25),newyear:new Date(2027,0,1)};
  const keys={christmas:'village-des-lumieres-christmas-2026',newyear:'village-des-lumieres-reveillon-2027'};
- let testTime=null,current=null,timer,showTimer,started=false;const seenMemory=new Set();
+ let testTime=null,manual=null,current=null,timer,showTimer,started=false;const seenMemory=new Set();
  const now=()=>testTime===null?new Date():new Date(testTime);
  function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
  function seen(name){if(seenMemory.has(name))return true;try{return JSON.parse(localStorage.getItem(keys[name]))?.seen===true;}catch{return false;}}
  function mark(name){seenMemory.add(name);try{localStorage.setItem(keys[name],JSON.stringify({version:1,seen:true,reachedAt:now().toISOString()}));}catch{}}
  function eligible(name,date=now()){return date>=targets[name];}
+ function perform(name,replay,manualId=null,offset=0){
+  clearTimeout(showTimer);current=name;manual=manualId;
+  if(!manual)mark(name);
+  window.RecoveryFX?.setEvent(name,offset);window.VillageAudio?.setCelebration(name,offset);
+  document.documentElement.dataset.celebration=name;
+  document.dispatchEvent(new CustomEvent('recovery:celebration',{detail:{name,replay,manual:!!manual}}));
+  showTimer=setTimeout(stop,(name==='christmas'?18000:20000)-offset);
+  return true;
+ }
  function play(name,replay=false){
   if(!eligible(name)||(!replay&&!sameDay(now(),targets[name])))return false;
-  clearTimeout(showTimer);current=name;mark(name);window.RecoveryFX?.setEvent(name);window.VillageAudio?.setCelebration(name==='newyear'?'newyear':'christmas');
-  document.documentElement.dataset.celebration=name;document.dispatchEvent(new CustomEvent('recovery:celebration',{detail:{name,replay}}));
-  showTimer=setTimeout(stop,name==='christmas'?18000:20000);return true;
+  if(current&&!manual)return false;
+  return perform(name,replay);
  }
- function stop(){clearTimeout(showTimer);current=null;window.RecoveryFX?.setEvent(null);window.VillageAudio?.setCelebration('winter');delete document.documentElement.dataset.celebration;document.dispatchEvent(new Event('recovery:calendar'));}
- function tick(){const date=now();if(current&&!eligible(current,date))stop();for(const name of Object.keys(targets))if(sameDay(date,targets[name])&&!seen(name)&&!document.hidden)play(name);document.dispatchEvent(new Event('recovery:calendar'));}
+ function playManual(name,id,offset){
+  if(!Object.hasOwn(targets,name)||current||document.hidden||Object.values(targets).some(day=>sameDay(now(),day)))return false;
+  if(window.RecoveryFX?.stats().event==='finale'||document.querySelector('dialog[open], [aria-modal="true"]:not([hidden])')||
+     document.activeElement?.matches('input:not([type=button]),textarea,select,[contenteditable="true"]'))return false;
+  if(!Number.isFinite(offset)||offset<0||offset>=8000)return false;
+  return perform(name,false,id,offset);
+ }
+ function stop(){clearTimeout(showTimer);current=null;manual=null;window.RecoveryFX?.setEvent(null);window.VillageAudio?.setCelebration('winter');delete document.documentElement.dataset.celebration;document.dispatchEvent(new Event('recovery:calendar'));}
+ function tick(){const date=now();if(current&&!manual&&!eligible(current,date))stop();for(const name of Object.keys(targets))if(sameDay(date,targets[name])&&!seen(name)&&!document.hidden)play(name);document.dispatchEvent(new Event('recovery:calendar'));}
  function start(){if(started)return;started=true;tick();timer=setInterval(tick,500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});window.addEventListener('pageshow',tick);}
- const api={now,targets,eligible,seen,start,stop,replay:name=>eligible(name)&&seen(name)&&play(name,true),stats:()=>({now:now().toISOString(),current,christmasEligible:eligible('christmas'),newyearEligible:eligible('newyear')})};
+ const api={now,targets,eligible,seen,start,stop,playManual,stopManual:id=>{if(id&&manual===id)stop();},replay:name=>eligible(name)&&seen(name)&&play(name,true),stats:()=>({now:now().toISOString(),current,manual,christmasEligible:eligible('christmas'),newyearEligible:eligible('newyear')})};
  return api;
 })();
 ;
@@ -1472,7 +1515,11 @@ window.RecoveryCalendar=(()=>{
  const skipTravel=document.createElement('button');skipTravel.id='travel-skip';skipTravel.textContent='Passer l’approche';skipTravel.hidden=true;document.body.append(skipTravel);
  const dialog=document.createElement('dialog');dialog.id='recovery-stage';dialog.className='recovery-stage';dialog.setAttribute('aria-labelledby','stage-title');
  dialog.innerHTML='<div class="stage-toolbar"><a href="#" id="stage-back">← La place du village</a><span id="stage-chapter">01 / 03</span><button id="stage-skip" hidden>Passer la révélation</button><button id="stage-close" aria-label="Fermer la scène">×</button></div><div id="stage-content"></div>';document.body.append(dialog);
- const eventPanel=document.createElement('section');eventPanel.className='event-panel';eventPanel.hidden=true;eventPanel.innerHTML='<span class="event-date"></span><h2 id="event-title"></h2><p id="event-copy" role="status"></p><div class="event-actions"><button id="event-pause">Mettre les effets en pause</button><button id="event-off">Sans animation</button><button id="replay-christmas" hidden>Revoir Noël</button><button id="replay-newyear" hidden>Revoir le Réveillon</button></div>';$('.village-section').after(eventPanel);
+ const eventPanel=document.createElement('section');eventPanel.className='event-panel';eventPanel.hidden=true;eventPanel.innerHTML='<span class="event-date"></span><h2 id="event-title"></h2><p id="event-copy" role="status"></p><div class="event-actions"><button id="event-close" hidden>Fermer la fête</button><button id="event-sound" hidden>Activer le son de la fête</button><button id="event-pause">Mettre les effets en pause</button><button id="event-off">Sans animation</button><button id="replay-christmas" hidden>Revoir Noël</button><button id="replay-newyear" hidden>Revoir le Réveillon</button></div>';$('.village-section').after(eventPanel);
+ const closeShow=$('#event-close'),soundShow=$('#event-sound');
+ closeShow.onclick=()=>RecoveryCalendar.stop();soundShow.onclick=()=>VillageAudio.enableCelebration();
+ function showControls(){const active=!!RecoveryCalendar.stats().current;closeShow.hidden=!active;soundShow.hidden=!active||!VillageAudio.offerCelebrationSound();}
+ document.addEventListener('recovery:celebration',showControls);document.addEventListener('recovery:calendar',showControls);
  $('#event-pause').onclick=()=>{const paused=!RecoveryFX.stats().paused;RecoveryFX.pause(paused);document.documentElement.dataset.ambiencePaused=String(paused);$('#event-pause').textContent=paused?'Reprendre les effets':'Mettre les effets en pause';};$('#event-off').onclick=()=>{RecoveryFX.setMode('off');document.documentElement.dataset.effects='off';$('#fx-mode').value='off';};
  for(const key of ['christmas','newyear'])$('#replay-'+key).onclick=()=>RecoveryCalendar.replay(key);
  document.addEventListener('recovery:celebration',e=>{eventPanel.hidden=false;$('#event-title').textContent=e.detail.name==='christmas'?'Joyeux Noël.':'Bienvenue, 2027.';$('#event-copy').textContent=VillageStory.craftSummary(state).message;});

@@ -1,3 +1,9 @@
+## 22 novembre 2026 · Diffusion des fêtes sur Preview
+
+La candidate reprend la distribution publique du 21 novembre. La Preview des fêtes réutilise les moteurs officiels de Noël et du Nouvel An ainsi que leur horloge locale. Son lecteur reçoit uniquement l’état public d’un canal configuré. Un événement est joué une fois par onglet, durant sa fenêtre de participation de huit secondes. Le Studio, les dialogues, le mouvement réduit et les choix de son du visiteur sont pris en compte. Les trames des extraits 03 et 04 et leurs empreintes sont documentées dans [la notice des médias](MEDIAS.md).
+
+La suite locale contient 23 contrôles, dont les collisions avec les dates officielles, l’expiration, la conservation des sauvegardes et les reprises réseau bornées. Le paquet de démonstration et le rapport de validation du Bureau restent dans le projet administratif indépendant. Le canal de Production nécessite une décision ultérieure du propriétaire. La version canonique contrôlée pendant le lot est `b5d7f586`. [Village de Preview](https://fetes-preview.le-village-des-lumieres.pages.dev/).
+
 ## 22 novembre 2026 · Synchronisation avec la Production
 
 Le lecteur public du Bureau et les corrections UI du 21 novembre sont intégrés aux sources. La distribution Git garde son canal embarqué et ses paramètres IA locaux. La Production Pages utilise le canal Production et conserve son propre réglage du service créatif. Les données publiées sont validées par le lecteur avant application. Les manuels et les notices restent dans leur arborescence officielle. Le commit applicatif de référence est `e61cb7a56718206112db616ba074d684fda6a1de`. Pour reproduire les fichiers distribués, lancer `npm run build` puis `npm test`.
