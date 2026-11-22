@@ -50,7 +50,7 @@ function updateView() {
   $('#theme-welcome').textContent = VillageStory.themes[state.theme].welcome;
   $('#hero-title').textContent = hero.title;
   $('#hero-description').textContent = hero.description;
-  $('#hero-action').textContent = hero.label + ' ↗';
+  $('#hero-action').textContent = hero.label + (document.querySelector('#recovery-stage') ? '' : ' ↗');
   $('#hero-action').dataset.next = hero.next;
   $('#progress-number').textContent = String(count).padStart(2, '0');
   $('#progress-bar').setAttribute('aria-valuenow', String(count));
@@ -134,7 +134,7 @@ function successHeader() { return '<div class="mission-success"><span>✦</span>
 function dialogHead(icon, eyebrow, heading, description) {
   return `<span class="dialog-icon" aria-hidden="true">${icon}</span><span class="dialog-eyebrow">${eyebrow}</span><h2 id="mission-title">${heading}</h2><p>${description}</p>`;
 }
-function buttonGoText() { return 'Retourner au village ↗'; }
+function buttonGoText() { return document.querySelector('#recovery-stage') ? 'Retourner au village' : 'Retourner au village ↗'; }
 function closeButtonHTML() { return `<button class="dialog-primary" id="mission-return">${buttonGoText()}</button>`; }
 function wireReturnButton() {
   $('#mission-return')?.addEventListener('click', () => {

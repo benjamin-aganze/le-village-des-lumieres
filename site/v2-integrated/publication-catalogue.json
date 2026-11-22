@@ -1,0 +1,697 @@
+{
+  "fields": {
+    "copy-title": [
+      "text"
+    ],
+    "copy-sub": [
+      "text"
+    ],
+    "copy-desc": [
+      "text"
+    ],
+    "copy-mira": [
+      "text"
+    ],
+    "copy-eloi": [
+      "text"
+    ],
+    "copy-alba": [
+      "text"
+    ],
+    "copy-santa": [
+      "text"
+    ],
+    "copy-wish": [
+      "text"
+    ],
+    "copy-cta": [
+      "text"
+    ],
+    "copy-legal": [
+      "text"
+    ],
+    "place-wishes": [
+      "text",
+      "featured"
+    ],
+    "place-snow": [
+      "text",
+      "featured"
+    ],
+    "place-gifts": [
+      "text",
+      "featured"
+    ],
+    "game-seal": [
+      "text",
+      "featured"
+    ],
+    "game-mail": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "game-ink": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "game-mirrors": [
+      "text",
+      "featured"
+    ],
+    "game-flake": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "game-bells": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "game-lantern": [
+      "text",
+      "featured"
+    ],
+    "game-wrap": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "game-objects": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "game-lantern-path": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "game-constellation": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "game-collective": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "gift-card": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "gift-letter": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "gift-lantern": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "gift-snowglobe": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "gift-surprise-box": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "gift-constellation": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "gift-musical-memory": [
+      "text",
+      "visible",
+      "enabled",
+      "featured",
+      "start",
+      "end"
+    ],
+    "music-village": [
+      "assignment"
+    ],
+    "music-calm": [
+      "assignment"
+    ],
+    "music-christmas": [
+      "assignment"
+    ],
+    "music-newyear": [
+      "assignment"
+    ],
+    "media-approach-desktop": [
+      "replacement"
+    ],
+    "media-approach-mobile": [
+      "replacement"
+    ],
+    "media-bell-0": [
+      "replacement"
+    ],
+    "media-bell-1": [
+      "replacement"
+    ],
+    "media-bell-2": [
+      "replacement"
+    ],
+    "media-bell-3": [
+      "replacement"
+    ],
+    "media-bench": [
+      "replacement"
+    ],
+    "media-lantern": [
+      "replacement"
+    ],
+    "media-portrait": [
+      "replacement"
+    ],
+    "media-room": [
+      "replacement"
+    ],
+    "media-chalet-desktop": [
+      "replacement"
+    ],
+    "media-chalet-mobile": [
+      "replacement"
+    ],
+    "media-chalet-thumb": [
+      "replacement"
+    ],
+    "media-apple-touch-icon": [
+      "replacement"
+    ],
+    "media-favicon": [
+      "replacement"
+    ],
+    "media-horizontal": [
+      "replacement"
+    ],
+    "media-lanterne": [
+      "replacement"
+    ],
+    "media-01_accueil_atelier_winter_wonderland": [
+      "replacement"
+    ],
+    "media-02_jeux_calme_de_noel": [
+      "replacement"
+    ],
+    "media-03_celebration_noel_jingling_bells": [
+      "replacement"
+    ],
+    "media-04_ambiance_mobile_et_nouvel_an_a_evaluer": [
+      "replacement"
+    ],
+    "media-post-desktop": [
+      "replacement"
+    ],
+    "media-post-mobile": [
+      "replacement"
+    ],
+    "media-post-thumb": [
+      "replacement"
+    ],
+    "media-santa-desktop": [
+      "replacement"
+    ],
+    "media-santa-mobile": [
+      "replacement"
+    ],
+    "media-aller-mobile": [
+      "replacement"
+    ],
+    "media-aller-wide": [
+      "replacement"
+    ],
+    "media-passage-mobile": [
+      "replacement"
+    ],
+    "media-passage-wide": [
+      "replacement"
+    ],
+    "media-place-mobile": [
+      "replacement"
+    ],
+    "media-place-wide": [
+      "replacement"
+    ],
+    "media-pont-mobile": [
+      "replacement"
+    ],
+    "media-pont-wide": [
+      "replacement"
+    ],
+    "media-retour-mobile": [
+      "replacement"
+    ],
+    "media-retour-wide": [
+      "replacement"
+    ],
+    "media-ruelle-mobile": [
+      "replacement"
+    ],
+    "media-ruelle-wide": [
+      "replacement"
+    ],
+    "media-village-desktop": [
+      "replacement"
+    ],
+    "media-village-mobile": [
+      "replacement"
+    ],
+    "media-village-ouverture-540": [
+      "replacement"
+    ],
+    "media-village-ouverture-810": [
+      "replacement"
+    ],
+    "media-workshop-desktop": [
+      "replacement"
+    ],
+    "media-workshop-mobile": [
+      "replacement"
+    ],
+    "media-workshop-thumb": [
+      "replacement"
+    ]
+  },
+  "files": {
+    "bd94487fb75df088f105f9052606fb4cda0fb5d0958e08a051f3ef0073a1b65d": {
+      "kind": "image",
+      "path": "v2-integrated/assets/approach-desktop.avif"
+    },
+    "e95aac1150700668acca7f709ef7c296d32673d28384222a5366e565697a0b73": {
+      "kind": "image",
+      "path": "v2-integrated/assets/approach-mobile.avif"
+    },
+    "9808c31407ea35deea97986efefea2d908e4771fc73f36bb3c2827d82dee6636": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bell-0.webp"
+    },
+    "c6687ca1f340961c58cdac3629a42674b3c582f1eb6a4d29e3b5a90f39d411d7": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bell-1.webp"
+    },
+    "fae7ad7fc0c18d650c022b1be6c3cd10bf0dea746c37854d72a80fd99a6d7b2a": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bell-2.webp"
+    },
+    "4e5cf7b9a9800b775802a67d456ff28a855350ab0a1524a8782bec1c935aadad": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bell-3.webp"
+    },
+    "9aa136ef9f63d2f9eaeef6effd667b6fca36beb90d1282fa8c9cc3e3f7411343": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bench.avif"
+    },
+    "3105383bf0cf53dad7159dbfeb0c29150c52c4e17d73319cd6aab94b256a23e4": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/lantern.webp"
+    },
+    "a86e4381461969387c4d8f5622e4790c217dd0c7ed4a49e0fa163a2763927b43": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/portrait.avif"
+    },
+    "c40771a764e7dbd9ef74b9b4561fc1f6db74579179bfd24cdcbaee0a6e51a1d8": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/room.avif"
+    },
+    "815d2d610a226eb7f3108dd9df1e82442b03acdf5ebd4bc797fcedca2aa7c920": {
+      "kind": "image",
+      "path": "v2-integrated/assets/chalet-desktop.avif"
+    },
+    "73920d7e49b92cab09eab80adcc4a424aca1603754a19b618616f79c932ac9ce": {
+      "kind": "image",
+      "path": "v2-integrated/assets/chalet-mobile.avif"
+    },
+    "bc96be1f23537e7f418eac5792cd7d572d162fe91a902bdcfa8cffa61e837558": {
+      "kind": "image",
+      "path": "v2-integrated/assets/chalet-thumb.avif"
+    },
+    "e2a3908a57083d7a2b22e03e41aac08259016e5db115c948b29c3881f5786ea6": {
+      "kind": "image",
+      "path": "v2-integrated/assets/marque/apple-touch-icon.png"
+    },
+    "0655af41f4b002c34efaaf5bfc742fc72d12ff181c63b94505aa43e2457994fe": {
+      "kind": "image",
+      "path": "v2-integrated/assets/marque/favicon.png"
+    },
+    "c8cb392d431c267ff2d9d15c042c2b83ce3e33483788af7632583c001b8dc2e5": {
+      "kind": "image",
+      "path": "v2-integrated/assets/marque/horizontal.webp"
+    },
+    "589ed2fae74f4102a1901db1d6b8d461daf75b0313d9e5afa1ee908141c8bc5b": {
+      "kind": "image",
+      "path": "v2-integrated/assets/marque/lanterne.webp"
+    },
+    "3f7b0c25182543b97e19f4c09acc8943a2cc589b083b7b959825ee0e6a463e98": {
+      "kind": "audio",
+      "path": "v2-integrated/assets/music/01_accueil_atelier_winter_wonderland.mp3"
+    },
+    "6e775c17e7fc9b3586b33a0554dead5cf0ecaa60715759e1a5e493b0c53ff3b8": {
+      "kind": "audio",
+      "path": "v2-integrated/assets/music/02_jeux_calme_de_noel.mp3"
+    },
+    "d06c87222240d4ed3f5a43deb27d78114f7e1ac439b93879c8019f650f80a23b": {
+      "kind": "audio",
+      "path": "v2-integrated/assets/music/03_celebration_noel_jingling_bells.mp3"
+    },
+    "e0168ff13e5b876f0c7f30711a73789a9e86afe08e385a5ff02c7c5a8b73462c": {
+      "kind": "audio",
+      "path": "v2-integrated/assets/music/04_ambiance_mobile_et_nouvel_an_a_evaluer.mp3"
+    },
+    "097c798a37a6c367ff43f6d5ad4d5de815d939dbcba0077bda88f92d523c41e3": {
+      "kind": "image",
+      "path": "v2-integrated/assets/post-desktop.avif"
+    },
+    "6c16aa60dd55f399005a3803b674e4c620edd991402817999dea6d1a5ead1ae4": {
+      "kind": "image",
+      "path": "v2-integrated/assets/post-mobile.avif"
+    },
+    "2fbf02dee32349f46508a199707d87112d8e66e0dc003c8a099c6c72b84b938b": {
+      "kind": "image",
+      "path": "v2-integrated/assets/post-thumb.avif"
+    },
+    "a9b1bab4a073615b8d3b2f5b93ebbca70b1c39856c446cf4cd2e1ebc12c24811": {
+      "kind": "image",
+      "path": "v2-integrated/assets/santa-desktop.avif"
+    },
+    "38913d54ee1b8f248c263dbfc402a76b4788dc09f8c8b71b491bc441f4ec82f7": {
+      "kind": "image",
+      "path": "v2-integrated/assets/santa-mobile.avif"
+    },
+    "694ecd2e68d53e9620dedcb82fca8daf3236940c47cf655a10cf79fc2640abc2": {
+      "kind": "film",
+      "path": "v2-integrated/assets/streets/aller-mobile.mp4"
+    },
+    "429d78462bc6d63081f7f048a93c19077b68c180deb3b829fc47cc4c8d8fa6ec": {
+      "kind": "film",
+      "path": "v2-integrated/assets/streets/aller-wide.mp4"
+    },
+    "18d573067b184f9d1c997e5a9d3549a3936dbd59273e02ad8174cd6cdbab1fa2": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/passage-mobile.webp"
+    },
+    "dc94dfcf88a90f1e8ce4d566a549d382ff153bfeb58b82c4fa949daa9d0898a4": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/passage-wide.webp"
+    },
+    "3d44034b27d148de27d2690c829eaefc04f991bbaf9782a60728a4a6f695802a": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/place-mobile.webp"
+    },
+    "f2df2984e3a82dbcb0b0e938910054f904b199c5af8336a2b61c538fc0e6ae9a": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/place-wide.webp"
+    },
+    "88f5df6395259d3fdbb72fbcee48995ba3bea8a1ddac8087f52482c330946619": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/pont-mobile.webp"
+    },
+    "6a9382d8e2ddd2c1aeea401f9dc1e59bfca0b2ea8bfab293f90a9771f20623db": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/pont-wide.webp"
+    },
+    "b7d272885637469768552c7d0c616eece89951f823f1e5221fedf30cb53d5f81": {
+      "kind": "film",
+      "path": "v2-integrated/assets/streets/retour-mobile.mp4"
+    },
+    "7c04352f497b241d4002e73a3730993f95c405b835fa31b82c329cbebc1d5665": {
+      "kind": "film",
+      "path": "v2-integrated/assets/streets/retour-wide.mp4"
+    },
+    "f8dbc2debe24b9edf90861790f267d3fae34dbc6eefc80dc2d646732308eb569": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/ruelle-mobile.webp"
+    },
+    "82b449d1716932f11fda4364b7ff720590489f6e2c88034085b411bae9a3faab": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/ruelle-wide.webp"
+    },
+    "f86ae350c03d6bb414b00691a67989dca2edbdd632cbb5e96ed62ef6684e9595": {
+      "kind": "image",
+      "path": "v2-integrated/assets/village-desktop.avif"
+    },
+    "080775ff08d3a485cb43ce7bedfaab0699f4f7f6083b1cf0a84fbfccee4d4ab5": {
+      "kind": "image",
+      "path": "v2-integrated/assets/village-mobile.avif"
+    },
+    "ac43d5c2c85bd87a1e8a73416bbbf520d10f6cc99c99e246cb9ebacdd7df4efe": {
+      "kind": "image",
+      "path": "v2-integrated/assets/village-ouverture-540.avif"
+    },
+    "481cd33d92dff9f06efdcb6044e36b10ea839641d1b39da57deb773742da9d70": {
+      "kind": "image",
+      "path": "v2-integrated/assets/village-ouverture-810.avif"
+    },
+    "b3079061e9a4402272e33dba63cf2f16b48de31e4e3ed1869320e9e80b84cb3b": {
+      "kind": "image",
+      "path": "v2-integrated/assets/workshop-desktop.avif"
+    },
+    "2029f9469073bab5564bfcaf28634cda3bf72b138da98b2997c534a546e39cda": {
+      "kind": "image",
+      "path": "v2-integrated/assets/workshop-mobile.avif"
+    },
+    "9e66ac68703203001f37ad670c3710482b15c19bf214e373cd1505ce4813f30d": {
+      "kind": "image",
+      "path": "v2-integrated/assets/workshop-thumb.avif"
+    }
+  },
+  "slots": {
+    "media-approach-desktop": {
+      "kind": "image",
+      "path": "v2-integrated/assets/approach-desktop.avif"
+    },
+    "media-approach-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/approach-mobile.avif"
+    },
+    "media-bell-0": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bell-0.webp"
+    },
+    "media-bell-1": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bell-1.webp"
+    },
+    "media-bell-2": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bell-2.webp"
+    },
+    "media-bell-3": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bell-3.webp"
+    },
+    "media-bench": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/bench.avif"
+    },
+    "media-lantern": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/lantern.webp"
+    },
+    "media-portrait": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/portrait.avif"
+    },
+    "media-room": {
+      "kind": "image",
+      "path": "v2-integrated/assets/atelier-vivant/room.avif"
+    },
+    "media-chalet-desktop": {
+      "kind": "image",
+      "path": "v2-integrated/assets/chalet-desktop.avif"
+    },
+    "media-chalet-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/chalet-mobile.avif"
+    },
+    "media-chalet-thumb": {
+      "kind": "image",
+      "path": "v2-integrated/assets/chalet-thumb.avif"
+    },
+    "media-apple-touch-icon": {
+      "kind": "image",
+      "path": "v2-integrated/assets/marque/apple-touch-icon.png"
+    },
+    "media-favicon": {
+      "kind": "image",
+      "path": "v2-integrated/assets/marque/favicon.png"
+    },
+    "media-horizontal": {
+      "kind": "image",
+      "path": "v2-integrated/assets/marque/horizontal.webp"
+    },
+    "media-lanterne": {
+      "kind": "image",
+      "path": "v2-integrated/assets/marque/lanterne.webp"
+    },
+    "media-01_accueil_atelier_winter_wonderland": {
+      "kind": "audio",
+      "path": "v2-integrated/assets/music/01_accueil_atelier_winter_wonderland.mp3"
+    },
+    "media-02_jeux_calme_de_noel": {
+      "kind": "audio",
+      "path": "v2-integrated/assets/music/02_jeux_calme_de_noel.mp3"
+    },
+    "media-03_celebration_noel_jingling_bells": {
+      "kind": "audio",
+      "path": "v2-integrated/assets/music/03_celebration_noel_jingling_bells.mp3"
+    },
+    "media-04_ambiance_mobile_et_nouvel_an_a_evaluer": {
+      "kind": "audio",
+      "path": "v2-integrated/assets/music/04_ambiance_mobile_et_nouvel_an_a_evaluer.mp3"
+    },
+    "media-post-desktop": {
+      "kind": "image",
+      "path": "v2-integrated/assets/post-desktop.avif"
+    },
+    "media-post-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/post-mobile.avif"
+    },
+    "media-post-thumb": {
+      "kind": "image",
+      "path": "v2-integrated/assets/post-thumb.avif"
+    },
+    "media-santa-desktop": {
+      "kind": "image",
+      "path": "v2-integrated/assets/santa-desktop.avif"
+    },
+    "media-santa-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/santa-mobile.avif"
+    },
+    "media-aller-mobile": {
+      "kind": "film",
+      "path": "v2-integrated/assets/streets/aller-mobile.mp4"
+    },
+    "media-aller-wide": {
+      "kind": "film",
+      "path": "v2-integrated/assets/streets/aller-wide.mp4"
+    },
+    "media-passage-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/passage-mobile.webp"
+    },
+    "media-passage-wide": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/passage-wide.webp"
+    },
+    "media-place-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/place-mobile.webp"
+    },
+    "media-place-wide": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/place-wide.webp"
+    },
+    "media-pont-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/pont-mobile.webp"
+    },
+    "media-pont-wide": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/pont-wide.webp"
+    },
+    "media-retour-mobile": {
+      "kind": "film",
+      "path": "v2-integrated/assets/streets/retour-mobile.mp4"
+    },
+    "media-retour-wide": {
+      "kind": "film",
+      "path": "v2-integrated/assets/streets/retour-wide.mp4"
+    },
+    "media-ruelle-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/ruelle-mobile.webp"
+    },
+    "media-ruelle-wide": {
+      "kind": "image",
+      "path": "v2-integrated/assets/streets/ruelle-wide.webp"
+    },
+    "media-village-desktop": {
+      "kind": "image",
+      "path": "v2-integrated/assets/village-desktop.avif"
+    },
+    "media-village-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/village-mobile.avif"
+    },
+    "media-village-ouverture-540": {
+      "kind": "image",
+      "path": "v2-integrated/assets/village-ouverture-540.avif"
+    },
+    "media-village-ouverture-810": {
+      "kind": "image",
+      "path": "v2-integrated/assets/village-ouverture-810.avif"
+    },
+    "media-workshop-desktop": {
+      "kind": "image",
+      "path": "v2-integrated/assets/workshop-desktop.avif"
+    },
+    "media-workshop-mobile": {
+      "kind": "image",
+      "path": "v2-integrated/assets/workshop-mobile.avif"
+    },
+    "media-workshop-thumb": {
+      "kind": "image",
+      "path": "v2-integrated/assets/workshop-thumb.avif"
+    }
+  }
+}

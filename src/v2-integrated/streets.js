@@ -53,7 +53,7 @@ window.VillageStreets = (() => {
   function landing(key, complete) {
     if (key === 'place') {
       return `<p>${locations.place.intro}</p><nav class="street-index" aria-label="Les rues de la Place">${Object.entries(locations).filter(([,s]) => s.game).map(([id,s]) =>
-        `<button data-street="${id}"><span>${s.title}</span><small>${VillageActivities.get(s.game).title}</small><b aria-hidden="true">↗</b></button>`).join('')}</nav>${movement()}`;
+        `<button data-street="${id}"><span>${s.title}</span><small>${VillageActivities.get(s.game).title}</small><b aria-hidden="true"></b></button>`).join('')}</nav>${movement()}`;
     }
     const street = locations[key], game = VillageActivities.get(street.game);
     return `<p>${street.intro}</p><div class="street-actions"><button class="street-primary" data-activity="${game.id}">${game.title} <span aria-hidden="true">→</span></button>

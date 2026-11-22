@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="v2-integrated/edition.css">
 
   <link rel="stylesheet" href="v2-integrated/reveil.css">
+  <script defer src="v2-integrated/publication.js" data-channel="embedded"></script>
   <script defer src="v2-integrated/reveil.js"></script>
   <script defer src="v2-integrated/village-core.js"></script>
   <script defer src="v2-integrated/village-ateliers.js"></script>
@@ -36,7 +37,7 @@
         <button class="icon-button sound-button" id="sound-toggle" aria-label="Activer les sons" aria-pressed="false" title="Activer les sons">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="sound-slash" d="m16 9 5 6m0-6-5 6"/></svg>
         </button>
-        <label class="volume-label">Volume <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.25"></label><button class="text-button" id="help-button">Comment jouer <span aria-hidden="true">↗</span></button><button type="button" id="explore-streets" class="text-button" hidden>Explorer les rues ↗</button><button id="open-journal" class="text-button">Carnet</button>
+        <label class="volume-label">Volume <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.25"></label><button class="text-button" id="help-button">Comment jouer</button><button type="button" id="explore-streets" class="text-button" hidden>Explorer les rues</button><button id="open-journal" class="text-button">Carnet</button>
       </div>
     </header>
 
@@ -162,10 +163,10 @@
           </svg>
           <canvas id="snow-canvas" aria-hidden="true"></canvas>
           <div class="scene-overlay" aria-hidden="true"></div>
-          <div class="location-chip chip-wishes" aria-hidden="true"><span class="chip-symbol">✉</span> La Poste aux souhaits <span class="chip-arrow">↗</span></div>
-          <div class="location-chip chip-snow" aria-hidden="true"><span class="chip-symbol">❄</span> L'Atelier des flocons <span class="chip-arrow">↗</span></div>
-          <div class="location-chip chip-tree" aria-hidden="true"><span class="chip-symbol">✦</span> Le Grand Sapin <span class="chip-arrow">↗</span></div>
-          <div class="location-chip chip-gifts" aria-hidden="true"><span class="chip-symbol">🎁</span> Le Chalet des cadeaux <span class="chip-arrow">↗</span></div>
+          <div class="location-chip chip-wishes" aria-hidden="true"><span class="chip-symbol">✉</span> La Poste aux souhaits <span class="chip-arrow"></span></div>
+          <div class="location-chip chip-snow" aria-hidden="true"><span class="chip-symbol">❄</span> L'Atelier des flocons <span class="chip-arrow"></span></div>
+          <div class="location-chip chip-tree" aria-hidden="true"><span class="chip-symbol">✦</span> Le Grand Sapin <span class="chip-arrow"></span></div>
+          <div class="location-chip chip-gifts" aria-hidden="true"><span class="chip-symbol">🎁</span> Le Chalet des cadeaux <span class="chip-arrow"></span></div>
           <div class="scene-finale" id="scene-finale" role="status" aria-live="polite"><span>✧</span> La magie est revenue au village ! <span>✧</span></div>
         </div>
       <section class="hero" aria-labelledby="hero-title">
@@ -173,7 +174,7 @@
           <div class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span> UNE AVENTURE AU CŒUR DE L'HIVER</div>
           <h1 id="hero-title"><span><b>La nuit des</b></span><span><em>Lumières.</em></span></h1>
           <p id="hero-description">Une quête relie les trois maisons. Dans chacune, des découvertes différentes nourriront vos cadeaux.</p>
-          <button type="button" id="hero-action" class="primary-link">Commencer l’aventure ↗</button>
+          <button type="button" id="hero-action" class="primary-link">Commencer l’aventure</button>
         </div>
         <div class="progress-panel" aria-live="polite" aria-atomic="true">
           <span class="progress-kicker">TA QUÊTE</span>
@@ -206,7 +207,7 @@
     <p>Oriente les trois anneaux à la Poste, guide le faisceau de l’Atelier, puis assemble ton cadeau au Chalet. Tes choix se retrouveront dans la finale et le Studio.</p>
     <p>Quand tu as trouvé les trois éclats, clique sur le grand sapin : une surprise t'attend.</p>
     <div class="help-icons" aria-hidden="true"><span>✉</span><span>❄</span><span>🎁</span><span>✦</span></div>
-    <button class="dialog-primary" id="help-go">C'est parti ! <span aria-hidden="true">↗</span></button>
+    <button class="dialog-primary" id="help-go">C'est parti !</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

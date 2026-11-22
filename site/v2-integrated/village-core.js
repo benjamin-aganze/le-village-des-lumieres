@@ -261,7 +261,9 @@ function createVillageMusicBed(context, output, score) {
     if (next !== current) {
       player.pause();
       current = next;
-      player.src = 'v2-integrated/assets/music/' + tracks[next];
+      if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);
+      const file='v2-integrated/assets/music/'+tracks[next];
+      player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(window.VillagePublication?.source(file)||file);
       gain.gain.cancelScheduledValues(context.currentTime);
       gain.gain.setValueAtTime(0, context.currentTime);
     }
@@ -270,7 +272,8 @@ function createVillageMusicBed(context, output, score) {
   }
   function select(force=false) {
     if(!active) return;
-    const next=key();
+    const scene=key();
+    const next=window.VillagePublication?.track(scene)||scene;
     if(!force && next===desired) return;
     desired=next;
     clearTimeout(timer);
@@ -280,6 +283,7 @@ function createVillageMusicBed(context, output, score) {
       timer=setTimeout(()=>load(next,token),260);
     } else load(next,token);
   }
+  document.addEventListener('village:publication',()=>{if(active){current='';select(true);}});
   new MutationObserver(()=>select()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
   return {
     start(){active=true;select(true);},
@@ -967,7 +971,7 @@ window.VillageStudio=(()=>{
  dialog.querySelectorAll('.studio-fields input,.studio-fields select,.studio-fields textarea').forEach(el=>el.addEventListener('input',()=>{const previousGift=draft.gift,previousName=draft.giftName;read();if(el.id==='studio-tone')helper.querySelector('[data-writing=tone]').value=draft.tone;if(el.id==='studio-collection')helper.querySelector('[data-writing=occasion]').value=draft.collection==='newyear'?'newyear':'winter';hasUserDraft=true;if(el.id==='studio-collection'&&draft.collection==='newyear'){draft.style='newyear';$('#studio-style').value='newyear';}const names={star:'L’étoile des possibles',globe:'La boule des rencontres',lantern:'La lanterne des départs'};if(el.id==='studio-gift'&&previousName===names[previousGift]){draft.giftName=names[draft.gift];$('#studio-giftName').value=draft.giftName;}dirty=true;$('#studio-canvas').dataset.ready='false';render();}));
  let suggestionIndex=0,greetingIndex=0;
  $('#studio-greetings').onclick=()=>{if(!confirm('Remplacer uniquement la salutation et la signature ? Ton message reste conservé.'))return;let next;do{next=M.suggest(getState(),draft.tone,draft.collection,++greetingIndex);}while(next.salutation===draft.salutation);draft.salutation=next.salutation;draft.signature=next.signature;dirty=true;fields();render();status('Salutation et signature proposées localement.');};
- $('#studio-suggest').onclick=()=>{if((dirty||hasUserDraft)&&!confirm('Remplacer le message modifié par une nouvelle suggestion ?'))return;let next;do{next=M.suggest(getState(),draft.tone,draft.collection,++suggestionIndex);}while(next.message===draft.message);draft.message=next.message;dirty=true;fields();render();status('Suggestion locale adaptée à ton aventure et au ton choisi.');};
+ $('#studio-suggest').onclick=()=>{if((dirty||hasUserDraft)&&!confirm('Remplacer le message modifié par une nouvelle suggestion ?'))return;let next;do{next=M.suggest(getState(),draft.tone,draft.collection,++suggestionIndex);}while(next.message===draft.message);draft.message=window.VillagePublication?.text('copy-wish',next.message)||next.message;dirty=true;fields();render();status('Suggestion locale adaptée à ton aventure et au ton choisi.');};
  $('#studio-reset').onclick=()=>{if(!confirm('Recommencer cette carte et retirer sa photo ? Le brouillon enregistré reste conservé.'))return;draft=M.suggest(getState(),'warm',draft.collection);creativeArt?.close?.();creativeArt=null;creativeVariant=0;removePhoto();dirty=false;hasUserDraft=false;fields();render();};
  function getState(){return window.getVillageStudioState();}
  function currentCrop(){return {zoom:Number($('#studio-zoom').value),x:Number($('#studio-x').value),y:Number($('#studio-y').value)}}
@@ -1083,7 +1087,7 @@ function updateView() {
   $('#theme-welcome').textContent = VillageStory.themes[state.theme].welcome;
   $('#hero-title').textContent = hero.title;
   $('#hero-description').textContent = hero.description;
-  $('#hero-action').textContent = hero.label + ' ↗';
+  $('#hero-action').textContent = hero.label + (document.querySelector('#recovery-stage') ? '' : ' ↗');
   $('#hero-action').dataset.next = hero.next;
   $('#progress-number').textContent = String(count).padStart(2, '0');
   $('#progress-bar').setAttribute('aria-valuenow', String(count));
@@ -1167,7 +1171,7 @@ function successHeader() { return '<div class="mission-success"><span>✦</span>
 function dialogHead(icon, eyebrow, heading, description) {
   return `<span class="dialog-icon" aria-hidden="true">${icon}</span><span class="dialog-eyebrow">${eyebrow}</span><h2 id="mission-title">${heading}</h2><p>${description}</p>`;
 }
-function buttonGoText() { return 'Retourner au village ↗'; }
+function buttonGoText() { return document.querySelector('#recovery-stage') ? 'Retourner au village' : 'Retourner au village ↗'; }
 function closeButtonHTML() { return `<button class="dialog-primary" id="mission-return">${buttonGoText()}</button>`; }
 function wireReturnButton() {
   $('#mission-return')?.addEventListener('click', () => {
@@ -1463,7 +1467,7 @@ window.RecoveryCalendar=(()=>{
   observer.observe(manifesto.querySelector('.chapter-cards'));
  }
  tools.before(manifesto);
- ['wishes','snow','gifts'].forEach((key,i)=>{const b=document.createElement('button');b.className='chapter-card';b.dataset.recoveryChapter=key;b.innerHTML=`<span class="chapter-no">0${i+1}</span><div class="card-art">${key==='wishes'?sealSVG([0,0,0],false):key==='snow'?facetSVG([0,0,0]).svg:RecoveryObjects.svg({kind:'lantern',ribbon:'crimson'})}</div><span class="card-title">${names[key]}</span><span class="card-description">${['Le chemin du souhait','Accorder l’hiver','Assembler ce que l’on transmet'][i]}</span><span class="card-arrow">↗</span>`;b.onclick=()=>open(key,b);$('.chapter-cards').append(b);});
+ ['wishes','snow','gifts'].forEach((key,i)=>{const b=document.createElement('button');b.className='chapter-card';b.dataset.recoveryChapter=key;b.innerHTML=`<span class="chapter-no">0${i+1}</span><div class="card-art">${key==='wishes'?sealSVG([0,0,0],false):key==='snow'?facetSVG([0,0,0]).svg:RecoveryObjects.svg({kind:'lantern',ribbon:'crimson'})}</div><span class="card-title">${names[key]}</span><span class="card-description">${['Le chemin du souhait','Accorder l’hiver','Assembler ce que l’on transmet'][i]}</span><span class="card-arrow" aria-hidden="true"></span>`;b.onclick=()=>open(key,b);$('.chapter-cards').append(b);});
  const curtain=document.createElement('div');curtain.className='recovery-curtain';curtain.setAttribute('aria-hidden','true');curtain.innerHTML='<span></span><span></span>';document.body.append(curtain);
  const skipTravel=document.createElement('button');skipTravel.id='travel-skip';skipTravel.textContent='Passer l’approche';skipTravel.hidden=true;document.body.append(skipTravel);
  const dialog=document.createElement('dialog');dialog.id='recovery-stage';dialog.className='recovery-stage';dialog.setAttribute('aria-labelledby','stage-title');
@@ -1478,7 +1482,7 @@ window.RecoveryCalendar=(()=>{
  function animateTitle(){
   const title=$('#hero-title'),complete=state.chapters.tree;document.documentElement.dataset.recoveryComplete=String(complete);title.innerHTML=complete?'<span><b>Cette nuit</b></span><span><em>vous ressemble.</em></span>':'<span><b>La nuit des</b></span><span><em>Lumières.</em></span>';
   $('#hero-description').textContent=complete?'Un souhait, une lumière, un cadeau. Retrouvez ce que vous avez créé.':'Dessinez un souhait. Accordez l’hiver. Offrez une lumière qui ne ressemble qu’à vous.';
-  $('#hero-action').textContent=complete?'Retrouver ma lumière ↗':'Commencer la traversée ↗';
+  $('#hero-action').textContent=complete?'Retrouver ma lumière':'Commencer la traversée';
  }
  function refresh(){animateTitle();document.documentElement.dataset.intention=state.choices.intention||'comfort';document.querySelectorAll('[data-recovery-chapter]').forEach(b=>b.classList.toggle('chapter-done',state.chapters[b.dataset.recoveryChapter]));}
  document.addEventListener('village:view',refresh);refresh();
@@ -1521,7 +1525,7 @@ window.RecoveryCalendar=(()=>{
   for(const [value,label] of values){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.choice=value;b.setAttribute('aria-pressed',String(selected===value));b.onclick=()=>{handler(value);group.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));};group.append(b);}return group;
  }
  function persist(){saveState();updateView();}
- function locked(key,trigger){origin=trigger;active='locked';$('#stage-chapter').textContent=names[key];$('#stage-content').innerHTML='<section class="locked-composition"><span>CHAQUE FENÊTRE A SON HISTOIRE</span><h1 id="stage-title" tabindex="-1">Une lumière<br><em>ouvre la suivante.</em></h1><p>'+escapeHtml(model.getHero(state).description)+'</p><button class="recovery-primary" id="locked-next">Rejoindre le prochain lieu ↗</button></section>';dialog.showModal();$('#stage-title').focus();$('#locked-next').onclick=()=>{dialog.close();open(model.getHero(state).next,origin);};}
+ function locked(key,trigger){origin=trigger;active='locked';$('#stage-chapter').textContent=names[key];$('#stage-content').innerHTML='<section class="locked-composition"><span>CHAQUE FENÊTRE A SON HISTOIRE</span><h1 id="stage-title" tabindex="-1">Une lumière<br><em>ouvre la suivante.</em></h1><p>'+escapeHtml(model.getHero(state).description)+'</p><button class="recovery-primary" id="locked-next">Rejoindre le prochain lieu</button></section>';dialog.showModal();$('#stage-title').focus();$('#locked-next').onclick=()=>{dialog.close();open(model.getHero(state).next,origin);};}
  function status(text){$('#puzzle-status').textContent=text;}
  function replaceArt(markup){
   const host=$('#interactive-art'),old=[...host.querySelectorAll('[data-ring] circle:last-child')].map(n=>({cx:n.getAttribute('cx'),cy:n.getAttribute('cy')})),oldMirrors=[...host.querySelectorAll('path[data-mirror]')].map(n=>n.getAttribute('transform'));
@@ -1533,7 +1537,7 @@ window.RecoveryCalendar=(()=>{
  }
  function outcome(key){
   window.VillageAdventure?.chapterWon(key);
-  VillageAudio.effect('complete');const f=VillageStory.craftSummary(state);$('#mission-outcome').innerHTML=`<div class="mission-result"><span class="result-line"></span><p>${escapeHtml(key==='wishes'?'La fenêtre de Mira s’éclaire. Votre intention guidera le faisceau de l’Atelier.':key==='snow'?f.winter+' Les matières du cadeau en garderont la trace.':f.name+' · '+f.material+' · '+f.ribbon)}</p><button class="recovery-primary" id="next-chapter">${key==='wishes'?'Entrer à l’Atelier ↗':key==='snow'?'Retrouver Alba ↗':'Porter mes éclats au Sapin ↗'}</button><button class="recovery-text" id="return-world">Voir la lumière sur la place</button></div>`;
+  VillageAudio.effect('complete');const f=VillageStory.craftSummary(state);$('#mission-outcome').innerHTML=`<div class="mission-result"><span class="result-line"></span><p>${escapeHtml(key==='wishes'?'La fenêtre de Mira s’éclaire. Votre intention guidera le faisceau de l’Atelier.':key==='snow'?f.winter+' Les matières du cadeau en garderont la trace.':f.name+' · '+f.material+' · '+f.ribbon)}</p><button class="recovery-primary" id="next-chapter">${key==='wishes'?'Entrer à l’Atelier':key==='snow'?'Retrouver Alba':'Porter mes éclats au Sapin'}</button><button class="recovery-text" id="return-world">Voir la lumière sur la place</button></div>`;
   $('#next-chapter').onclick=()=>{RecoveryFX.sendLight(key);dialog.close();active=null;open(key==='wishes'?'snow':key==='snow'?'gifts':'tree',origin);};$('#return-world').onclick=close;
   if(window.gsap&&motion())gsap.fromTo($('.mission-result'),{y:20,opacity:0},{y:0,opacity:1,duration:.8});
  }
@@ -1599,14 +1603,14 @@ window.RecoveryCalendar=(()=>{
    await Promise.all([VillageScene.focusPlace('tree'),new Promise(resolve=>{finaleTimer=setTimeout(resolve,4500);skipTravel.onclick=()=>{clearTimeout(finaleTimer);VillageScene.focusPlace('tree',{instant:true});resolve();};})]);skipTravel.hidden=true;skipTravel.textContent='Passer l’approche';
   }
   frame.classList.remove('finale-sequence');
-  await revealScene(()=>{dialog.showModal();$('#stage-chapter').textContent='LA GRANDE ILLUMINATION';$('#stage-content').innerHTML=`<section class="finale-composition">${roomPicture('tree')}<figure class="finale-object">${RecoveryObjects.svg(state.recovery.gift,[true,true,true],'final')}<figcaption>${escapeHtml(f.name)}</figcaption></figure><div class="finale-copy"><span>VOTRE NUIT · VOTRE LUMIÈRE</span><h1 id="stage-title" tabindex="-1">${state.choices.intention==='wonder'?'Les possibles<br><em>s’illuminent.</em>':state.choices.intention==='sharing'?'La lumière<br><em>se partage.</em>':'Une fenêtre.<br><em>Un peu de chaleur.</em>'}</h1><p>${escapeHtml(f.message)}</p><p class="finale-detail">${escapeHtml(f.name+' · '+f.material+' · '+f.ribbon)}</p>${f.discoveries?'<p class="finale-discoveries">'+escapeHtml(f.discoveries)+'</p>':''}<div id="finale-actions" hidden><button class="recovery-primary" id="santa-meeting">Quelqu’un vous attend ↗</button><button class="recovery-text" id="finale-studio-new">Écrire au Studio des souhaits</button></div></div></section>`;$('#stage-title').focus({preventScroll:true});});
+  await revealScene(()=>{dialog.showModal();$('#stage-chapter').textContent='LA GRANDE ILLUMINATION';$('#stage-content').innerHTML=`<section class="finale-composition">${roomPicture('tree')}<figure class="finale-object">${RecoveryObjects.svg(state.recovery.gift,[true,true,true],'final')}<figcaption>${escapeHtml(f.name)}</figcaption></figure><div class="finale-copy"><span>VOTRE NUIT · VOTRE LUMIÈRE</span><h1 id="stage-title" tabindex="-1">${state.choices.intention==='wonder'?'Les possibles<br><em>s’illuminent.</em>':state.choices.intention==='sharing'?'La lumière<br><em>se partage.</em>':'Une fenêtre.<br><em>Un peu de chaleur.</em>'}</h1><p>${escapeHtml(f.message)}</p><p class="finale-detail">${escapeHtml(f.name+' · '+f.material+' · '+f.ribbon)}</p>${f.discoveries?'<p class="finale-discoveries">'+escapeHtml(f.discoveries)+'</p>':''}<div id="finale-actions" hidden><button class="recovery-primary" id="santa-meeting">Quelqu’un vous attend</button><button class="recovery-text" id="finale-studio-new">Écrire au Studio des souhaits</button></div></div></section>`;$('#stage-title').focus({preventScroll:true});});
   RecoveryFX.setEvent('finale');VillageAudio.effect('finale');$('#stage-skip').hidden=false;
   const finish=()=>{clearTimeout(finaleTimer);$('#finale-actions').hidden=false;$('#stage-skip').hidden=true;RecoveryFX.setEvent(null);};$('#stage-skip').onclick=finish;
   if(window.gsap&&motion())gsap.fromTo('.finale-object',{opacity:0,scale:.85,rotationY:-18},{opacity:1,scale:1,rotationY:0,duration:1.5,ease:'power2.inOut'});
   finaleTimer=setTimeout(finish,motion()?1500:0);$('#santa-meeting').onclick=santa;$('#finale-studio-new').onclick=()=>openStudio();
  }
  function santa(){
-  if(!state.chapters.tree)return;active='santa';VillageAudio.setRoom('santa');const f=VillageStory.craftSummary(state);$('#stage-chapter').textContent='L’ATELIER DU PÈRE NOËL';$('#stage-content').innerHTML=`<section class="santa-composition"><figure class="santa-portrait">${roomPicture('santa','santa-master')}<figcaption>Auprès du feu · le Chalet des cadeaux</figcaption></figure><div class="santa-copy"><span>UNE LUMIÈRE POUR CHAQUE FENÊTRE</span><h1 id="stage-title" tabindex="-1">Je reconnais<br><em>votre lumière.</em></h1><p>Mira m’a confié votre intention. Éloi en a fait ${state.choices.winterMethod==='sparkling'?'un cristal de neige':'un souffle de neige douce'}. Et Alba lui a donné cette forme : ${escapeHtml(f.name.toLowerCase())}.</p><blockquote>${escapeHtml(f.message)}</blockquote><p>Le plus beau de ce cadeau, c’est le geste que vous y avez laissé. Vos mots, votre lumière.</p><button class="recovery-primary" id="santa-studio">Composer mon souvenir ↗</button></div></section>`;$('#stage-title').focus({preventScroll:true});$('#santa-studio').onclick=()=>{VillageState.completeChapter('santa',state);persist();openStudio();};if(window.gsap&&motion())gsap.fromTo('.santa-portrait',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.8,ease:'power3.inOut'});
+  if(!state.chapters.tree)return;active='santa';VillageAudio.setRoom('santa');const f=VillageStory.craftSummary(state);$('#stage-chapter').textContent='L’ATELIER DU PÈRE NOËL';$('#stage-content').innerHTML=`<section class="santa-composition"><figure class="santa-portrait">${roomPicture('santa','santa-master')}<figcaption>Auprès du feu · le Chalet des cadeaux</figcaption></figure><div class="santa-copy"><span>UNE LUMIÈRE POUR CHAQUE FENÊTRE</span><h1 id="stage-title" tabindex="-1">Je reconnais<br><em>votre lumière.</em></h1><p>Mira m’a confié votre intention. Éloi en a fait ${state.choices.winterMethod==='sparkling'?'un cristal de neige':'un souffle de neige douce'}. Et Alba lui a donné cette forme : ${escapeHtml(f.name.toLowerCase())}.</p><blockquote>${escapeHtml(f.message)}</blockquote><p>Le plus beau de ce cadeau, c’est le geste que vous y avez laissé. Vos mots, votre lumière.</p><button class="recovery-primary" id="santa-studio">Composer mon souvenir</button></div></section>`;$('#stage-title').focus({preventScroll:true});$('#santa-studio').onclick=()=>{VillageState.completeChapter('santa',state);persist();openStudio();};if(window.gsap&&motion())gsap.fromTo('.santa-portrait',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.8,ease:'power3.inOut'});
  }
  function openStudio(){dialog.close();active=null;RecoveryFX.setEvent(null);VillageAudio.setRoom('studio');VillageStudio.open(state);}
  $('#studio-dialog').addEventListener('close',()=>{if(!dialog.open&&document.activeElement===document.body&&origin?.isConnected)origin.focus({preventScroll:true});});

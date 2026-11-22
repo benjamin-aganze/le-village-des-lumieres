@@ -577,9 +577,9 @@ html[data-effects=off] .mission-copy::before,html[data-ambience-paused=true] .mi
 .scene-destinations .spot { background:#090b1040; border-left-color:#d6bf8b66; }
 .chapter-card .card-art { overflow:hidden; border-radius:16px; }
 .chapter-card .card-art svg { display:none; }
-.chapter-card:nth-child(1) .card-art { background:url('assets/post-thumb.avif') center/cover; }
-.chapter-card:nth-child(2) .card-art { background:url('assets/workshop-thumb.avif') center/cover; }
-.chapter-card:nth-child(3) .card-art { background:url('assets/chalet-thumb.avif') center/cover; }
+.chapter-card:nth-child(1) .card-art { background:var(--media-post-thumb, url('assets/post-thumb.avif')) center/cover; }
+.chapter-card:nth-child(2) .card-art { background:var(--media-workshop-thumb, url('assets/workshop-thumb.avif')) center/cover; }
+.chapter-card:nth-child(3) .card-art { background:var(--media-chalet-thumb, url('assets/chalet-thumb.avif')) center/cover; }
 .card-title { margin-top:22px; }
 .stage-toolbar { background:#090b10ed; min-height:68px; }
 .mission-composition { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(350px,1fr); min-height:calc(100dvh - 68px); background:#090b10; }
@@ -925,9 +925,9 @@ html[data-effects=off] .scene-frame.collective-lit #house-wishes,html[data-effec
 .adventure-dialog[data-material-scene] .paper-letter p{font:20px/1.45 var(--font-editorial,Georgia,serif);color:var(--letter-ink,#102118)}
 .adventure-dialog[data-material-scene] .paper-letter :is(span,small){font-size:12px;color:var(--letter-ink,#102118)}
 .adventure-dialog[data-material-scene] .mailboxes{gap:12px;margin-top:45px}
-.adventure-dialog[data-material-scene] .mailboxes button{position:relative;min-height:90px;padding:50px 10px 10px;background:linear-gradient(#1b171411,#1b1714e8),url('assets/post-thumb.avif') center/cover;box-shadow:2px 8px 10px #120d0944;text-shadow:0 2px 3px #000;font-size:12px;border-color:#c4a47766}
-.adventure-dialog[data-material-scene] .mailboxes button:nth-child(2){background-image:linear-gradient(#12202b22,#12202be8),url('assets/workshop-thumb.avif')}
-.adventure-dialog[data-material-scene] .mailboxes button:nth-child(3){background-image:linear-gradient(#361a1f11,#361a1fe8),url('assets/chalet-thumb.avif')}
+.adventure-dialog[data-material-scene] .mailboxes button{position:relative;min-height:90px;padding:50px 10px 10px;background:linear-gradient(#1b171411,#1b1714e8),var(--media-post-thumb, url('assets/post-thumb.avif')) center/cover;box-shadow:2px 8px 10px #120d0944;text-shadow:0 2px 3px #000;font-size:12px;border-color:#c4a47766}
+.adventure-dialog[data-material-scene] .mailboxes button:nth-child(2){background-image:linear-gradient(#12202b22,#12202be8),var(--media-workshop-thumb, url('assets/workshop-thumb.avif'))}
+.adventure-dialog[data-material-scene] .mailboxes button:nth-child(3){background-image:linear-gradient(#361a1f11,#361a1fe8),var(--media-chalet-thumb, url('assets/chalet-thumb.avif'))}
 .adventure-dialog[data-material-scene] .ink-letter{padding:65px 40px;transform:perspective(1000px) rotateX(12deg) rotateZ(-3deg);min-height:360px;border-radius:1px;background:repeating-linear-gradient(0deg,#f1e5c5,#f4e9cd 2px,#eee0bf 3px);box-shadow:3px 18px 20px #160c0866,inset 0 0 70px #a9854a30}
 .adventure-dialog[data-material-scene] .ink-words{gap:55px 16px;font-style:italic;font-size:clamp(19px,2.4vw,29px)}
 .adventure-dialog[data-material-scene] .ink-lamp{background:radial-gradient(ellipse 180px 160px at var(--beam-x,30%) var(--beam-y,40%),#ffe5a87a,#e7b55e11 70%,transparent)}
@@ -963,7 +963,7 @@ html[data-effects=off] .scene-frame.collective-lit #house-wishes,html[data-effec
 .photo-piece:nth-child(3){clip-path:inset(0 0 60% 0);transform-origin:50% 20%}
 .photo-physical-lamp .local-wick{position:absolute;left:53%;top:55%;width:5%;height:5%;background:radial-gradient(ellipse,#fffad8,#ffcb60aa 40%,transparent 70%);filter:drop-shadow(0 0 15px #ffd38c);opacity:0;transition:opacity .8s}
 .photo-physical-lamp.complete .local-wick{opacity:.9}
-.assembly-part .part-icon{display:block!important;width:100%;height:80px;background-image:url('assets/atelier-vivant/lantern.webp');background-repeat:no-repeat;background-size:contain;background-position:center;color:transparent!important;font-size:0}
+.assembly-part .part-icon{display:block!important;width:100%;height:80px;background-image:var(--media-lantern, url('assets/atelier-vivant/lantern.webp'));background-repeat:no-repeat;background-size:contain;background-position:center;color:transparent!important;font-size:0}
 .assembly-part:nth-child(1) .part-icon{clip-path:inset(70% 0 0 0)}
 .assembly-part:nth-child(2) .part-icon{clip-path:inset(35% 0 20% 0)}
 .assembly-part:nth-child(3) .part-icon{clip-path:inset(0 0 55% 0)}
@@ -1766,3 +1766,38 @@ html body,.app-shell,.village-section,.chapter-index,.recovery-settings { backgr
   .site-header .village-signature { width:32px; aspect-ratio:1; flex:none; }
   .site-header .brand .compact-name { display:block; }
 }
+
+/* Informations conservées sur papier chez Mira et Éloi, sur fond sombre chez Alba. */
+.mission-copy .chapter-reward {
+  color:var(--village-muted);
+  font:400 14px/1.55 var(--village-read);
+}
+.mission-composition:is(.wishes,.snow) .mission-copy .chapter-reward { color:var(--paper-muted) }
+
+/* Même dessin directionnel sur les commandes et les repères photographiques. */
+:is(#help-button,#help-go,#explore-streets,#hero-action,#next-chapter,#locked-next,
+    #santa-meeting,#santa-studio,#mission-return,#atelier-inspect,.card-arrow,.chip-arrow,[data-street] b)::after {
+  content:"";
+  display:inline-block;
+  inline-size:.88em;
+  block-size:.88em;
+  vertical-align:-.025em;
+  background:currentColor;
+  clip-path:polygon(20% 16%,84% 16%,84% 80%,73% 80%,73% 35%,24% 84%,16% 76%,65% 27%,20% 27%);
+}
+:is(#help-button,#help-go,#explore-streets,#hero-action,#next-chapter,#locked-next,
+    #santa-meeting,#santa-studio,#mission-return,#atelier-inspect)::after { margin-inline-start:.4em }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :is(#help-button,#help-go,#explore-streets,#hero-action,#next-chapter,#locked-next,
+      #santa-meeting,#santa-studio,#mission-return,#atelier-inspect):is(:hover,:focus-visible):not(:active)::after,
+  .chapter-card:is(:hover,:focus-visible):not(:active) .card-arrow::after,
+  [data-street]:is(:hover,:focus-visible):not(:active) b::after { transform:translate(1px,-1px) }
+}
+@media (forced-colors:active) {
+  :is(#help-button,#help-go,#explore-streets,#hero-action,#next-chapter,#locked-next,
+      #santa-meeting,#santa-studio,#mission-return,#atelier-inspect,.card-arrow,.chip-arrow,[data-street] b)::after {
+    forced-color-adjust:none; background:ButtonText;
+  }
+}
+.mission-composition:is(.wishes,.snow) .writing-tools summary { color:var(--paper-ink) }
+#studio-dialog .studio-layout .writing-tools :is(summary,.writing-status) { color:var(--desk-ink) }

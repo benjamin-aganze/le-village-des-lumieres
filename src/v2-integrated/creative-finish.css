@@ -57,3 +57,38 @@
   .site-header .village-signature { width:32px; aspect-ratio:1; flex:none; }
   .site-header .brand .compact-name { display:block; }
 }
+
+/* Informations conservées sur papier chez Mira et Éloi, sur fond sombre chez Alba. */
+.mission-copy .chapter-reward {
+  color:var(--village-muted);
+  font:400 14px/1.55 var(--village-read);
+}
+.mission-composition:is(.wishes,.snow) .mission-copy .chapter-reward { color:var(--paper-muted) }
+
+/* Même dessin directionnel sur les commandes et les repères photographiques. */
+:is(#help-button,#help-go,#explore-streets,#hero-action,#next-chapter,#locked-next,
+    #santa-meeting,#santa-studio,#mission-return,#atelier-inspect,.card-arrow,.chip-arrow,[data-street] b)::after {
+  content:"";
+  display:inline-block;
+  inline-size:.88em;
+  block-size:.88em;
+  vertical-align:-.025em;
+  background:currentColor;
+  clip-path:polygon(20% 16%,84% 16%,84% 80%,73% 80%,73% 35%,24% 84%,16% 76%,65% 27%,20% 27%);
+}
+:is(#help-button,#help-go,#explore-streets,#hero-action,#next-chapter,#locked-next,
+    #santa-meeting,#santa-studio,#mission-return,#atelier-inspect)::after { margin-inline-start:.4em }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :is(#help-button,#help-go,#explore-streets,#hero-action,#next-chapter,#locked-next,
+      #santa-meeting,#santa-studio,#mission-return,#atelier-inspect):is(:hover,:focus-visible):not(:active)::after,
+  .chapter-card:is(:hover,:focus-visible):not(:active) .card-arrow::after,
+  [data-street]:is(:hover,:focus-visible):not(:active) b::after { transform:translate(1px,-1px) }
+}
+@media (forced-colors:active) {
+  :is(#help-button,#help-go,#explore-streets,#hero-action,#next-chapter,#locked-next,
+      #santa-meeting,#santa-studio,#mission-return,#atelier-inspect,.card-arrow,.chip-arrow,[data-street] b)::after {
+    forced-color-adjust:none; background:ButtonText;
+  }
+}
+.mission-composition:is(.wishes,.snow) .writing-tools summary { color:var(--paper-ink) }
+#studio-dialog .studio-layout .writing-tools :is(summary,.writing-status) { color:var(--desk-ink) }

@@ -1,3 +1,7 @@
+## 22 novembre 2026 · Synchronisation avec la Production
+
+Le lecteur public du Bureau et les corrections UI du 21 novembre sont intégrés aux sources. La distribution Git garde son canal embarqué et ses paramètres IA locaux. La Production Pages utilise le canal Production et conserve son propre réglage du service créatif. Les données publiées sont validées par le lecteur avant application. Les manuels et les notices restent dans leur arborescence officielle. Le commit applicatif de référence est `e61cb7a56718206112db616ba074d684fda6a1de`. Pour reproduire les fichiers distribués, lancer `npm run build` puis `npm test`.
+
 # Transmission documentaire du Village
 
 ## Édition du 20 novembre 2026

@@ -1,12 +1,12 @@
 (() => {
   'use strict';
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches || document.hidden || location.hash) return;
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   try {
     const key = 'village-reveil-session-v1';
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, '1');
   } catch { return; }
+  if (!reduced?.addEventListener || reduced.matches || document.hidden || location.hash) return;
 
   const veil = document.createElement('div');
   veil.className = 'reveil-voile';
@@ -38,7 +38,11 @@
     stand.append(lamp, glow);
     veil.append(stand);
     document.body.append(veil);
-    deadline = setTimeout(finish, 2050);
+    if (getComputedStyle(veil).animationName !== 'reveil-voile') { finish(); return; }
+    veil.addEventListener('animationend', event => {
+      if (event.target === veil) finish();
+    });
+    deadline = setTimeout(finish, 2600);
   };
   lamp.onerror = finish;
   lamp.src = 'v2-integrated/assets/marque/lanterne.webp';

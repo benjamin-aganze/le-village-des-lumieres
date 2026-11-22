@@ -41,7 +41,9 @@ function createVillageMusicBed(context, output, score) {
     if (next !== current) {
       player.pause();
       current = next;
-      player.src = 'v2-integrated/assets/music/' + tracks[next];
+      if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);
+      const file='v2-integrated/assets/music/'+tracks[next];
+      player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(window.VillagePublication?.source(file)||file);
       gain.gain.cancelScheduledValues(context.currentTime);
       gain.gain.setValueAtTime(0, context.currentTime);
     }
@@ -50,7 +52,8 @@ function createVillageMusicBed(context, output, score) {
   }
   function select(force=false) {
     if(!active) return;
-    const next=key();
+    const scene=key();
+    const next=window.VillagePublication?.track(scene)||scene;
     if(!force && next===desired) return;
     desired=next;
     clearTimeout(timer);
@@ -60,6 +63,7 @@ function createVillageMusicBed(context, output, score) {
       timer=setTimeout(()=>load(next,token),260);
     } else load(next,token);
   }
+  document.addEventListener('village:publication',()=>{if(active){current='';select(true);}});
   new MutationObserver(()=>select()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
   return {
     start(){active=true;select(true);},
