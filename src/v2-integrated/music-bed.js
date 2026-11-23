@@ -15,6 +15,7 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
   context.createMediaElementSource(player).connect(gain).connect(meter).connect(output);
   let active = false, desired = '', current = '', timer, revision = 0, seasonal = 'winter';
   let seasonSince=0, blocked=false;
+  let renderedFile='', loadedSeason='';
   const excerpts={christmas:'04_veillee_35s.mp3',newyear:'03_reveillon_45s.mp3'};
   let lastCorrection=-Infinity;
   function synchronize(){
@@ -49,15 +50,29 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
        player.currentTime >= player.duration - quietTail[current]) player.currentTime = 0;
   });
   for(const event of ['error','waiting','stalled']) player.addEventListener(event, () => mix(false));
-  function load(next, token) {
+  async function load(next, token) {
     if (!active || token !== revision) return;
-    if (next !== current || (festive()&&player.paused)) {
+    if (next !== current || (festive()&&loadedSeason!==seasonal) || (!festive()&&loadedSeason)) {
       player.pause();
       current = next;
       if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);
       const file='v2-integrated/assets/music/'+(festive()?excerpts[next]:tracks[next]);
       player.loop=!festive();lastCorrection=-Infinity;blocked=false;
-      player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(festive()?file:(window.VillagePublication?.source(file)||file));
+      if(festive()){
+        // A complete local object URL is seekable even when the static host answers Range with HTTP 200.
+        try{
+          const response=await fetch(file);
+          if(!response.ok)throw Error('Média indisponible');
+          const bytes=await response.blob();
+          if(!active || revision!==token)return;
+          player.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));loadedSeason=seasonal;
+        }catch{if(token===revision){blocked=true;onPlaybackChange();}return;}
+      }else{
+        loadedSeason='';
+        player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(window.VillagePublication?.source(file)||file);
+      }
+      renderedFile=file.split('/').pop();
+
 
       gain.gain.cancelScheduledValues(context.currentTime);
       gain.gain.setValueAtTime(0, context.currentTime);
@@ -88,6 +103,6 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
     season(name,offset=0){if(name!==seasonal||offset)seasonSince=performance.now()-offset;seasonal=name;select();},
     blocked(){return blocked;},
     audible(){return active && current===desired && !player.paused && player.readyState>=2;},
-    stats(){const samples=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(samples);return {track:current,file:player.currentSrc.split('/').pop(),playing:!player.paused && player.readyState>=2,time:player.currentTime,level:Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)};}
+    stats(){const samples=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(samples);return {track:current,file:renderedFile,playing:!player.paused && player.readyState>=2,time:player.currentTime,level:Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)};}
   };
 }
