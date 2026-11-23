@@ -6,14 +6,14 @@
   if(url.protocol!=='https:'||url.pathname!=='/publications/v1/celebrations/'+channel)return;
   const key='village-fete-v1-'+channel;
   let socket, retry, attempts=0, epoch=0, request=0, pending=null, timer, lastRevision=-1, active=null;
-  const types={christmas:['christmas',18000],new_year:['newyear',20000]};
+  const types={christmas:['christmas',35000],new_year:['newyear',45000]};
   const visible=()=>!document.hidden&&navigator.onLine;
   function clearPending(){clearTimeout(timer);pending=null;}
   function stop(){clearPending();if(active)window.RecoveryCalendar?.stopManual(active);active=null;}
   function join(){
     const p=pending;if(!p||!visible())return;
     const age=p.offset+performance.now()-p.received;
-    if(age>=8000){clearPending();return;}
+    if(age>=15000){clearPending();return;}
     const cal=window.RecoveryCalendar;
     if(cal?.playManual && window.RecoveryFX && window.VillageAudio){
       try{
@@ -42,7 +42,7 @@
       if(active===e.id)return;
       stop();
       const offset=s.serverTime-e.startsAt+(now-sent);
-      if(offset>=8000)return;
+      if(offset>=15000)return;
       pending={id:e.id,name:type[0],offset,received:now};join();
     }catch{if(generation===epoch&&seq===request)stop();}
   }

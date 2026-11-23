@@ -15,11 +15,11 @@ function fixture(initial){
   const api=window.RecoveryCalendar;api.start();
   return {api,document,events,storage,timeouts,hooks,setDate:d=>{instant=+d;},sensitive:v=>{busy=v;}};
 }
-for(const [name,day,length] of [['christmas',new Date(2026,11,25),18000],['newyear',new Date(2027,0,1),20000]]){
+for(const [name,day,length] of [['christmas',new Date(2026,11,25),35000],['newyear',new Date(2027,0,1),45000]]){
   test(name+' manuel, arrivée tardive, fermeture et priorité du jour officiel',()=>{
     const t=fixture(new Date(2026,10,22,12));const before=t.api.now().getTime();
     t.sensitive(true);assert.equal(t.api.playManual(name,'fixture',0),false);t.sensitive(false);
-    assert.equal(t.api.playManual(name,'tard',8000),false);
+    assert.equal(t.api.playManual(name,'tard',15000),false);
     assert.equal(t.api.playManual(name,'unique',3000),true);
     assert.equal(t.api.playManual(name,'autre',0),false);
     assert.equal([...t.timeouts.values()][0].ms,length-3000);

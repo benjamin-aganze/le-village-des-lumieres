@@ -14,7 +14,7 @@ window.RecoveryCalendar=(()=>{
   window.RecoveryFX?.setEvent(name,offset);window.VillageAudio?.setCelebration(name,offset);
   document.documentElement.dataset.celebration=name;
   document.dispatchEvent(new CustomEvent('recovery:celebration',{detail:{name,replay,manual:!!manual}}));
-  showTimer=setTimeout(stop,(name==='christmas'?18000:20000)-offset);
+  showTimer=setTimeout(stop,(name==='christmas'?35000:45000)-offset);
   return true;
  }
  function play(name,replay=false){
@@ -26,7 +26,7 @@ window.RecoveryCalendar=(()=>{
   if(!Object.hasOwn(targets,name)||current||document.hidden||Object.values(targets).some(day=>sameDay(now(),day)))return false;
   if(window.RecoveryFX?.stats().event==='finale'||document.querySelector('dialog[open], [aria-modal="true"]:not([hidden])')||
      document.activeElement?.matches('input:not([type=button]),textarea,select,[contenteditable="true"]'))return false;
-  if(!Number.isFinite(offset)||offset<0||offset>=8000)return false;
+  if(!Number.isFinite(offset)||offset<0||offset>=15000)return false;
   return perform(name,false,id,offset);
  }
  function stop(){clearTimeout(showTimer);current=null;manual=null;window.RecoveryFX?.setEvent(null);window.VillageAudio?.setCelebration('winter');delete document.documentElement.dataset.celebration;document.dispatchEvent(new Event('recovery:calendar'));}

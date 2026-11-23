@@ -68,3 +68,12 @@ Les extraits utilisent les premières secondes des maîtres Suno distribués ave
 |---|---|---:|---:|---|
 | [03_fete_18s.mp3](../site/v2-integrated/assets/music/03_fete_18s.mp3) | 03 · Jingling Sleigh Bells | 18 s | 427628 | e6f5e4be6b31c8a8512297b9a2fcbd6f7be63d1fa8bfc60f8ed7acf8cb6febf2 |
 | [04_fete_20s.mp3](../site/v2-integrated/assets/music/04_fete_20s.mp3) | 04 · Mobile et contrôle partout | 20 s | 465548 | 011adff898a570802aa0db69402b369512755a049c7f797681f8e2d33a56dffb |
+
+## Montages cinématographiques du 22 novembre · Preview
+
+Deux dérivés locaux des maîtres du Village, avec fondus et mixage original des salves du Réveillon.
+
+| Maître Suno | Dérivé | Durée | Empreinte du dérivé |
+|---|---|---:|---|
+| 04_ambiance_mobile_et_nouvel_an_a_evaluer.mp3 | 04_veillee_35s.mp3 | 35 s | 49e7f1087fb22dd0b2c1803b876ac5b82dd136feaac54ce1fae9c746ceb347df |
+| 03_celebration_noel_jingling_bells.mp3 | 03_reveillon_45s.mp3 | 45 s | 69dadc98b5162322c7227f18e6cdb61e46a6dc6913a7ac68994f8c17b68aaa0e |

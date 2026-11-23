@@ -1,3 +1,7 @@
+## 22 novembre 2026 · La Veillée enchantée et Le Grand Réveillon
+
+La candidate de Preview reprend `e4d25fe`. Noël utilise la piste 04 durant 35 secondes. Le Réveillon utilise la piste 03 durant 45 secondes, avec des montées, détonations, crépitements et échos issus de la partition du moteur. La fenêtre d’entrée est désormais de quinze secondes. La lumière des maisons et du sapin utilise les repères de la scène courante. Le calendrier officiel partage la même mise en scène que la diffusion distante. Le propriétaire réserve la décision de Production après revue humaine. [Notice des médias](MEDIAS.md).
+
 ## 22 novembre 2026 · Diffusion des fêtes sur Preview
 
 La candidate reprend la distribution publique du 21 novembre. La Preview des fêtes réutilise les moteurs officiels de Noël et du Nouvel An ainsi que leur horloge locale. Son lecteur reçoit uniquement l’état public d’un canal configuré. Un événement est joué une fois par onglet, durant sa fenêtre de participation de huit secondes. Le Studio, les dialogues, le mouvement réduit et les choix de son du visiteur sont pris en compte. Les trames des extraits 03 et 04 et leurs empreintes sont documentées dans [la notice des médias](MEDIAS.md).

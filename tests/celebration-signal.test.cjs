@@ -3,7 +3,7 @@ const code=fs.readFileSync(path.join(__dirname,'../site/v2-integrated/celebratio
 const id='c81cc26f-1ca0-4309-a7fd-8f820d3b34be';
 function visitor(age=0,storage=new Map()){
  const sockets=[],timers=new Map(),events=[],calls=[],closed=[],hooks={};let tick=0,next=0;
- const current={schema:1,revision:1,channel:'preview',serverTime:100000+age,status:'active',event:{id,type:'christmas',startsAt:100000,expiresAt:118000}};
+ const current={schema:1,revision:1,channel:'preview',serverTime:100000+age,status:'active',event:{id,type:'christmas',startsAt:100000,expiresAt:135000}};
  const document={hidden:false,currentScript:{dataset:{channel:'preview',signal:'https://example.test/publications/v1/celebrations/preview'}},addEventListener:(k,f)=>hooks[k]=f};
  class Socket{constructor(){sockets.push(this);}close(){}};
  const pending=()=>new Promise(ok=>setImmediate(ok));
@@ -17,7 +17,7 @@ test('Le signal consulte une fois, ignore doublons et rechargement et coupe la f
  p.current.revision=2;p.current.status='cancelled';await p.changed();assert.deepEqual(p.closed,[id]);
 });
 test('Un nouveau visiteur tardif, expiré, hors canal ou sans stockage poursuit la visite',async()=>{
- for(const age of [8000,17999,18000,18500]){const p=visitor(age);await p.changed();assert.equal(p.events.length,0);}
+ for(const age of [15000,34999,35000,35500]){const p=visitor(age);await p.changed();assert.equal(p.events.length,0);}
  for(const change of [{status:'ended'},{status:'cancelled'},{channel:'production'}]){const p=visitor();Object.assign(p.current,change);await p.changed();assert.equal(p.events.length,0);}
  const p=visitor(100,{get(){throw Error('Stockage refusé')}});await p.changed();assert.equal(p.events.length,0);
 });

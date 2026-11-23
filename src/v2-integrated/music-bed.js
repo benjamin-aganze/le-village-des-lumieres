@@ -15,7 +15,7 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
   context.createMediaElementSource(player).connect(gain).connect(meter).connect(output);
   let active = false, desired = '', current = '', timer, revision = 0, seasonal = 'winter';
   let seasonSince=0, blocked=false, align=false;
-  const excerpts={christmas:'03_fete_18s.mp3',newyear:'04_fete_20s.mp3'};
+  const excerpts={christmas:'04_veillee_35s.mp3',newyear:'03_reveillon_45s.mp3'};
   player.addEventListener('canplay',()=>{
     if(!align || !active || !festive() || current!==desired)return;
     align=false;
@@ -84,6 +84,6 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
     season(name,offset=0){if(name!==seasonal||offset)seasonSince=performance.now()-offset;seasonal=name;select();},
     blocked(){return blocked;},
     audible(){return active && current===desired && !player.paused && player.readyState>=2;},
-    stats(){const samples=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(samples);return {track:current,playing:!player.paused && player.readyState>=2,time:player.currentTime,level:Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)};}
+    stats(){const samples=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(samples);return {track:current,file:player.currentSrc.split('/').pop(),playing:!player.paused && player.readyState>=2,time:player.currentTime,level:Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)};}
   };
 }
