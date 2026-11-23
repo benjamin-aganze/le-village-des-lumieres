@@ -1,0 +1,4 @@
+# Feuille de route du Village public
+
+- **Livré le 23 novembre 2026** — réception des fêtes distantes, participation de quinze secondes, Noël 35 s / piste 04 et Nouvel An 45 s / piste 03. [Contrat visiteur et construction](CELEBRATIONS.md).
+- **À vérifier sur appareil physique** — écoute des deux fêtes sur Safari iPhone et Chrome Android, notamment la reprise de l’ambiance et le premier geste après un refus d’autoplay.

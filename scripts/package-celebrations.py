@@ -1,0 +1,48 @@
+"""Assemble the official Pages release on top of the verified public rollback ZIP."""
+import argparse
+import hashlib
+from pathlib import Path
+import subprocess
+import zipfile
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument("archive", type=Path)
+parser.add_argument("output", type=Path)
+parser.add_argument("--channel", choices=["preview", "production"], required=True)
+args = parser.parse_args()
+if hashlib.sha256(args.archive.read_bytes()).hexdigest() != "1c4dd20133a96c224364b1e2e1b321caaa957dbcc4f218f2a3416cf3895d8e0f":
+    raise ValueError("Archive de référence inattendue")
+with zipfile.ZipFile(args.archive) as archive:
+    files = {name: archive.read(name) for name in archive.namelist()}
+
+def replace_once(name, old, new):
+    if files[name].count(old) != 1:
+        raise ValueError(f"Ancre de distribution absente ou ambiguë dans {name}")
+    files[name] = files[name].replace(old, new, 1)
+
+for module in ["music-bed.js", "audio.js", "effects.js", "calendar.js", "experience.js"]:
+    source = "src/v2-integrated/" + module
+    original = subprocess.check_output(["git", "-C", str(root), "show", "6b6906a:" + source])
+    replace_once("v2-integrated/village-core.js", original.replace(b"\r\n", b"\n").rstrip(),
+                 (root/source).read_bytes().replace(b"\r\n", b"\n").rstrip())
+
+channel = args.channel
+host = ("bureau-village-staging" if channel == "production" else "bureau-fetes-preview") + ".benjaminmasirika67.workers.dev"
+signal = f"https://{host}/publications/v1/celebrations/{channel}"
+replace_once("index.html", b'publication.js" data-channel="production"></script>',
+             (f'publication.js" data-channel="{channel}"></script>\n  '
+              f'<script defer src="v2-integrated/celebration-signal.js" data-channel="{channel}" data-signal="{signal}"></script>').encode())
+replace_once("_headers", b"connect-src 'self'", f"connect-src 'self' {signal} wss://{host}".encode())
+if channel == "preview":
+    replace_once("_headers", b"  Content-Security-Policy:", b"  X-Robots-Tag: noindex, nofollow\n  Content-Security-Policy:")
+for name in ["v2-integrated/celebration-signal.js", "v2-integrated/assets/music/03_reveillon_45s.mp3",
+             "v2-integrated/assets/music/04_veillee_35s.mp3"]:
+    files[name] = (root/"site"/name).read_bytes()
+if args.output.exists() and any(args.output.iterdir()):
+    raise ValueError("Le répertoire de destination doit être vide")
+for name, content in files.items():
+    dest = args.output/name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(content)
+print(f"{channel} · {len(files)} fichiers · {host}")

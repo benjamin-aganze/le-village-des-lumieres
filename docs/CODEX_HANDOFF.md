@@ -1,3 +1,7 @@
+## 23 novembre 2026 · célébrations disponibles dans le Village public
+
+Les deux spectacles approuvés sont en service. Noël utilise la piste 04 pendant 35 secondes. Le Réveillon utilise la piste 03 pendant 45 secondes, avec cadran 2027 et 27 salves. Le lecteur public suit le canal Production. La recette de livraison a constaté la révision 0, inactive. Les notifications réelles ont été testées en Preview. En Production, les visiteurs de recette ont seulement reçu l’état inactif. [Fonctionnement et publication](CELEBRATIONS.md).
+
 ## 22 novembre 2026 · raffinement final en Preview
 
 **REMOTE_CELEBRATIONS_CHRISTMAS_NEWYEAR_REFINED_READY_FOR_HUMAN_REVIEW**. Revue des fêtes à 35 et 45 s sur la candidate Pages `6ad86c4d`. Vœux centrés en or, cadeau ouvert et cadran 2027. Une source musicale audible pendant les deux séances. Moteur WebKit Windows dépourvu de Web Audio, écoute sur iPhone et Android physiques à qualifier. Les mesures et les films figurent dans le dépôt privé du Bureau sous `review/celebrations-raffinees/`.
