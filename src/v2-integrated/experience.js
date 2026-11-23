@@ -34,6 +34,8 @@
  dialog.innerHTML='<div class="stage-toolbar"><a href="#" id="stage-back">← La place du village</a><span id="stage-chapter">01 / 03</span><button id="stage-skip" hidden>Passer la révélation</button><button id="stage-close" aria-label="Fermer la scène">×</button></div><div id="stage-content"></div>';document.body.append(dialog);
  const eventPanel=document.createElement('section');eventPanel.className='event-panel';eventPanel.hidden=true;eventPanel.innerHTML='<span class="event-date"></span><h2 id="event-title"></h2><p id="event-copy" role="status"></p><div class="event-actions"><button id="event-close" hidden>Fermer la fête</button><button id="event-sound" hidden>Activer le son de la fête</button><button id="event-pause">Mettre les effets en pause</button><button id="event-off">Sans animation</button><button id="replay-christmas" hidden>Revoir Noël</button><button id="replay-newyear" hidden>Revoir le Réveillon</button></div>';$('.village-section').after(eventPanel);
  const closeShow=$('#event-close'),soundShow=$('#event-sound');
+ frame.append(soundShow);
+ Object.assign(soundShow.style,{position:'absolute',right:'12px',top:'12px',zIndex:'8',minHeight:'44px',padding:'8px 14px',border:'1px solid #bba67c',borderRadius:'6px',background:'#202925',color:'#fff5dc',fontSize:'14px'});
  closeShow.onclick=()=>RecoveryCalendar.stop();soundShow.onclick=()=>VillageAudio.enableCelebration();
  function showControls(){const active=!!RecoveryCalendar.stats().current;closeShow.hidden=!active;soundShow.hidden=!active||!VillageAudio.offerCelebrationSound();}
  document.addEventListener('recovery:celebration',showControls);document.addEventListener('recovery:calendar',showControls);

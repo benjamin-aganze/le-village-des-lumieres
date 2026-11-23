@@ -77,3 +77,7 @@ Deux dérivés locaux des maîtres du Village, avec fondus et mixage original de
 |---|---|---:|---|
 | 04_ambiance_mobile_et_nouvel_an_a_evaluer.mp3 | 04_veillee_35s.mp3 | 35 s | 49e7f1087fb22dd0b2c1803b876ac5b82dd136feaac54ce1fae9c746ceb347df |
 | 03_celebration_noel_jingling_bells.mp3 | 03_reveillon_45s.mp3 | 45 s | 69dadc98b5162322c7227f18e6cdb61e46a6dc6913a7ac68994f8c17b68aaa0e |
+
+### 22 novembre 2026 · montages audio des fêtes en Preview
+
+Le maître 04 alimente la Veillée de 35 secondes (SHA-256 du montage `49e7f1087fb22dd0b2c1803b876ac5b82dd136feaac54ce1fae9c746ceb347df`). Le maître 03 alimente le Réveillon de 45 secondes. Ses 27 repères de feu et les échos stéréo sont générés localement sur la partition du moteur (SHA-256 du montage `6d43143bc98e0c257440e957895711fc44880fb53ca4a0a395672d87434ca23b`). Origine, droits et attribution des deux maîtres selon les entrées existantes. Le cadeau, les étoiles et les étincelles sont dessinés à l’exécution sur le décor du Village.

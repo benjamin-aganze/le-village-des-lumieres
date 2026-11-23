@@ -95,7 +95,7 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
       timer=setTimeout(()=>load(next,token),festive()?90:260);
     } else load(next,token);
   }
-  document.addEventListener('village:publication',()=>{if(active){current='';select(true);}});
+  document.addEventListener('village:publication',()=>{if(active&&!festive()){current='';select(true);}});
   new MutationObserver(()=>select()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
   return {
     start(){active=true;blocked=false;select(true);},

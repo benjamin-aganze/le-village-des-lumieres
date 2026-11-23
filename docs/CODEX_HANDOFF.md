@@ -1,3 +1,9 @@
+## 22 novembre 2026 · célébrations audio et narration en Preview
+
+**REMOTE_CELEBRATIONS_AUDIO_NARRATIVE_READY_FOR_HUMAN_REVIEW**. Candidate Pages `c08bf102` sur la branche de Preview. Noël emploie 04 pendant 35 s, avec cadeau lumineux et six vœux. Le Réveillon emploie 03 pendant 45 s, avec cadran céleste, six vœux et 27 départs de feu. La sortie des ambiances et des bruitages ordinaires se ferme pendant la fête. Un premier geste de page peut débloquer le son festif. Une sourdine volontaire reste prioritaire. Les deux fêtes passent par le moteur saisonnier existant et suivent la phase de la commande.
+
+23 tests locaux réussis. En HTTPS, les relevés de deux visiteurs donnent 397 à 681 ms pour la réception. Les six phrases de chaque fête ont été observées à 320, 390 et 1440 px. Les preuves audio, films et résultats sont conservés dans le dépôt du Bureau, sous `review/celebrations-narrative/`. Écoute sur appareil physique et validation artistique réservées à la revue humaine. Production au déploiement Pages `b5d7f586`.
+
 ## 22 novembre 2026 · La Veillée enchantée et Le Grand Réveillon
 
 La candidate de Preview reprend `e4d25fe`. Noël utilise la piste 04 durant 35 secondes. Le Réveillon utilise la piste 03 durant 45 secondes, avec des montées, détonations, crépitements et échos issus de la partition du moteur. La fenêtre d’entrée est désormais de quinze secondes. La lumière des maisons et du sapin utilise les repères de la scène courante. Le calendrier officiel partage la même mise en scène que la diffusion distante. Le propriétaire réserve la décision de Production après revue humaine. [Notice des médias](MEDIAS.md).
