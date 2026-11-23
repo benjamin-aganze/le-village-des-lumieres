@@ -17,16 +17,20 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
   let seasonSince=0, blocked=false;
   let renderedFile='', loadedSeason='';
   const excerpts={christmas:'04_veillee_35s.mp3',newyear:'03_reveillon_45s.mp3'};
-  let lastCorrection=-Infinity;
+  let alignOnEntry=true, entrySeeks=0;
   function synchronize(){
-    if(!active || !festive() || current!==desired || player.seeking || !player.seekable.length)return;
-    const now=performance.now(),phase=(now-seasonSince)/1000;
-    if(now-lastCorrection<650 || phase>=player.duration-.25 || Math.abs(player.currentTime-phase)<.22)return;
-    // Progressive HTTP media can initially expose a zero-length seekable range.
-    if(phase>player.seekable.end(player.seekable.length-1))return;
-    try{player.currentTime=phase;lastCorrection=now;}catch{}
+    if(!alignOnEntry || !active || !festive() || loadedSeason!==seasonal ||
+       current!==desired || player.seeking || !player.seekable.length)return;
+    const phase=(performance.now()-seasonSince)/1000;
+    if(!Number.isFinite(player.duration)||phase>=player.duration-.15||
+       phase>player.seekable.end(player.seekable.length-1))return;
+    // Align once on entry or genuine buffer recovery. Leave uninterrupted audio to its own clock.
+    alignOnEntry=false;
+    if(Math.abs(player.currentTime-phase)>.09){
+      try{player.currentTime=phase;entrySeeks++;}catch{alignOnEntry=true;}
+    }
   }
-  for(const signal of ['canplay','playing','timeupdate','progress'])player.addEventListener(signal,synchronize);
+  for(const signal of ['loadedmetadata','canplay','playing','progress'])player.addEventListener(signal,synchronize);
   const festive=()=>seasonal==='christmas'||seasonal==='newyear';
   function ramp(node, target, time) {
     const now = context.currentTime;
@@ -49,7 +53,17 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
     if(active && !festive() && !player.paused && !player.seeking && quietTail[current] &&
        player.currentTime >= player.duration - quietTail[current]) player.currentTime = 0;
   });
-  for(const event of ['error','waiting','stalled']) player.addEventListener(event, () => mix(false));
+  player.addEventListener('error',()=>mix(false));
+  player.addEventListener('waiting',()=>{
+    if(player.seeking)return;
+    if(festive()&&player.readyState<2)alignOnEntry=true;
+    if(player.readyState<3)mix(false);
+  });
+  function fadeMedia(seconds){
+    const t=context.currentTime, level=gain.gain.value;
+    gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(level,t);
+    gain.gain.linearRampToValueAtTime(0,t+seconds);
+  }
   async function load(next, token) {
     if (!active || token !== revision) return;
     if (next !== current || (festive()&&loadedSeason!==seasonal) || (!festive()&&loadedSeason)) {
@@ -57,7 +71,7 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
       current = next;
       if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);
       const file='v2-integrated/assets/music/'+(festive()?excerpts[next]:tracks[next]);
-      player.loop=!festive();lastCorrection=-Infinity;blocked=false;
+      player.loop=!festive();alignOnEntry=true;entrySeeks=0;blocked=false;
       if(festive()){
         // A complete local object URL is seekable even when the static host answers Range with HTTP 200.
         try{
@@ -77,6 +91,8 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
       gain.gain.cancelScheduledValues(context.currentTime);
       gain.gain.setValueAtTime(0, context.currentTime);
     }
+    if(blocked)alignOnEntry=true;
+    synchronize();
     player.play().then(() => { if(active && token===revision) mix(true); })
       .catch(error => { if(token===revision){blocked=error.name==='NotAllowedError';mix(false);onPlaybackChange();} });
   }
@@ -91,18 +107,28 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
     clearTimeout(timer);
     const token=++revision;
     if(current && current!==next && !player.paused) {
-      ramp(gain,0,.06);
+      fadeMedia(festive()?.075:.22);
       timer=setTimeout(()=>load(next,token),festive()?90:260);
     } else load(next,token);
   }
   document.addEventListener('village:publication',()=>{if(active&&!festive()){current='';select(true);}});
   new MutationObserver(()=>select()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
   return {
-    start(){active=true;blocked=false;select(true);},
-    stop(){active=false;revision++;clearTimeout(timer);player.pause();mix(false);},
+    start(){
+      if(active&&!player.paused&&!blocked)return;
+      if(blocked)alignOnEntry=true;
+      active=true;blocked=false;select(true);
+    },
+    stop(soft=false){
+      active=false;const token=++revision;clearTimeout(timer);
+      if(soft&&!player.paused&&context.state==='running'){
+        fadeMedia(.045);timer=setTimeout(()=>{if(token===revision)player.pause();},55);
+      }else player.pause();
+      ramp(score,0,.06);
+    },
     season(name,offset=0){if(name!==seasonal||offset)seasonSince=performance.now()-offset;seasonal=name;select();},
     blocked(){return blocked;},
     audible(){return active && current===desired && !player.paused && player.readyState>=2;},
-    stats(){const samples=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(samples);return {track:current,file:renderedFile,playing:!player.paused && player.readyState>=2,time:player.currentTime,level:Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)};}
+    stats(){const samples=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(samples);return {track:current,file:renderedFile,entrySeeks,sampleRate:context.sampleRate,playing:!player.paused && player.readyState>=2,time:player.currentTime,level:Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)};}
   };
 }

@@ -69,7 +69,7 @@ function setupAudio(){
  }
  function quiet(suspend) {
    revision++;starting=false;soundEnabled=false;
-   bed?.stop();fadeOut(suspend);paint();
+   bed?.stop(true);fadeOut(suspend);paint();
  }
  async function start() {
    const token=++revision;starting=true;

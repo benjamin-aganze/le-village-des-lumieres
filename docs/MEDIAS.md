@@ -81,3 +81,7 @@ Deux dérivés locaux des maîtres du Village, avec fondus et mixage original de
 ### 22 novembre 2026 · montages audio des fêtes en Preview
 
 Le maître 04 alimente la Veillée de 35 secondes (SHA-256 du montage `49e7f1087fb22dd0b2c1803b876ac5b82dd136feaac54ce1fae9c746ceb347df`). Le maître 03 alimente le Réveillon de 45 secondes. Ses 27 repères de feu et les échos stéréo sont générés localement sur la partition du moteur (SHA-256 du montage `6d43143bc98e0c257440e957895711fc44880fb53ca4a0a395672d87434ca23b`). Origine, droits et attribution des deux maîtres selon les entrées existantes. Le cadeau, les étoiles et les étincelles sont dessinés à l’exécution sur le décor du Village.
+
+### 22 novembre · révision du mix sur la Preview 6ad86c4d
+
+Les maîtres et leurs attributions restent ceux consignés ci-dessus. Montage 04 Noël (35 s, SHA-256 `d3bfbdda5bc000a118edafd925efad46ffd58f46032c22101202f0b6f0148179`) et montage 03 Réveillon (45 s, SHA-256 `e9a09060039f717cdc45b134c9ce1336304269468012e06f5d1e266c4b2ea9e8`), MP3 stéréo 48 kHz. Le mix des feux emploie une queue de bruit lissée et filtrée. Les ornements sont dessinés localement en Canvas sur le décor existant.

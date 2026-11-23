@@ -1,3 +1,7 @@
+## 22 novembre 2026 · raffinement final en Preview
+
+**REMOTE_CELEBRATIONS_CHRISTMAS_NEWYEAR_REFINED_READY_FOR_HUMAN_REVIEW**. Revue des fêtes à 35 et 45 s sur la candidate Pages `6ad86c4d`. Vœux centrés en or, cadeau ouvert et cadran 2027. Une source musicale audible pendant les deux séances. Moteur WebKit Windows dépourvu de Web Audio, écoute sur iPhone et Android physiques à qualifier. Les mesures et les films figurent dans le dépôt privé du Bureau sous `review/celebrations-raffinees/`.
+
 ## 22 novembre 2026 · célébrations audio et narration en Preview
 
 **REMOTE_CELEBRATIONS_AUDIO_NARRATIVE_READY_FOR_HUMAN_REVIEW**. Candidate Pages `c08bf102` sur la branche de Preview. Noël emploie 04 pendant 35 s, avec cadeau lumineux et six vœux. Le Réveillon emploie 03 pendant 45 s, avec cadran céleste, six vœux et 27 départs de feu. La sortie des ambiances et des bruitages ordinaires se ferme pendant la fête. Un premier geste de page peut débloquer le son festif. Une sourdine volontaire reste prioritaire. Les deux fêtes passent par le moteur saisonnier existant et suivent la phase de la commande.
