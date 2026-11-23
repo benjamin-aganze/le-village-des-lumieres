@@ -14,14 +14,18 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
   meter.fftSize = 512;
   context.createMediaElementSource(player).connect(gain).connect(meter).connect(output);
   let active = false, desired = '', current = '', timer, revision = 0, seasonal = 'winter';
-  let seasonSince=0, blocked=false, align=false;
+  let seasonSince=0, blocked=false;
   const excerpts={christmas:'04_veillee_35s.mp3',newyear:'03_reveillon_45s.mp3'};
-  player.addEventListener('canplay',()=>{
-    if(!align || !active || !festive() || current!==desired)return;
-    align=false;
-    const phase=(performance.now()-seasonSince)/1000;
-    if(Number.isFinite(player.duration) && phase<player.duration && Math.abs(player.currentTime-phase)>.35)player.currentTime=phase;
-  });
+  let lastCorrection=-Infinity;
+  function synchronize(){
+    if(!active || !festive() || current!==desired || player.seeking || !player.seekable.length)return;
+    const now=performance.now(),phase=(now-seasonSince)/1000;
+    if(now-lastCorrection<650 || phase>=player.duration-.25 || Math.abs(player.currentTime-phase)<.22)return;
+    // Progressive HTTP media can initially expose a zero-length seekable range.
+    if(phase>player.seekable.end(player.seekable.length-1))return;
+    try{player.currentTime=phase;lastCorrection=now;}catch{}
+  }
+  for(const signal of ['canplay','playing','timeupdate','progress'])player.addEventListener(signal,synchronize);
   const festive=()=>seasonal==='christmas'||seasonal==='newyear';
   function ramp(node, target, time) {
     const now = context.currentTime;
@@ -52,7 +56,7 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
       current = next;
       if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);
       const file='v2-integrated/assets/music/'+(festive()?excerpts[next]:tracks[next]);
-      player.loop=!festive();align=festive();blocked=false;
+      player.loop=!festive();lastCorrection=-Infinity;blocked=false;
       player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(festive()?file:(window.VillagePublication?.source(file)||file));
 
       gain.gain.cancelScheduledValues(context.currentTime);

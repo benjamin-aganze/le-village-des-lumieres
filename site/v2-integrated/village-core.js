@@ -234,14 +234,18 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
   meter.fftSize = 512;
   context.createMediaElementSource(player).connect(gain).connect(meter).connect(output);
   let active = false, desired = '', current = '', timer, revision = 0, seasonal = 'winter';
-  let seasonSince=0, blocked=false, align=false;
+  let seasonSince=0, blocked=false;
   const excerpts={christmas:'04_veillee_35s.mp3',newyear:'03_reveillon_45s.mp3'};
-  player.addEventListener('canplay',()=>{
-    if(!align || !active || !festive() || current!==desired)return;
-    align=false;
-    const phase=(performance.now()-seasonSince)/1000;
-    if(Number.isFinite(player.duration) && phase<player.duration && Math.abs(player.currentTime-phase)>.35)player.currentTime=phase;
-  });
+  let lastCorrection=-Infinity;
+  function synchronize(){
+    if(!active || !festive() || current!==desired || player.seeking || !player.seekable.length)return;
+    const now=performance.now(),phase=(now-seasonSince)/1000;
+    if(now-lastCorrection<650 || phase>=player.duration-.25 || Math.abs(player.currentTime-phase)<.22)return;
+    // Progressive HTTP media can initially expose a zero-length seekable range.
+    if(phase>player.seekable.end(player.seekable.length-1))return;
+    try{player.currentTime=phase;lastCorrection=now;}catch{}
+  }
+  for(const signal of ['canplay','playing','timeupdate','progress'])player.addEventListener(signal,synchronize);
   const festive=()=>seasonal==='christmas'||seasonal==='newyear';
   function ramp(node, target, time) {
     const now = context.currentTime;
@@ -272,7 +276,7 @@ function createVillageMusicBed(context, output, score, onPlaybackChange) {
       current = next;
       if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);
       const file='v2-integrated/assets/music/'+(festive()?excerpts[next]:tracks[next]);
-      player.loop=!festive();align=festive();blocked=false;
+      player.loop=!festive();lastCorrection=-Infinity;blocked=false;
       player.src=next==='procedural'?URL.createObjectURL(new Blob([VillageMemoryMusic.bytes(VillageMemoryMusic.score(0))],{type:'audio/wav'})):(festive()?file:(window.VillagePublication?.source(file)||file));
 
       gain.gain.cancelScheduledValues(context.currentTime);
@@ -1063,7 +1067,7 @@ window.createVillageSnow=(getState,onFrame)=>{
    const palette=['246,202,133','193,220,231','235,181,164','249,225,178'];
    cues.forEach(([at,nx,ny,form],k)=>{
      const age=t-at;if(age< -1.05||age>2.85)return;
-     const x=w*nx,y=h*ny,scale=Math.min(w,h)*(.118+(k%3)*.024+(at>35?.055:0)),rgb=palette[form];
+     const x=w*(.21+nx*.68),y=h*(.035+ny*.66),scale=Math.min(w,h)*(.17+(k%3)*.032+(at>35?.075:0)),rgb=palette[form];
      if(age<0){const u=1+age/1.05;glow(x+Math.sin(u*3)*4,y+(1-u*u)*h*.36,2,6,'255,218,157',u*.85);return;}
      const flash=Math.exp(-age*5),fall=age*age*h*.024;
      glow(x,y,scale*.65,scale*.55,rgb,flash*.48);
@@ -1076,7 +1080,11 @@ window.createVillageSnow=(getState,onFrame)=>{
        if(form===3)r*=.7+.3*Math.cos(5*a);
        const dx=Math.cos(a)*r,dy=Math.sin(a)*r*(form===1?.52:.93)+fall*(form===2?1.55:1);
        ctx.strokeStyle='rgba('+rgb+','+clamp((1-age/2.85)*(.45+.55*seed)*(form===2?.77+.23*Math.sin(i+t*22):1))+')';
-       ctx.lineWidth=.65+seed*.75;ctx.beginPath();ctx.moveTo(x+dx*(.86+age*.035),y+dy-(dy-fall)*.12-age*1.4);ctx.lineTo(x+dx,y+dy);ctx.stroke();
+       const tail=(form===2?.52:.32)*Math.exp(-age*.28);
+       ctx.lineWidth=.85+seed*1.05;ctx.beginPath();ctx.moveTo(x+dx*(1-tail),y+(dy-fall)*(1-tail)+fall*.55);
+       ctx.quadraticCurveTo(x+dx*(1-tail*.42),y+dy-fall*.46,x+dx,y+dy);ctx.stroke();
+       if(seed>.5&&age<2.3){ctx.fillStyle='rgba(255,243,213,'+clamp((1-age/2.3)*(.5+seed*.45))+')';ctx.fillRect(x+dx-.7,y+dy-.7,1.6,1.6);}
+
      }stats.bursts=Math.max(stats.bursts,k+1);
    });
  }
