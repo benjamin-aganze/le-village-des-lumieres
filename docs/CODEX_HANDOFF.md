@@ -1,3 +1,7 @@
+## 24 novembre 2026 · Carnet des Visites en Preview
+
+Participation volontaire, exclusion locale par profil et catégories publiques fermées. La branche locale prépare uniquement la Preview. [Fonctionnement visiteur et construction](CARNET_DES_VISITES.md).
+
 ## 23 novembre 2026 · célébrations disponibles dans le Village public
 
 Les deux spectacles approuvés sont en service. Noël utilise la piste 04 pendant 35 secondes. Le Réveillon utilise la piste 03 pendant 45 secondes, avec cadran 2027 et 27 salves. Le lecteur public suit le canal Production. La recette de livraison a constaté la révision 0, inactive. Les notifications réelles ont été testées en Preview. En Production, les visiteurs de recette ont seulement reçu l’état inactif. [Fonctionnement et publication](CELEBRATIONS.md).

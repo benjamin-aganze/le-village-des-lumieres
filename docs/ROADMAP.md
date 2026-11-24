@@ -1,3 +1,7 @@
+## 24 novembre 2026 · Carnet des Visites en Preview
+
+Participation volontaire, exclusion locale par profil et catégories publiques fermées. La branche locale prépare uniquement la Preview. [Fonctionnement visiteur et construction](CARNET_DES_VISITES.md).
+
 # Feuille de route du Village public
 
 - **Livré le 23 novembre 2026** — réception des fêtes distantes, participation de quinze secondes, Noël 35 s / piste 04 et Nouvel An 45 s / piste 03. [Contrat visiteur et construction](CELEBRATIONS.md).
