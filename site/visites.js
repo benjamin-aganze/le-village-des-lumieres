@@ -1,9 +1,10 @@
-// Optional, Preview-only aggregate measurement. No visitor identifier leaves the browser.
+// Optional, origin-bound aggregate measurement. No visitor identifier leaves the browser.
 (() => {
   'use strict';
   const local = location.hostname === 'localhost';
-  const village = local ? 'http://localhost:5862' : 'https://visites-preview.le-village-des-lumieres.pages.dev';
-  const bureau = local ? 'http://localhost:5861' : 'https://bureau-fetes-preview.benjaminmasirika67.workers.dev';
+  const production = location.origin === 'https://le-village-des-lumieres.pages.dev';
+  const village = production ? location.origin : local ? 'http://localhost:5862' : 'https://visites-preview.le-village-des-lumieres.pages.dev';
+  const bureau = production ? 'https://bureau-village-staging.benjaminmasirika67.workers.dev' : local ? 'http://localhost:5861' : 'https://bureau-fetes-preview.benjaminmasirika67.workers.dev';
   if (location.origin !== village || self !== top) return;
   const keys = {excluded:'vdl-visites-exclu-v1', consent:'vdl-visites-accord-v1', state:'vdl-visites-compteurs-v1'};
   const read = key => localStorage.getItem(key);
@@ -19,11 +20,15 @@
         if (!/^[a-f0-9]{64}$/.test(token)) throw Error();
         const response = await fetch(bureau+'/visites/v1/appareil',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:token});
         if (!response.ok) throw Error();
-        const {mode} = await response.json();
+        const {mode,receipt} = await response.json();
         if (mode === 'exclude') localStorage.setItem(keys.excluded,'1');
         else if (mode === 'include') localStorage.removeItem(keys.excluded);
         else throw Error();
         localStorage.removeItem(keys.state);
+        if (receipt && mode === 'exclude' && read(keys.excluded) === '1') {
+          const verified = await fetch(bureau+'/visites/v1/confirmer',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:receipt});
+          if (!verified.ok) throw Error();
+        }
       }
       status.textContent = stateText();
     } catch { status.textContent = 'État non confirmé. Vérifiez le stockage de ce navigateur ou demandez un nouveau lien au Bureau.'; }
@@ -57,11 +62,19 @@
     if (document.querySelector('#recovery-stage[open],#mission-dialog[open]')) return 'atelier';
     return 'accueil';
   }
+  let open = false;
+  async function recordingOpen() {
+    if (open) return true;
+    const response = await fetch(bureau+'/visites/v1/disponibilite',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+    open = response.ok && (await response.json()).active === true;
+    return open;
+  }
   async function flush() {
     clearTimeout(timer);
     const pages = queue.splice(0);
     if (!pages.length || !permission() || !navigator.locks) return;
     try {
+      if (!await recordingOpen()) return;
       await navigator.locks.request(keys.state, () => {
         if (!permission()) return;
         const now = Date.now(), day = Math.floor(now/dayMs);
