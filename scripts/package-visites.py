@@ -52,14 +52,21 @@ if args.recette_v11:
     insert("visites.js", "if (permission()) {localStorage.removeItem(keys.consent);", "if (permission()) {localStorage.setItem('vdl-visites-refus','1');localStorage.removeItem('vdl-visites-accord-v11');localStorage.removeItem(keys.consent);")
     insert("visites.js", "const allowed = () => !denied()", "const allowed = () => !read('vdl-visites-refus') && !denied()")
     insert("visites.js", "localStorage.setItem(keys.consent,'oui');", "{localStorage.removeItem('vdl-visites-refus');localStorage.setItem(keys.consent,'oui');}")
+    copyfile(root/"site/visites-v11.css", out/"visites-v11.css")
     copyfile(root/"site/visites-v11.js", out/"visites-v11.js")
     insert("v2-integrated/publication.js", 'script.src = "/visites.js";', '''
       const trial = new URLSearchParams(location.search).get("recette") === "vues-v11";
       if (trial) {
         const choice = document.getElementById("visit-choice");
         const notice = choice.closest("details");
+        notice.id = "visit-notice";
+        const style = document.createElement("link");
+        style.rel = "stylesheet";
+        style.href = "/visites-v11.css";
+        document.head.append(style);
         notice.open = true;
         const settings = document.createElement("button");
+        settings.id = "visit-settings";
         settings.type = "button";
         settings.className = choice.className;
         settings.textContent = "Confidentialité des visites";
@@ -68,7 +75,7 @@ if args.recette_v11:
           notice.querySelector("summary").focus();
           notice.scrollIntoView({block:"center"});
         };
-        document.querySelector("main > .countdown")?.before(settings);
+        document.querySelector("main > .village-section")?.before(settings);
         const decline = document.createElement("button");
         decline.id = "visit-decline";
         decline.className = choice.className;

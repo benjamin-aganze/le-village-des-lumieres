@@ -1,0 +1,8 @@
+#visit-settings { display: block; margin: 0 1rem 0 auto; min-height: 44px; padding: .45rem .75rem; font-size: .875rem; }
+#visit-notice { flex-basis: 100%; width: min(100%, 46rem); margin-block: 1rem; text-align: left; }
+#visit-notice summary { cursor: pointer; min-height: 44px; font-size: 1rem; line-height: 1.45; }
+#visit-notice p { max-width: 65ch; font-size: 1rem; line-height: 1.55; color: inherit; }
+#visit-notice button:not([hidden]) { display: inline-block; margin: .375rem .5rem .375rem 0; padding: .625rem .875rem; min-height: 44px; max-width: 100%; font-size: .9375rem; line-height: 1.4; border: 1px solid currentColor; border-radius: .25rem; }
+@media (max-width: 480px) {
+  #visit-notice button:not([hidden]) { display: block; width: 100%; margin-inline: 0; }
+}
