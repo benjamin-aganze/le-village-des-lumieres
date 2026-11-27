@@ -2,21 +2,25 @@
 (() => {
   'use strict';
   const local = location.origin === 'http://localhost:5862';
+  const trial = new URLSearchParams(location.search).get('recette');
+  const minimal = local && trial === 'vues-v12';
   if ((!local && location.origin !== 'https://visites-preview.le-village-des-lumieres.pages.dev') ||
-      self !== top || new URLSearchParams(location.search).get('recette') !== 'vues-v11') return;
-  const endpoint = (local ? 'http://localhost:5861' : 'https://bureau-fetes-preview.benjaminmasirika67.workers.dev')+'/visites/v11/participation';
+      self !== top || (!minimal && trial !== 'vues-v11')) return;
+  const endpoint = (local ? 'http://localhost:5861' : 'https://bureau-fetes-preview.benjaminmasirika67.workers.dev')+(minimal ? '/visites/v12/vues' : '/visites/v11/participation');
   const button = document.querySelector('#visit-choice');
   if (!button) return;
   const consent = 'vdl-visites-accord-v11';
   const decline = document.getElementById('visit-decline');
   const excluded = 'vdl-visites-exclu-v1', refused = 'vdl-visites-refus';
   let counts = new Map(), lastPage, pending = 0, timer, sent = 0, stopped = false;
+  let documentConsent = false;
   let verifiedWritable = false;
   function state() {
     if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return 'signal';
     try {
       if (localStorage.getItem(excluded)) return 'owner';
       if (localStorage.getItem(refused)) return 'refused';
+      if (minimal) return documentConsent ? 'active' : 'pending';
       if (localStorage.getItem(consent) !== 'oui') return 'pending';
       if (!verifiedWritable) {
         localStorage.setItem(consent,'oui');
@@ -60,6 +64,12 @@
   function label() {
     const s=state();button.hidden=false;
     button.disabled=stopped || !['active','refused','pending'].includes(s);
+    if (minimal && s==='refused' && !stopped) {
+      button.disabled=true;
+      button.textContent='Refus enregistré pour ce navigateur';
+      if (decline) decline.hidden=true;
+      return;
+    }
     if (decline) decline.hidden = stopped || s !== 'pending';
     button.textContent=stopped?'Mesure suspendue dans cet onglet':({
       pending:'Autoriser les statistiques de visite',active:'Désactiver les statistiques de visite',refused:'Réactiver les statistiques de visite',
@@ -68,12 +78,19 @@
     })[s];
   }
   function choose(accept) {
-    const s=state();if(!['active','refused','pending'].includes(s)) return;
+    const s=state();if(!['active','refused','pending'].includes(s) || minimal && s==='refused') return;
     try {
       if (accept) {
-        localStorage.setItem(consent,'oui');
-        localStorage.removeItem(refused);
+        if (minimal) {
+          // Check access without creating an analytics key or modifying a refusal.
+          localStorage.removeItem('vdl-visites-test-stockage');
+        } else {
+          localStorage.setItem(consent,'oui');
+          localStorage.removeItem(refused);
+        }
+        documentConsent = true;
       } else {
+        documentConsent = false;
         localStorage.setItem(refused,'1');
         localStorage.removeItem(consent);
         localStorage.removeItem('vdl-visites-accord-v1');
@@ -83,9 +100,13 @@
   }
   button.onclick=()=>choose(state()!=='active');
   if (decline) decline.onclick=()=>choose(false);
-  addEventListener('storage',e=>{if([null,excluded,refused,consent].includes(e.key)){clear();lastPage=undefined;label();observe();}});
+  addEventListener('storage',e=>{if([null,excluded,refused,consent].includes(e.key)){
+    if (minimal && (e.key===null || e.newValue && [excluded,refused].includes(e.key))) documentConsent=false;
+    clear();lastPage=undefined;label();observe();}});
   document.addEventListener('toggle',observe,true);
   document.addEventListener('click',()=>setTimeout(observe,0),true);
   document.addEventListener('visibilitychange',()=>document.hidden?flush():observe());
-  addEventListener('pagehide',flush);label();observe();
+  addEventListener('pagehide',()=>{flush();documentConsent=false;});
+  if (minimal) addEventListener('pageshow',label);
+  label();observe();
 })();

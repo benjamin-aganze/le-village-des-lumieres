@@ -10,7 +10,10 @@ parser.add_argument("archive", type=Path)
 parser.add_argument("output", type=Path)
 parser.add_argument("--channel", choices=["preview", "production"], default="preview")
 parser.add_argument("--recette-v11", action="store_true", help="Instrumenter uniquement l’URL de recette V1.1 en Preview")
+parser.add_argument("--recette-v12-locale", action="store_true", help="Ajouter la recette V1.2 sur localhost")
 args = parser.parse_args()
+if args.recette_v12_locale:
+    args.recette_v11 = True
 if args.recette_v11 and args.channel != "preview":
     parser.error("V1.1 réservée à la Preview")
 root = Path(__file__).resolve().parents[1]
@@ -86,3 +89,15 @@ if args.recette_v11:
       }
       script.src = trial ? "/visites-v11.js" : "/visites.js";''')
     insert("_headers", host+"/visites/v1/", host+"/visites/v1/ "+host+"/visites/v11/")
+
+if args.recette_v12_locale:
+    insert("v2-integrated/publication.js",
+           'const trial = new URLSearchParams(location.search).get("recette") === "vues-v11";',
+           '''const model = new URLSearchParams(location.search).get("recette");
+      const minimal = location.origin === "http://localhost:5862" && model === "vues-v12";
+      const trial = minimal || model === "vues-v11";''')
+    insert("v2-integrated/publication.js", 'script.src = trial ?',
+           '''if (minimal) {
+        document.querySelector("#visit-notice p").textContent = "Recette locale du Carnet. Si vous participez, les ouvertures de catégories seront comptées jusqu’à la fermeture ou au rechargement de cette page. Les totaux par jour UTC sont gardés 30 jours. Aucun identifiant ni contenu de création n’est envoyé. Votre choix de refus ou d’exclusion est lu sur ce navigateur. Un refus est mémorisé et reste prioritaire. Pour le modifier, utilisez le réglage de participation du Carnet V1.1 sur cette même origine. Vous pouvez continuer à jouer sans participer.";
+      }
+      script.src = trial ?''')

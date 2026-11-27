@@ -1,3 +1,7 @@
+## 26 novembre 2026 · Compteur minimal V1.2
+
+Recette locale par catégorie et jour UTC. Le navigateur respecte les préférences existantes et garde l’accord de recette uniquement en mémoire. L’expérience HTTPS sur le CDN confirme que les demandes HTML ne permettent pas de dénombrer les vues internes ni d’exclure les profils configurés. La décision de Production reste suspendue. [Contrat et construction](CARNET_DES_VISITES.md).
+
 ## 26 novembre 2026 · Reprise de conformité du Carnet
 
 Preview livrée avec accord préalable propre à V1.1, refus durable et accès au réglage depuis l’accueil. La route du premier essai automatique est fermée. La Production reste sur V1. [Fonctionnement et migration des choix](CARNET_DES_VISITES.md).

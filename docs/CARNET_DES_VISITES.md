@@ -1,3 +1,13 @@
+## 26 novembre 2026 · V1.2, compteur minimal en recette locale
+
+Une requête HTML du Village ne contient pas l’exclusion ni le refus enregistrés par le navigateur. Ouvrir le Carnet ou le Studio peut changer de catégorie sans charger de nouveau document. Les accès au CDN incluent aussi des robots et des revalidations. Le Village public conserve la participation volontaire V1.
+
+Dans la recette V1.2, la notice « Confidentialité des visites » permet de participer pour la page ouverte. Une fois ce choix fait, les changements de catégorie sont comptés automatiquement. L’accord reste en mémoire et expire au rechargement. Un refus ou une exclusion durable reste prioritaire et silencieux. Seule une action volontaire de refus écrit un choix négatif. Aucune date de dernière visite, aucun cookie analytique, aucune adresse réseau et aucun identifiant de personne dans les lots. La recette ne recherche ni géographie ni appareil. Les valeurs quotidiennes par catégorie expirent après 30 jours UTC.
+
+Construction depuis la racine de ce dépôt avec une destination vide et l’archive canonique vérifiée : `python scripts/package-visites.py ../ui-mobile-preloader-2026-11-21/publication.zip ../carnet-minimal-20261126/preview-locale --channel preview --recette-v12-locale`. Seule l’origine de recette localhost:5862 reconnaît le modèle `recette=vues-v12`. Le paramètre sélectionne le test, sans conférer d’accord ni de privilège. Les invitations authentifiées à usage unique restent le mécanisme d’exclusion propriétaire. Le lancement des deux interfaces de recette figure dans le rapport privé.
+
+**ADMIN_VISITES_MINIMAL_AGGREGATE_COMPLIANCE_BLOCKED** pour le comptage automatique de la fréquentation réelle sans accord. L’essai local mesure uniquement les pages des testeurs participants.
+
 ## 26 novembre 2026 · V1.1 avec accord préalable
 
 Sur la Preview dédiée, « Confidentialité des visites » est accessible à l’entrée de la scène d’accueil et dans le pied de page. Le premier choix est libre. Fermer la notice ou continuer à jouer laisse le comptage désactivé. Un accord V1.1 explicite autorise les vues suivantes sur ce même profil. Le retrait prend effet pour les futurs envois. [Ouvrir la Preview](https://visites-preview.le-village-des-lumieres.pages.dev/?recette=vues-v11)
