@@ -11,7 +11,10 @@ parser.add_argument("output", type=Path)
 parser.add_argument("--channel", choices=["preview", "production"], default="preview")
 parser.add_argument("--recette-v11", action="store_true", help="Instrumenter uniquement l’URL de recette V1.1 en Preview")
 parser.add_argument("--recette-v12-locale", action="store_true", help="Ajouter la recette V1.2 sur localhost")
+parser.add_argument("--release-v12", action="store_true", help="Publier le compteur agrégé avec choix mémorisé")
 args = parser.parse_args()
+if args.release_v12 and (args.recette_v11 or args.recette_v12_locale):
+    parser.error("Les modes de recette et de livraison sont exclusifs")
 if args.recette_v12_locale:
     args.recette_v11 = True
 if args.recette_v11 and args.channel != "preview":
@@ -101,3 +104,20 @@ if args.recette_v12_locale:
         document.querySelector("#visit-notice p").textContent = "Recette locale du Carnet. Si vous participez, les ouvertures de catégories seront comptées jusqu’à la fermeture ou au rechargement de cette page. Les totaux par jour UTC sont gardés 30 jours. Aucun identifiant ni contenu de création n’est envoyé. Votre choix de refus ou d’exclusion est lu sur ce navigateur. Un refus est mémorisé et reste prioritaire. Pour le modifier, utilisez le réglage de participation du Carnet V1.1 sur cette même origine. Vous pouvez continuer à jouer sans participer.";
       }
       script.src = trial ?''')
+
+if args.release_v12:
+    # Keep the signed device transfer page and its established origin unchanged.
+    copyfile(root/"site/visites-v11.js", out/"visites-v12.js")
+    copyfile(root/"site/visites-v11.css", out/"visites-v12.css")
+    page = (out/"index.html").read_text(encoding="utf-8")
+    start = page.index('<details><summary>Confidentialité des visites')
+    end = page.index('</details>', start) + len('</details>')
+    notice = 'Le Village des Lumières mesure, avec votre accord, les pages vues par jour et par section. Benjamin Aganze M. utilise ces totaux pendant 30 jours. Le compteur ne conserve ni adresse IP, ni identifiant de visiteur, ni contenu personnel. Cloudflare héberge le service et traite les données techniques de connexion et de sécurité, y compris hors Québec. La participation est proposée aux adultes. Aucun âge ni date de naissance n’est enregistré. Votre choix est mémorisé dans ce navigateur. Vous pouvez jouer sans participer, refuser ou retirer votre accord ici.'
+    controls = ('<details id="visit-notice"><summary>Confidentialité des visites</summary><p>'+notice+
+                '</p><button type="button" id="visit-choice" class="reset-button" hidden></button> '
+                '<button type="button" id="visit-decline" class="reset-button" hidden>Refuser les statistiques de visite</button></details>')
+    insert("index.html", page[start:end], controls)
+    insert("index.html", "</head>", '<link rel="stylesheet" href="/visites-v12.css"></head>')
+    insert("index.html", '<section class="village-section"', '<a id="visit-settings" class="reset-button" href="#visit-notice">Confidentialité des visites</a><section class="village-section"')
+    insert("v2-integrated/publication.js", 'script.src = "/visites.js";', 'script.dataset.model = "v12"; script.src = "/visites-v12.js";')
+    insert("_headers", host+"/visites/v1/", host+"/visites/v1/ "+host+"/visites/v12/")

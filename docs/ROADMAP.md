@@ -1,3 +1,7 @@
+## Carnet V1.2 · Comptage après accord adulte
+
+Le paquet V1.2 prend en charge les rechargements, les onglets et les retours ultérieurs après accord. Le comptage de tous les visiteurs avant choix demeure hors périmètre. Voir [les règles de mesure](CARNET_DES_VISITES.md).
+
 ## 26 novembre 2026 · Compteur minimal V1.2
 
 Recette locale par catégorie et jour UTC. Le navigateur respecte les préférences existantes et garde l’accord de recette uniquement en mémoire. L’expérience HTTPS sur le CDN confirme que les demandes HTML ne permettent pas de dénombrer les vues internes ni d’exclure les profils configurés. La décision de Production reste suspendue. [Contrat et construction](CARNET_DES_VISITES.md).

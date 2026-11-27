@@ -1,3 +1,11 @@
+## V1.2 · Accord adulte mémorisé
+
+Le compteur mesure les vues des sections des navigateurs participants. Une première ouverture reste silencieuse. Après un choix explicite dans « Confidentialité des visites », chaque document visible et chaque changement de section peuvent produire une vue, y compris après fermeture du navigateur. Deux onglets peuvent produire deux vues. La persistance porte sur une préférence identique pour tous, sans identifiant, date de visite ou journal de parcours. Les totaux sont regroupés par jour UTC et section pendant 30 jours. Le premier jour mesuré est conservé pour dater la série.
+
+Un ancien accord V1 ne suffit pas. Un état indéterminé, un refus, une exclusion du propriétaire, GPC/DNT ou l’impossibilité d’utiliser le stockage suspendent la mesure. Le retrait est accessible depuis la même notice. Sur un appareil partagé, le choix vaut pour le profil du navigateur. Une personne peut le retirer ou utiliser un autre profil. L’exclusion propriétaire conserve son invitation privée et temporaire.
+
+Le paquet est construit avec `scripts/package-visites.py`, l’archive de référence et l’option `--channel production --release-v12`. Le cache du document ne mesure aucune vue lui-même. Les catégories sont transmises après le rendu, sans cookie ni référent. Un robot exécutant JavaScript et imitant un accord reste techniquement possible. Les plafonds, échecs réseau, onglets masqués ou refus réduisent les totaux. La série porte uniquement sur la participation volontaire.
+
 ## 26 novembre 2026 · V1.2, compteur minimal en recette locale
 
 Une requête HTML du Village ne contient pas l’exclusion ni le refus enregistrés par le navigateur. Ouvrir le Carnet ou le Studio peut changer de catégorie sans charger de nouveau document. Les accès au CDN incluent aussi des robots et des revalidations. Le Village public conserve la participation volontaire V1.

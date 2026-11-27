@@ -1,3 +1,7 @@
+## Carnet V1.2 · Livraison avec accord mémorisé
+
+La nouvelle construction du Village utilise le choix de participation adulte du navigateur pour reprendre les vues aux ouvertures suivantes. Les règles de refus, d’exclusion et les limites de lecture figurent dans [le contrat public](CARNET_DES_VISITES.md). Conserver les séries historiques et la même origine pour le retour arrière.
+
 ## 26 novembre 2026 · Compteur minimal V1.2
 
 Recette locale par catégorie et jour UTC. Le navigateur respecte les préférences existantes et garde l’accord de recette uniquement en mémoire. L’expérience HTTPS sur le CDN confirme que les demandes HTML ne permettent pas de dénombrer les vues internes ni d’exclure les profils configurés. La décision de Production reste suspendue. [Contrat et construction](CARNET_DES_VISITES.md).
