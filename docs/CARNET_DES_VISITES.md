@@ -1,6 +1,6 @@
 ## 26 novembre 2026 · V1.1 avec accord préalable
 
-Sur la Preview dédiée, « Confidentialité des visites » est accessible à côté de « Commencer l’aventure » et dans le pied de page. Le premier choix est libre. Fermer la notice ou continuer à jouer laisse le comptage désactivé. Un accord V1.1 explicite autorise les vues suivantes sur ce même profil. Le retrait prend effet pour les futurs envois. [Ouvrir la Preview](https://visites-preview.le-village-des-lumieres.pages.dev/?recette=vues-v11)
+Sur la Preview dédiée, « Confidentialité des visites » est accessible sous la scène d’accueil et dans le pied de page. Le premier choix est libre. Fermer la notice ou continuer à jouer laisse le comptage désactivé. Un accord V1.1 explicite autorise les vues suivantes sur ce même profil. Le retrait prend effet pour les futurs envois. [Ouvrir la Preview](https://visites-preview.le-village-des-lumieres.pages.dev/?recette=vues-v11)
 
 La mesure envoie les totaux par catégorie pour alimenter les agrégats journaliers conservés 30 jours. Elle reprend après rechargement seulement si l’accord V1.1 existe et que les contrôles de confidentialité le permettent. Un refus identifiable ou une exclusion existante a priorité. Une ancienne participation V1 seule, un retrait V1 indétectable et un navigateur neuf demandent tous un choix V1.1. Le refus n’expédie aucun accusé de réception. GPC, DNT et le stockage inaccessible suspendent la mesure. Le retrait de l’exclusion propriétaire restaure le choix du profil.
 

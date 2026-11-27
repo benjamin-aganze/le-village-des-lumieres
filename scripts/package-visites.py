@@ -68,7 +68,7 @@ if args.recette_v11:
           notice.querySelector("summary").focus();
           notice.scrollIntoView({block:"center"});
         };
-        document.getElementById("hero-action")?.after(settings);
+        document.querySelector("main > .countdown")?.before(settings);
         const decline = document.createElement("button");
         decline.id = "visit-decline";
         decline.className = choice.className;
