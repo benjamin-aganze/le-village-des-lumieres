@@ -1,3 +1,11 @@
+## 26 novembre 2026 · Reprise de conformité du Carnet
+
+Preview livrée avec accord préalable propre à V1.1, refus durable et accès au réglage depuis l’accueil. La route du premier essai automatique est fermée. La Production reste sur V1. [Fonctionnement et migration des choix](CARNET_DES_VISITES.md).
+
+## 26 novembre 2026 · Carnet V1.1 en Preview
+
+Le Village propose une recette dédiée de vues par catégorie avec refus immédiat. La Production conserve la participation volontaire. L’activation automatique reste suspendue à la conformité et à la préservation des anciens retraits. [Mesure et décision](CARNET_DES_VISITES.md).
+
 ## 24 novembre 2026 · Carnet des Visites en Production
 
 Le Village canonique sert le paquet Pages `f28884d3`. Le choix volontaire se trouve dans **Confidentialité des visites** au pied de page. Le démarrage serveur exige confirmation de la première exclusion propriétaire. Les séries de Preview restent séparées. [Confidentialité et construction](CARNET_DES_VISITES.md).

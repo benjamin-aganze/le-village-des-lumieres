@@ -1,3 +1,21 @@
+## 26 novembre 2026 · V1.1 avec accord préalable
+
+Sur la Preview dédiée, « Confidentialité des visites » est accessible à côté de « Commencer l’aventure » et dans le pied de page. Le premier choix est libre. Fermer la notice ou continuer à jouer laisse le comptage désactivé. Un accord V1.1 explicite autorise les vues suivantes sur ce même profil. Le retrait prend effet pour les futurs envois. [Ouvrir la Preview](https://visites-preview.le-village-des-lumieres.pages.dev/?recette=vues-v11)
+
+La mesure envoie les totaux par catégorie pour alimenter les agrégats journaliers conservés 30 jours. Elle reprend après rechargement seulement si l’accord V1.1 existe et que les contrôles de confidentialité le permettent. Un refus identifiable ou une exclusion existante a priorité. Une ancienne participation V1 seule, un retrait V1 indétectable et un navigateur neuf demandent tous un choix V1.1. Le refus n’expédie aucun accusé de réception. GPC, DNT et le stockage inaccessible suspendent la mesure. Le retrait de l’exclusion propriétaire restaure le choix du profil.
+
+Le site canonique utilise toujours V1. Le modèle sans accord du premier essai décrit ci-dessous a été retiré en Preview et son point de collecte fermé. La nouvelle série commence au premier lot consenti. La recette utilise la même commande de construction Preview que ci-dessous. Un futur passage en Production exige une décision distincte sur la notice, les publics et le traitement par l’hébergeur.
+
+## 26 novembre 2026 · Recette V1.1
+
+La Production utilise la participation volontaire V1. Le nouveau modèle s’essaie sur l’URL dédiée de Preview. Son ouverture envoie automatiquement les effectifs des catégories visibles. La première ouverture et une recharge constituent chacune une vue. Le changement de catégorie compte une vue supplémentaire. La mesure ne permet pas d’estimer des sessions ou des visiteurs distincts. [Ouvrir la recette de mesure automatique](https://visites-preview.le-village-des-lumieres.pages.dev/?recette=vues-v11)
+
+« Confidentialité des visites » affiche l’information et permet le refus ou la réactivation. Le refus vide le lot en attente et se conserve sur ce profil. Une exclusion propriétaire existante sur l’origine reste prioritaire. GPC, DNT et un stockage indisponible suspendent l’envoi. Les lots contiennent uniquement des effectifs par catégorie. Le compteur conserve les sommes par jour UTC pendant 30 jours. Cloudflare traite les connexions nécessaires au transport. La Preview ordinaire continue d’offrir la participation volontaire.
+
+Construction depuis l’archive festive vérifiée : `python scripts/package-visites.py ARCHIVE SORTIE --channel preview --recette-v11`. Le constructeur refuse cette option avec le canal Production. Les protections d’origine restent présentes dans le client et le collecteur.
+
+**Décision : ADMIN_VISITES_AUTO_COUNT_COMPLIANCE_BLOCKED.** Le dossier de Production devra établir les conditions de traitement des métadonnées par le fournisseur, la justification applicable aux publics visés et le traitement des anciens retraits. V1 effaçait l’accord au retrait. Un profil sans marqueur peut donc avoir déjà refusé. Le plan prévoit un choix affirmatif pour ces profils et une lecture séparée des séries. Aucun basculement Production dans ce lot.
+
 # Carnet des Visites
 
 La participation est volontaire. Dans le pied du Village, ouvrir **Confidentialité des visites**, puis **Participer au Carnet des Visites**. Le même emplacement permet de retirer l’accord. Le jeu et les créations restent accessibles indépendamment de ce choix.

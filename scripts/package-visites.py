@@ -9,7 +9,10 @@ parser = argparse.ArgumentParser()
 parser.add_argument("archive", type=Path)
 parser.add_argument("output", type=Path)
 parser.add_argument("--channel", choices=["preview", "production"], default="preview")
+parser.add_argument("--recette-v11", action="store_true", help="Instrumenter uniquement l’URL de recette V1.1 en Preview")
 args = parser.parse_args()
+if args.recette_v11 and args.channel != "preview":
+    parser.error("V1.1 réservée à la Preview")
 root = Path(__file__).resolve().parents[1]
 subprocess.run([sys.executable, str(root/"scripts/package-celebrations.py"), str(args.archive), str(args.output), "--channel", args.channel], check=True)
 out = args.output
@@ -44,3 +47,35 @@ with reader.open("a", encoding="utf-8") as stream:
 insert("_headers", "connect-src 'self'", "connect-src 'self' "+host+"/visites/v1/")
 for name in ("visites.js", "visites-appareil.html"):
     copyfile(root/"site"/name, out/name)
+
+if args.recette_v11:
+    insert("visites.js", "if (permission()) {localStorage.removeItem(keys.consent);", "if (permission()) {localStorage.setItem('vdl-visites-refus','1');localStorage.removeItem('vdl-visites-accord-v11');localStorage.removeItem(keys.consent);")
+    insert("visites.js", "const allowed = () => !denied()", "const allowed = () => !read('vdl-visites-refus') && !denied()")
+    insert("visites.js", "localStorage.setItem(keys.consent,'oui');", "{localStorage.removeItem('vdl-visites-refus');localStorage.setItem(keys.consent,'oui');}")
+    copyfile(root/"site/visites-v11.js", out/"visites-v11.js")
+    insert("v2-integrated/publication.js", 'script.src = "/visites.js";', '''
+      const trial = new URLSearchParams(location.search).get("recette") === "vues-v11";
+      if (trial) {
+        const choice = document.getElementById("visit-choice");
+        const notice = choice.closest("details");
+        notice.open = true;
+        const settings = document.createElement("button");
+        settings.type = "button";
+        settings.className = choice.className;
+        settings.textContent = "Confidentialité des visites";
+        settings.onclick = () => {
+          notice.open = true;
+          notice.querySelector("summary").focus();
+          notice.scrollIntoView({block:"center"});
+        };
+        document.getElementById("hero-action")?.after(settings);
+        const decline = document.createElement("button");
+        decline.id = "visit-decline";
+        decline.className = choice.className;
+        decline.textContent = "Refuser les statistiques de visite";
+        decline.hidden = true;
+        choice.after(decline);
+        notice.querySelector("p").textContent = "Avec votre accord, Benjamin Aganze M. compte les pages vues par catégorie pour connaître la fréquentation du Village. Le comptage reprend aux prochaines ouvertures. Aucun identifiant de visiteur ni contenu de création n’est envoyé. Les totaux sont conservés 30 jours. Cloudflare héberge la mesure et peut traiter les connexions hors Québec. Vous pouvez refuser, continuer à jouer ou retirer votre accord ici.";
+      }
+      script.src = trial ? "/visites-v11.js" : "/visites.js";''')
+    insert("_headers", host+"/visites/v1/", host+"/visites/v1/ "+host+"/visites/v11/")
