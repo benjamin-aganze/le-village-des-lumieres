@@ -1,3 +1,11 @@
+## 27 novembre 2026 · Signature V4 en production
+
+La direction B « Nuit cinématographique » est publiée sur [le Village](https://le-village-des-lumieres.pages.dev/). Le code applicatif validé est `6df9ea3f12d5c12e836dd792ef8d01ceed4c8f80`. La [Preview de réception](https://6b668b1b.le-village-des-lumieres.pages.dev/) et la production servent les mêmes 79 ressources web. Le ZIP de 81 fichiers a pour SHA-256 `2e030f0d4d14fa8b903aa9d0b5e32bfed3f36692a7f6c3bb0b243800eb455dac`.
+
+Déploiement Pages `f9b1de48-8006-40e2-8ecd-3ab6943e0ce1`. Le déploiement précédent `3f85e196-5cb3-4861-8777-c1a74ee8e1df` reste la cible de restauration compatible. En cas de régression critique, restaurer ce déploiement depuis le projet Pages existant puis contrôler le domaine canonique, les sauvegardes et le Carnet des Visites. La publication utilise Direct Upload. Les deux directives Pages conservent la sécurité et le cache validés.
+
+Recette du menu, des trois destinations, du pont et du demi-tour, des douze activités, du Studio, du Carnet, de la Galerie, des sauvegardes et des exports. Le footer mesure 296 px à 390 px et 291 px à 1440 px. Le Bureau expose sa configuration publique en version 2. Consentement, retrait et exclusion contrôlés dans un profil isolé. Aucun spectacle public ni aucune génération distante déclenchés pour la recette.
+
 ## 27 novembre 2026 · Signature V4, finition des cartes et de la ruelle
 
 Candidate locale sur `codex/signature-v4-footer-cartes`, issue de `f652ea2`. Les trois destinations reprennent le langage des fiches de Mira avec leurs photographies originales. Le footer est réduit de 20,2 à 28,7 % aux cinq largeurs. Les preuves et le rapport se trouvent dans `artifacts/signature-v4-finition-20261127/REVUE.html` et `RAPPORT.md` du même répertoire. Le Village complet est servi sur `http://localhost:5862/` ; depuis le dépôt de travail, définir `$env:PORT=5862` puis exécuter `node artifacts/signature-v4-finition-20261127/serve.cjs`. Vérifications sur Chromium, mobile émulé et zoom natif. Revue humaine attendue. Production et Bureau privé intacts.

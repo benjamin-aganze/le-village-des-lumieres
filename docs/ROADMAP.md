@@ -1,3 +1,7 @@
+## 27 novembre 2026 · Signature V4 publiée
+
+Le header « Parcourir », les trois destinations photographiques et le footer compact de la direction B sont en production. Les contrôles de réception et la cible de restauration figurent dans le [handoff](CODEX_HANDOFF.md). Le lot est clos.
+
 ## Carnet V1.2 · Comptage après accord adulte
 
 Le paquet V1.2 prend en charge les rechargements, les onglets et les retours ultérieurs après accord. Le comptage de tous les visiteurs avant choix demeure hors périmètre. Voir [les règles de mesure](CARNET_DES_VISITES.md).
