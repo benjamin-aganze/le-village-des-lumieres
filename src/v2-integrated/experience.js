@@ -27,7 +27,24 @@
   observer.observe(manifesto.querySelector('.chapter-cards'));
  }
  tools.before(manifesto);
- ['wishes','snow','gifts'].forEach((key,i)=>{const b=document.createElement('button');b.className='chapter-card';b.dataset.recoveryChapter=key;b.innerHTML=`<span class="chapter-no">0${i+1}</span><div class="card-art">${key==='wishes'?sealSVG([0,0,0],false):key==='snow'?facetSVG([0,0,0]).svg:RecoveryObjects.svg({kind:'lantern',ribbon:'crimson'})}</div><span class="card-title">${names[key]}</span><span class="card-description">${['Le chemin du souhait','Accorder l’hiver','Assembler ce que l’on transmet'][i]}</span><span class="card-arrow" aria-hidden="true"></span>`;b.onclick=()=>open(key,b);$('.chapter-cards').append(b);});
+ const destinationCards = [
+  ['wishes', 'Poste de Mira', 'Le chemin du souhait'],
+  ['snow', 'Atelier des flocons', 'Accorder l’hiver'],
+  ['gifts', 'Chalet des cadeaux', 'Assembler ce que l’on transmet']
+ ];
+ destinationCards.forEach(([key, title, description], index) => {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'chapter-card';
+  card.dataset.recoveryChapter = key;
+  card.innerHTML = `<span class="card-art" aria-hidden="true"></span>
+   <span class="chapter-no">Chapitre 0${index + 1}</span>
+   <span class="card-title">${title}</span>
+   <span class="card-description">${description}</span>
+   <span class="card-arrow"></span>`;
+  card.onclick = () => open(key, card);
+  $('.chapter-cards').append(card);
+ });
  const curtain=document.createElement('div');curtain.className='recovery-curtain';curtain.setAttribute('aria-hidden','true');curtain.innerHTML='<span></span><span></span>';document.body.append(curtain);
  const skipTravel=document.createElement('button');skipTravel.id='travel-skip';skipTravel.textContent='Passer l’approche';skipTravel.hidden=true;document.body.append(skipTravel);
  const dialog=document.createElement('dialog');dialog.id='recovery-stage';dialog.className='recovery-stage';dialog.setAttribute('aria-labelledby','stage-title');
@@ -50,7 +67,13 @@
   $('#hero-description').textContent=complete?'Un souhait, une lumière, un cadeau. Retrouvez ce que vous avez créé.':'Dessinez un souhait. Accordez l’hiver. Offrez une lumière qui ne ressemble qu’à vous.';
   $('#hero-action').textContent=complete?'Retrouver ma lumière':'Commencer la traversée';
  }
- function refresh(){animateTitle();document.documentElement.dataset.intention=state.choices.intention||'comfort';document.querySelectorAll('[data-recovery-chapter]').forEach(b=>b.classList.toggle('chapter-done',state.chapters[b.dataset.recoveryChapter]));}
+ function refresh(){animateTitle();document.documentElement.dataset.intention=state.choices.intention||'comfort';document.querySelectorAll('[data-recovery-chapter]').forEach(card => {
+  const key = card.dataset.recoveryChapter;
+  const done = state.chapters[key];
+  card.classList.toggle('chapter-done', done);
+  const action = card.querySelector('.card-arrow');
+  if (action) action.textContent = done ? 'Revisiter' : VillageState.canEnter(key, state) ? 'Entrer' : 'Voir le prérequis';
+ });}
  document.addEventListener('village:view',refresh);refresh();
  function motion(){return (!reduced.matches||$('#fx-mode').value==='full')&&!['reduced','off'].includes($('#fx-mode').value)&&document.documentElement.dataset.ambiencePaused!=='true';}
  let stageEngine;

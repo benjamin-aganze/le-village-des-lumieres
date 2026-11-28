@@ -22,30 +22,30 @@
 .signature-header :is(a,button,summary):focus-visible,.nuit-footer :is(a,button,summary):focus-visible {outline:2px solid #ffe0a2;outline-offset:2px}
 .story-footer.nuit-footer {
   display:block;isolation:isolate;position:relative;margin:0;border:0;text-align:left;
-  background:#101e2a;color:#f3ead8;padding:clamp(32px,4vw,64px) clamp(22px,8vw,128px) 18px;
+  background:#101e2a;color:#f3ead8;padding:clamp(14px,1.6vw,26px) clamp(22px,8vw,128px) 7px;
   font:400 14px/1.5 Inter,sans-serif;
 }
 .nuit-footer::before,.nuit-footer::after {content:"";pointer-events:none;position:absolute;inset:0}
 .nuit-footer::before {
-  z-index:-2;background:url("assets/streets/ruelle-wide.webp") 65% 54%/cover;
+  z-index:-2;filter:brightness(.78) blur(1.3px);background:url("assets/streets/ruelle-wide.webp") 65% 54%/cover;
   mask-image:linear-gradient(90deg,transparent,black 34%,black 72%,transparent),linear-gradient(0deg,transparent,black 40%,black 77%,transparent);
   mask-composite:intersect;
 }
 .nuit-footer::after {z-index:-1;background:linear-gradient(0deg,#101e2a,transparent 46%),linear-gradient(90deg,#101e2a 0%,#101e2abb 31%,transparent 70%)}
-.nuit-signature {display:flex;align-items:center;gap:18px}
-.nuit-signature img {width:58px;height:72px;object-fit:contain}
-.nuit-signature h2 {font:400 clamp(48px,5.15vw,78px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;color:#f4ead9;margin:0}
+.nuit-signature {display:flex;align-items:center;gap:14px}
+.nuit-signature img {width:45px;height:56px;object-fit:contain}
+.nuit-signature h2 {font:400 clamp(36px,4.15vw,64px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;color:#f4ead9;margin:0}
 .nuit-signature em {color:#ddc08e;font-weight:400}
 .nuit-footer :is(a,button,summary) {min-height:44px;align-content:center;color:inherit;cursor:pointer}
 .nuit-retour,.nuit-mentions {display:flex;align-items:center;flex-wrap:wrap;gap:0 22px}
-.nuit-retour {margin:12px 0 30px 76px}
+.nuit-retour {margin:2px 0 7px 59px}
 .nuit-retour a {display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid #ab9b80;text-decoration:none}
 .nuit-retour a::after {content:"→"}
-.nuit-mentions {position:relative;padding-top:9px}
+.nuit-mentions {position:relative;padding-top:3px}
 .nuit-mentions::before {content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#9b8e79 16%,#706f68 68%,transparent)}
 .nuit-footer .nuit-mentions :is(a,button,p) {background:none;border:0;margin:0;padding:0;text-decoration:none;color:#d4d6d1;font:400 13px/1.55 Inter,sans-serif}
 .nuit-footer .nuit-mentions .creator-credit {margin-right:auto}
-.nuit-footer #visit-notice {margin:4px 0 0;color:#d4d6d1}
+.nuit-footer #visit-notice {margin:0;color:#d4d6d1}
 .nuit-footer #visit-notice summary {font:400 13px/1.5 Inter,sans-serif}
 .nuit-footer a:hover,.nuit-footer button:hover,.signature-header summary:hover {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){
@@ -55,9 +55,76 @@
  .signature-header summary,.signature-header #sound-toggle {font-size:13px}
  .signature-header #sound-toggle {padding-left:0;gap:5px}
  .signature-header #sound-toggle::before {margin-right:2px}
- .nuit-signature {gap:8px}.nuit-signature img {width:40px}
- .nuit-retour {margin:9px 0 20px}
+ .nuit-signature {gap:8px}.nuit-signature img {width:31px;height:43px}
+ .nuit-retour {margin:0 0 5px}
  .nuit-mentions {gap:0 15px}
  .nuit-mentions .creator-credit {flex-basis:100%}
 }
 @media(prefers-reduced-motion:no-preference){.signature-header summary,.nuit-footer a{transition:color .16s ease}}
+
+/* Les destinations reprennent la fiche de Mira : anthracite mat, filet fin,
+   index éditorial, titre structurant et commande ivoire. */
+.chapter-index .chapter-cards {
+  max-width:1200px;
+  margin-inline:auto;
+  gap:clamp(16px,2vw,30px);
+}
+.chapter-cards .chapter-card {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  padding:clamp(19px,2.1vw,30px);
+  color:#f5f4f0;
+  background:#25282d;
+  border:1px solid #ffffff16;
+  border-radius:24px;
+  box-shadow:0 12px 35px #0000001c;
+}
+.chapter-cards .card-art {
+  align-self:stretch;
+  width:auto;
+  height:auto;
+  aspect-ratio:1.9;
+  margin:0 0 18px;
+  border-radius:11px;
+}
+.chapter-cards .chapter-no {
+  position:static;
+  z-index:auto;
+  font:600 11px/1.5 var(--font-body);
+  letter-spacing:.08em;
+  color:#e3c58e;
+  -webkit-text-stroke:0;
+  text-transform:uppercase;
+}
+.chapter-cards .card-title {
+  margin:8px 0;
+  font:600 clamp(22px,2.1vw,32px)/1.16 var(--font-heading);
+  letter-spacing:-.04em;
+}
+.chapter-cards .card-description {
+  margin:0 0 20px;
+  color:#d0cec8;
+  font:400 15px/1.55 var(--font-body);
+}
+.chapter-cards .card-arrow {
+  position:static;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:auto 0 0;
+  min-height:44px;
+  padding:9px 18px;
+  color:#25282d;
+  background:#f5f4f0;
+  border-radius:999px;
+  font:600 13px/1.5 var(--font-body);
+}
+.chapter-cards .chapter-card:focus-visible {
+  outline:2px solid #f1d394;
+  outline-offset:3px;
+}
+@media (hover:hover) {
+  .chapter-cards .chapter-card:hover {background:#2e3238}
+}

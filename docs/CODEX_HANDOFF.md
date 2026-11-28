@@ -1,3 +1,7 @@
+## 27 novembre 2026 · Signature V4, finition des cartes et de la ruelle
+
+Candidate locale sur `codex/signature-v4-footer-cartes`, issue de `f652ea2`. Les trois destinations reprennent le langage des fiches de Mira avec leurs photographies originales. Le footer est réduit de 20,2 à 28,7 % aux cinq largeurs. Les preuves et le rapport se trouvent dans `artifacts/signature-v4-finition-20261127/REVUE.html` et `RAPPORT.md` du même répertoire. Le Village complet est servi sur `http://localhost:5862/` ; depuis le dépôt de travail, définir `$env:PORT=5862` puis exécuter `node artifacts/signature-v4-finition-20261127/serve.cjs`. Vérifications sur Chromium, mobile émulé et zoom natif. Revue humaine attendue. Production et Bureau privé intacts.
+
 ## 27 novembre 2026 · Signature V4 intégrée au Village
 
 Direction B validée et intégrée dans la véritable application. Branche locale `codex/signature-b-integration`. Assemblage complet V1.2 et conservation des moteurs existants. Revue dans `artifacts/signature-b-integration/REVUE.html`, démonstration sur `http://localhost:5862/`, périmètre et réserves dans `RAPPORT.md` du même dossier. Le serveur se relance depuis le dépôt de travail avec `$env:PORT=5862` puis `node artifacts/signature-b-integration/serve.cjs`. Le fichier HTML et la nouvelle feuille de style sont les seules différences du paquet avec la production. Arrêt pour revue humaine. Aucun push ni déploiement.
