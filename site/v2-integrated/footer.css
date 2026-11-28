@@ -1,60 +1,63 @@
-.story-footer.village-colophon {
-  --colophon-text:#e7e7df; --colophon-muted:#b9c5cc; --colophon-gold:#ddc69e;
-  display:grid; grid-template-columns:minmax(14rem,1.6fr) minmax(9rem,1fr) minmax(12rem,1fr);
-  align-items:start; gap:14px clamp(24px,5vw,80px); margin:0;
-  padding:clamp(30px,3.5vw,52px) clamp(20px,5vw,80px) 24px;
-  background:#16222c;
-  border-top:1px solid #576066; color:var(--colophon-text);
-  font:400 14px/1.55 Inter,sans-serif; text-align:left;
+.app-shell .signature-header {
+  position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;
+  gap:4px clamp(12px,2vw,32px);padding:10px clamp(16px,5vw,78px);min-height:64px;
+  background:linear-gradient(to bottom,#071421eb,#091523c2 54%,transparent);
+  color:#f3ead8;z-index:16;
 }
-.village-colophon .colophon-identity { display:grid; grid-template-columns:52px 1fr; gap:14px; align-items:center }
-.village-colophon .colophon-identity img {width:52px;height:60px;object-fit:contain}
-.village-colophon h2,.village-colophon h3,.village-colophon p {margin:0}
-.village-colophon h2 {font:600 clamp(18px,1.7vw,26px)/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--colophon-text)}
-.village-colophon .colophon-identity p {margin-top:6px;font:italic 19px/1.25 "Instrument Serif",serif;color:var(--colophon-gold)}
-.village-colophon h3 {font:600 12px/1.5 "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:.105em;color:var(--colophon-gold);margin-bottom:5px}
-.village-colophon :is(nav,.colophon-info) {display:grid;justify-items:start;min-width:0}
-.village-colophon :is(a,summary,button),.story-footer.village-colophon .credits-link {color:var(--colophon-muted);font:400 13px/1.45 Inter,sans-serif;text-decoration:none;min-height:44px;align-content:center}
-.village-colophon :is(a,button):hover,.village-colophon summary:hover {color:#fff2db;text-decoration:underline;text-underline-offset:4px}
-.village-colophon :is(a,summary,button):focus-visible {outline:2px solid var(--colophon-gold);outline-offset:2px}
-.village-colophon #reset-button {margin:0;padding:0;border:0;background:none;text-align:left}
-.story-footer.village-colophon .creator-credit {grid-column:1/-1;order:5;border-top:1px solid #536069;padding-top:12px;color:var(--colophon-muted);font:400 13px/1.55 Inter,sans-serif}
-.village-colophon .creator-credit strong {color:inherit;font-weight:500}
-.village-colophon #visit-notice {grid-column:1/-1;margin:0;width:100%;border-top:1px solid #36454f;color:var(--colophon-muted)}
-.village-colophon #visit-notice summary {padding:8px 0;font:400 13px/1.5 Inter,sans-serif}
-.village-colophon #visit-notice p {margin:0 0 10px;max-width:66ch}
-@media(prefers-reduced-motion:no-preference){.village-colophon :is(a,button,summary){transition:color .16s ease}}
-@media(max-width:700px){
- .story-footer.village-colophon {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;padding:26px 20px 18px}
- .village-colophon .colophon-identity {grid-column:1/-1;margin-bottom:4px;grid-template-columns:40px 1fr;gap:10px}
- .village-colophon .colophon-identity img {width:40px;height:48px}
+.signature-header .brand {margin:0 auto 0 0;min-height:44px}
+.signature-header .brand .compact-name {display:none}
+.signature-header .header-actions .season-tag {display:block;max-width:16rem;white-space:normal;color:#dabe90;font:500 11px/1.5 Inter,sans-serif;letter-spacing:.09em;padding:6px 0}
+.signature-header .village-signature {width:clamp(128px,14vw,192px);aspect-ratio:540/156}
+.signature-header .village-menu {position:relative}
+.signature-header summary,.signature-header #sound-toggle {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:#f4ead8;font:500 14px/1.4 Inter,sans-serif;cursor:pointer}
+.signature-header summary {list-style:none}
+.signature-header summary::-webkit-details-marker {display:none}
+.signature-header summary::before {content:"";width:18px;height:6px;border-block:1px solid #dabe90}
+.signature-header #sound-toggle {width:auto;min-width:44px;background:none;border:0;padding:0 0 0 14px;border-radius:0}
+.signature-header #sound-toggle::before {content:"";height:18px;width:1px;background:#ab997a;margin-right:5px}
+.signature-header #sound-toggle svg {width:18px;height:18px}
+.signature-header .village-menu .header-actions {position:absolute;right:0;top:100%;min-width:172px;width:max-content;max-width:78vw;display:grid;gap:0;justify-content:stretch;padding:8px 12px;background:#132431;border-block:1px solid #a89981;box-shadow:0 12px 22px #07131d60}
+.signature-header .header-actions button {min-height:44px;text-align:left;color:#f1e6d2}
+.signature-header .header-actions [hidden] {display:none}
+.signature-header :is(a,button,summary):focus-visible,.nuit-footer :is(a,button,summary):focus-visible {outline:2px solid #ffe0a2;outline-offset:2px}
+.story-footer.nuit-footer {
+  display:block;isolation:isolate;position:relative;margin:0;border:0;text-align:left;
+  background:#101e2a;color:#f3ead8;padding:clamp(32px,4vw,64px) clamp(22px,8vw,128px) 18px;
+  font:400 14px/1.5 Inter,sans-serif;
 }
-
-/* The masthead shares its ink and fine rules with the closing signature. */
-.app-shell .site-header {
-  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px;
-  padding:8px clamp(20px,5vw,80px);background:#16222c;color:#e7e7df;
-  border:0;border-bottom:1px solid #54616a;box-shadow:none;
+.nuit-footer::before,.nuit-footer::after {content:"";pointer-events:none;position:absolute;inset:0}
+.nuit-footer::before {
+  z-index:-2;background:url("assets/streets/ruelle-wide.webp") 65% 54%/cover;
+  mask-image:linear-gradient(90deg,transparent,black 34%,black 72%,transparent),linear-gradient(0deg,transparent,black 40%,black 77%,transparent);
+  mask-composite:intersect;
 }
-.site-header .brand {margin:0;min-height:44px;display:flex;align-items:center}
-.site-header .village-signature {width:clamp(156px,14vw,194px)}
-.site-header .header-actions {display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1.4vw,24px)}
-.site-header .season-tag {display:block;margin-right:auto;padding-left:24px;border-left:1px solid #536069;color:#ddc69e;font:500 11px/1.6 Inter,sans-serif;letter-spacing:.12em}
-.site-header :is(.text-button,.icon-button) {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:4px 8px;color:#e7e7df;font:500 13px/1.4 Inter,sans-serif}
-.site-header [hidden] {display:none}
-.site-header #sound-toggle {color:#ddc69e;border-radius:0;border-inline:1px solid #48565f;background:none}
-.site-header :is(.text-button,.icon-button):is(:hover,:focus-visible) {background:transparent;color:#ffe4b7;text-decoration:underline;text-underline-offset:5px}
-.site-header :is(a,button):focus-visible {outline:2px solid #ddc69e;outline-offset:-2px;box-shadow:none}
-@media(max-width:960px){.site-header .season-tag {display:none}}
+.nuit-footer::after {z-index:-1;background:linear-gradient(0deg,#101e2a,transparent 46%),linear-gradient(90deg,#101e2a 0%,#101e2abb 31%,transparent 70%)}
+.nuit-signature {display:flex;align-items:center;gap:18px}
+.nuit-signature img {width:58px;height:72px;object-fit:contain}
+.nuit-signature h2 {font:400 clamp(48px,5.15vw,78px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;color:#f4ead9;margin:0}
+.nuit-signature em {color:#ddc08e;font-weight:400}
+.nuit-footer :is(a,button,summary) {min-height:44px;align-content:center;color:inherit;cursor:pointer}
+.nuit-retour,.nuit-mentions {display:flex;align-items:center;flex-wrap:wrap;gap:0 22px}
+.nuit-retour {margin:12px 0 30px 76px}
+.nuit-retour a {display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid #ab9b80;text-decoration:none}
+.nuit-retour a::after {content:"→"}
+.nuit-mentions {position:relative;padding-top:9px}
+.nuit-mentions::before {content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#9b8e79 16%,#706f68 68%,transparent)}
+.nuit-footer .nuit-mentions :is(a,button,p) {background:none;border:0;margin:0;padding:0;text-decoration:none;color:#d4d6d1;font:400 13px/1.55 Inter,sans-serif}
+.nuit-footer .nuit-mentions .creator-credit {margin-right:auto}
+.nuit-footer #visit-notice {margin:4px 0 0;color:#d4d6d1}
+.nuit-footer #visit-notice summary {font:400 13px/1.5 Inter,sans-serif}
+.nuit-footer a:hover,.nuit-footer button:hover,.signature-header summary:hover {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){
- .app-shell .site-header {display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:0;padding:4px 16px 0}
- .site-header .header-actions {display:contents}
- .site-header .brand {flex:1 1 auto;gap:8px}
- .site-header .village-signature {width:37px}
- .site-header .brand .compact-name {font:600 12px/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:.1em;color:#e7e7df}
- .site-header .brand .compact-name small {display:block;font:500 10px/1.4 Inter,sans-serif;letter-spacing:.14em;color:#ddc69e}
- .site-header #sound-toggle {border:0}
- .site-header::after {content:"";order:1;width:100%;height:1px;background:#48565f;margin-top:3px}
- .site-header .text-button {order:2;flex:1 1 auto;padding:3px 4px;font-size:13px}
+ .app-shell .signature-header {padding:6px 14px;gap:4px 12px}
+ .signature-header .village-signature {width:118px;aspect-ratio:540/156}
+ .signature-header .brand {gap:0}
+ .signature-header summary,.signature-header #sound-toggle {font-size:13px}
+ .signature-header #sound-toggle {padding-left:0;gap:5px}
+ .signature-header #sound-toggle::before {margin-right:2px}
+ .nuit-signature {gap:8px}.nuit-signature img {width:40px}
+ .nuit-retour {margin:9px 0 20px}
+ .nuit-mentions {gap:0 15px}
+ .nuit-mentions .creator-credit {flex-basis:100%}
 }
-@media(prefers-reduced-motion:no-preference){.site-header :is(.text-button,.icon-button){transition:color .16s ease}}
+@media(prefers-reduced-motion:no-preference){.signature-header summary,.nuit-footer a{transition:color .16s ease}}

@@ -28,18 +28,19 @@
 <body>
   <a href="#village" class="skip-link">Aller au village interactif</a>
   <div class="app-shell">
-    <header class="site-header">
+    <header class="site-header signature-header">
       <a href="#accueil" class="brand" aria-label="Retour à l'accueil du Village des Lumières">
-        <picture class="village-signature"><source media="(max-width: 600px)" srcset="v2-integrated/assets/marque/lanterne.webp"><img src="v2-integrated/assets/marque/horizontal.webp" width="540" height="156" alt="Le Village des Lumières"></picture>
+        <picture class="village-signature"><img src="v2-integrated/assets/marque/horizontal.webp" width="540" height="156" alt="Le Village des Lumières"></picture>
         <span class="brand-title compact-name" aria-hidden="true">LE VILLAGE <small>DES LUMIÈRES</small></span>
       </a>
-      <div class="header-actions">
-        <span class="season-tag">ÉDITION HIVER 2026</span>
-        <button class="icon-button sound-button" id="sound-toggle" aria-label="Activer les sons" aria-pressed="false" title="Activer les sons">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="sound-slash" d="m16 9 5 6m0-6-5 6"/></svg>
+      <details class="village-menu"><summary>Parcourir</summary>
+        <nav class="header-actions" aria-label="Parcourir le Village"><span class="season-tag">ÉDITION HIVER 2026</span><button class="text-button" id="help-button">Comment jouer</button><button type="button" id="explore-streets" class="text-button" hidden>Explorer les rues</button><button id="open-journal" class="text-button">Carnet</button></nav>
+      </details>
+      <button class="icon-button sound-button" id="sound-toggle" aria-label="Activer les sons" aria-pressed="false" title="Activer les sons">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="sound-slash" d="m16 9 5 6m0-6-5 6"/></svg> Musique
         </button>
-        <label class="volume-label">Volume <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.25"></label><button class="text-button" id="help-button">Comment jouer</button><button type="button" id="explore-streets" class="text-button" hidden>Explorer les rues</button><button id="open-journal" class="text-button">Carnet</button>
-      </div>
+      <label class="volume-label">Volume <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.25"></label>
+
     </header>
 
     <main id="accueil">
@@ -193,14 +194,18 @@
         <div class="scene-legend"><span><span class="legend-dot"></span> Sélectionne une maison pour entrer</span><span>Trois maisons. Trois éclats. Une grande surprise.</span></div>
       </section>
       <section class="countdown" aria-label="Compte à rebours du Nouvel An"><span>Vers le 1er janvier <span id="countdown-year"></span></span><div id="countdown-values" role="timer" aria-live="off"></div></section>
-      <footer class="story-footer village-colophon" aria-label="Le Village des Lumières">
-        <div class="colophon-identity">
-          <img src="v2-integrated/assets/marque/lanterne.webp" width="52" height="60" loading="lazy" alt="">
-          <div><h2>Le Village des Lumières</h2><p>Une lumière veille encore.</p></div>
+      <footer class="story-footer nuit-footer" aria-label="Le Village des Lumières">
+        <div class="nuit-signature">
+          <img src="v2-integrated/assets/marque/lanterne.webp" width="58" height="72" loading="lazy" alt="">
+          <h2>Une lumière<br><em>veille encore.</em></h2>
         </div>
-        <nav aria-label="Parcourir le Village"><h3>Le Village</h3><a href="#village">La place du Village</a><a href="#hero-title">Mon aventure</a></nav>
-        <div class="colophon-info"><h3>Repères</h3><a class="credits-link" href="v2-integrated/credits.html">Crédits et licences</a><button id="reset-button" class="reset-button">Recommencer l’aventure</button></div>
-        <p class="creator-credit">Conçu et réalisé par <strong>Benjamin Aganze M.</strong></p>
+        <nav class="nuit-retour" aria-label="Continuer la visite"><a href="#village">Revenir à la place</a><a href="#hero-title">Mon aventure</a></nav>
+        <div class="nuit-mentions">
+          <p class="creator-credit">Conçu et réalisé par Benjamin Aganze M.</p>
+          <a class="credits-link" href="v2-integrated/credits.html">Crédits et licences</a>
+          <!-- Choix des visites -->
+          <button id="reset-button" class="reset-button">Recommencer l’aventure</button>
+        </div>
       </footer>
     </main>
   </div>

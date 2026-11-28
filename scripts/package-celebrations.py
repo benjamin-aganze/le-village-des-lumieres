@@ -23,6 +23,12 @@ def replace_once(name, old, new):
 
 # Carry the editable footer into the verified archive before the visits notice is inserted.
 index = (root/"site/index.html").read_bytes().replace(b"\r\n", b"\n")
+def header(data):
+    start = data.index(b'<header class="site-header')
+    return data[start:data.index(b"</header>", start) + len(b"</header>")]
+
+replace_once("index.html", header(files["index.html"]), header(index))
+
 def footer(data):
     start = data.index(b'<footer class="story-footer')
     return data[start:data.index(b"</footer>", start) + len(b"</footer>")]

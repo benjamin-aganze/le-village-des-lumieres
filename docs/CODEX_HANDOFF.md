@@ -1,3 +1,7 @@
+## 27 novembre 2026 · Signature V4 intégrée au Village
+
+Direction B validée et intégrée dans la véritable application. Branche locale `codex/signature-b-integration`. Assemblage complet V1.2 et conservation des moteurs existants. Revue dans `artifacts/signature-b-integration/REVUE.html`, démonstration sur `http://localhost:5862/`, périmètre et réserves dans `RAPPORT.md` du même dossier. Le serveur se relance depuis le dépôt de travail avec `$env:PORT=5862` puis `node artifacts/signature-b-integration/serve.cjs`. Le fichier HTML et la nouvelle feuille de style sont les seules différences du paquet avec la production. Arrêt pour revue humaine. Aucun push ni déploiement.
+
 ## 27 novembre 2026 · Signature header et footer V3
 
 V2 non approuvée. Candidate V3 sur `codex/signature-header-footer-v3`, base `2a6b210`. La feuille locale `site/v2-integrated/footer.css` contient le traitement de l’en-tête et du pied de page. 25 tests, revue à cinq largeurs et zoom Chromium natif 200 %. Le paquet diffère de la candidate V2 par cette seule feuille. Galerie et rapport dans le dossier local `artifacts/signature-v3-20261127` du chantier. En attente de revue humaine.

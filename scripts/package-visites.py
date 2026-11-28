@@ -118,6 +118,6 @@ if args.release_v12:
                 '<button type="button" id="visit-decline" class="reset-button" hidden>Refuser les statistiques de visite</button></details>')
     insert("index.html", page[start:end], controls)
     insert("index.html", "</head>", '<link rel="stylesheet" href="/visites-v12.css"></head>')
-    insert("index.html", '<section class="village-section"', '<a id="visit-settings" class="reset-button" href="#visit-notice">Confidentialité des visites</a><section class="village-section"')
+    insert("index.html", "<!-- Choix des visites -->", '<a id="visit-settings" href="#visit-notice">Confidentialité</a><a href="visites-appareil.html">Préférences</a>')
     insert("v2-integrated/publication.js", 'script.src = "/visites.js";', 'script.dataset.model = "v12"; script.src = "/visites-v12.js";')
     insert("_headers", host+"/visites/v1/", host+"/visites/v1/ "+host+"/visites/v12/")
