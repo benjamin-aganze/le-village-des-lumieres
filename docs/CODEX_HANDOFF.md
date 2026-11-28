@@ -1,3 +1,7 @@
+## 27 novembre 2026 · Footer premium V2, candidate locale
+
+Branche `codex/footer-premium-v2`, base publique `8a32b6a`. Le footer est éditable dans `site/index.html` et `site/v2-integrated/footer.css`. L’assembleur des célébrations reporte ce fragment dans l’archive avant que le Carnet des Visites y insère sa notice. Comparaison du paquet complet au témoin V1.2 : seuls l’index et la nouvelle CSS diffèrent. Revue desktop et mobile aux cinq largeurs, 25 tests passés. Attente de revue humaine.
+
 ## Carnet V1.2 · Livraison avec accord mémorisé
 
 La nouvelle construction du Village utilise le choix de participation adulte du navigateur pour reprendre les vues aux ouvertures suivantes. Les règles de refus, d’exclusion et les limites de lecture figurent dans [le contrat public](CARNET_DES_VISITES.md). Conserver les séries historiques et la même origine pour le retour arrière.

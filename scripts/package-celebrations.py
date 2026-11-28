@@ -21,6 +21,15 @@ def replace_once(name, old, new):
         raise ValueError(f"Ancre de distribution absente ou ambiguë dans {name}")
     files[name] = files[name].replace(old, new, 1)
 
+# Carry the editable footer into the verified archive before the visits notice is inserted.
+index = (root/"site/index.html").read_bytes().replace(b"\r\n", b"\n")
+def footer(data):
+    start = data.index(b'<footer class="story-footer')
+    return data[start:data.index(b"</footer>", start) + len(b"</footer>")]
+replace_once("index.html", footer(files["index.html"]), footer(index))
+replace_once("index.html", b"</head>", b'<link rel="stylesheet" href="v2-integrated/footer.css">\n</head>')
+files["v2-integrated/footer.css"] = (root/"site/v2-integrated/footer.css").read_bytes()
+
 for module in ["music-bed.js", "audio.js", "effects.js", "calendar.js", "experience.js"]:
     source = "src/v2-integrated/" + module
     original = subprocess.check_output(["git", "-C", str(root), "show", "6b6906a:" + source])

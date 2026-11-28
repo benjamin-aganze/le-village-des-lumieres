@@ -23,6 +23,7 @@
   <script defer src="v2-integrated/reveil.js"></script>
   <script defer src="v2-integrated/village-core.js"></script>
   <script defer src="v2-integrated/village-ateliers.js"></script>
+<link rel="stylesheet" href="v2-integrated/footer.css">
 </head>
 <body>
   <a href="#village" class="skip-link">Aller au village interactif</a>
@@ -192,7 +193,15 @@
         <div class="scene-legend"><span><span class="legend-dot"></span> Sélectionne une maison pour entrer</span><span>Trois maisons. Trois éclats. Une grande surprise.</span></div>
       </section>
       <section class="countdown" aria-label="Compte à rebours du Nouvel An"><span>Vers le 1er janvier <span id="countdown-year"></span></span><div id="countdown-values" role="timer" aria-live="off"></div></section>
-      <footer class="story-footer" aria-label="Informations sur l'aventure"><p class="creator-credit">Une création originale de <strong>Benjamin Aganze M.</strong></p><a class="credits-link" href="v2-integrated/credits.html">Crédits et à propos</a><button id="reset-button" class="reset-button">Recommencer l'aventure ↺</button></footer>
+      <footer class="story-footer village-colophon" aria-label="Le Village des Lumières">
+        <div class="colophon-identity">
+          <img src="v2-integrated/assets/marque/lanterne.webp" width="52" height="60" loading="lazy" alt="">
+          <div><h2>Le Village des Lumières</h2><p>Une lumière veille encore.</p></div>
+        </div>
+        <nav aria-label="Parcourir le Village"><h3>Le Village</h3><a href="#village">La place du Village</a><a href="#hero-title">Mon aventure</a></nav>
+        <div class="colophon-info"><h3>Repères</h3><a class="credits-link" href="v2-integrated/credits.html">Crédits et licences</a><button id="reset-button" class="reset-button">Recommencer l’aventure</button></div>
+        <p class="creator-credit">Conçu et réalisé par <strong>Benjamin Aganze M.</strong></p>
+      </footer>
     </main>
   </div>
 
