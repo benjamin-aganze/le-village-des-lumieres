@@ -1,3 +1,7 @@
+## 27 novembre 2026 · Signature header et footer V3
+
+V2 non approuvée. Candidate V3 sur `codex/signature-header-footer-v3`, base `2a6b210`. La feuille locale `site/v2-integrated/footer.css` contient le traitement de l’en-tête et du pied de page. 25 tests, revue à cinq largeurs et zoom Chromium natif 200 %. Le paquet diffère de la candidate V2 par cette seule feuille. Galerie et rapport dans le dossier local `artifacts/signature-v3-20261127` du chantier. En attente de revue humaine.
+
 ## 27 novembre 2026 · Footer premium V2, candidate locale
 
 Branche `codex/footer-premium-v2`, base publique `8a32b6a`. Le footer est éditable dans `site/index.html` et `site/v2-integrated/footer.css`. L’assembleur des célébrations reporte ce fragment dans l’archive avant que le Carnet des Visites y insère sa notice. Comparaison du paquet complet au témoin V1.2 : seuls l’index et la nouvelle CSS diffèrent. Revue desktop et mobile aux cinq largeurs, 25 tests passés. Attente de revue humaine.

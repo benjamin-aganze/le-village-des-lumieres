@@ -1,9 +1,9 @@
 .story-footer.village-colophon {
   --colophon-text:#e7e7df; --colophon-muted:#b9c5cc; --colophon-gold:#ddc69e;
   display:grid; grid-template-columns:minmax(14rem,1.6fr) minmax(9rem,1fr) minmax(12rem,1fr);
-  align-items:start; gap:28px clamp(24px,5vw,80px); margin:0;
-  padding:clamp(32px,4.5vw,74px) clamp(20px,5vw,80px) 24px;
-  background:radial-gradient(ellipse at 7% 0, #25323a, transparent 55%),#141e28;
+  align-items:start; gap:14px clamp(24px,5vw,80px); margin:0;
+  padding:clamp(30px,3.5vw,52px) clamp(20px,5vw,80px) 24px;
+  background:#16222c;
   border-top:1px solid #576066; color:var(--colophon-text);
   font:400 14px/1.55 Inter,sans-serif; text-align:left;
 }
@@ -12,20 +12,49 @@
 .village-colophon h2,.village-colophon h3,.village-colophon p {margin:0}
 .village-colophon h2 {font:600 clamp(18px,1.7vw,26px)/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--colophon-text)}
 .village-colophon .colophon-identity p {margin-top:6px;font:italic 19px/1.25 "Instrument Serif",serif;color:var(--colophon-gold)}
-.village-colophon h3 {font:600 13px/1.5 "Plus Jakarta Sans",sans-serif;color:var(--colophon-gold);margin-bottom:5px}
+.village-colophon h3 {font:600 12px/1.5 "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:.105em;color:var(--colophon-gold);margin-bottom:5px}
 .village-colophon :is(nav,.colophon-info) {display:grid;justify-items:start;min-width:0}
-.village-colophon :is(a,summary,button),.story-footer.village-colophon .credits-link {color:var(--colophon-muted);font:400 14px/1.45 Inter,sans-serif;text-decoration:none;min-height:44px;align-content:center}
+.village-colophon :is(a,summary,button),.story-footer.village-colophon .credits-link {color:var(--colophon-muted);font:400 13px/1.45 Inter,sans-serif;text-decoration:none;min-height:44px;align-content:center}
 .village-colophon :is(a,button):hover,.village-colophon summary:hover {color:#fff2db;text-decoration:underline;text-underline-offset:4px}
 .village-colophon :is(a,summary,button):focus-visible {outline:2px solid var(--colophon-gold);outline-offset:2px}
 .village-colophon #reset-button {margin:0;padding:0;border:0;background:none;text-align:left}
-.story-footer.village-colophon .creator-credit {grid-column:1/-1;order:5;border-top:1px solid #536069;padding-top:16px;color:var(--colophon-muted);font:400 14px/1.55 Inter,sans-serif}
-.village-colophon .creator-credit strong {color:var(--colophon-text);font-weight:600}
+.story-footer.village-colophon .creator-credit {grid-column:1/-1;order:5;border-top:1px solid #536069;padding-top:12px;color:var(--colophon-muted);font:400 13px/1.55 Inter,sans-serif}
+.village-colophon .creator-credit strong {color:inherit;font-weight:500}
 .village-colophon #visit-notice {grid-column:1/-1;margin:0;width:100%;border-top:1px solid #36454f;color:var(--colophon-muted)}
-.village-colophon #visit-notice summary {padding:8px 0;font-size:14px}
+.village-colophon #visit-notice summary {padding:8px 0;font:400 13px/1.5 Inter,sans-serif}
 .village-colophon #visit-notice p {margin:0 0 10px;max-width:66ch}
 @media(prefers-reduced-motion:no-preference){.village-colophon :is(a,button,summary){transition:color .16s ease}}
 @media(max-width:700px){
- .story-footer.village-colophon {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 20px;padding:28px 20px 20px}
+ .story-footer.village-colophon {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;padding:26px 20px 18px}
  .village-colophon .colophon-identity {grid-column:1/-1;margin-bottom:4px;grid-template-columns:40px 1fr;gap:10px}
  .village-colophon .colophon-identity img {width:40px;height:48px}
 }
+
+/* The masthead shares its ink and fine rules with the closing signature. */
+.app-shell .site-header {
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px;
+  padding:8px clamp(20px,5vw,80px);background:#16222c;color:#e7e7df;
+  border:0;border-bottom:1px solid #54616a;box-shadow:none;
+}
+.site-header .brand {margin:0;min-height:44px;display:flex;align-items:center}
+.site-header .village-signature {width:clamp(156px,14vw,194px)}
+.site-header .header-actions {display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1.4vw,24px)}
+.site-header .season-tag {display:block;margin-right:auto;padding-left:24px;border-left:1px solid #536069;color:#ddc69e;font:500 11px/1.6 Inter,sans-serif;letter-spacing:.12em}
+.site-header :is(.text-button,.icon-button) {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:4px 8px;color:#e7e7df;font:500 13px/1.4 Inter,sans-serif}
+.site-header [hidden] {display:none}
+.site-header #sound-toggle {color:#ddc69e;border-radius:0;border-inline:1px solid #48565f;background:none}
+.site-header :is(.text-button,.icon-button):is(:hover,:focus-visible) {background:transparent;color:#ffe4b7;text-decoration:underline;text-underline-offset:5px}
+.site-header :is(a,button):focus-visible {outline:2px solid #ddc69e;outline-offset:-2px;box-shadow:none}
+@media(max-width:960px){.site-header .season-tag {display:none}}
+@media(max-width:600px){
+ .app-shell .site-header {display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:0;padding:4px 16px 0}
+ .site-header .header-actions {display:contents}
+ .site-header .brand {flex:1 1 auto;gap:8px}
+ .site-header .village-signature {width:37px}
+ .site-header .brand .compact-name {font:600 12px/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:.1em;color:#e7e7df}
+ .site-header .brand .compact-name small {display:block;font:500 10px/1.4 Inter,sans-serif;letter-spacing:.14em;color:#ddc69e}
+ .site-header #sound-toggle {border:0}
+ .site-header::after {content:"";order:1;width:100%;height:1px;background:#48565f;margin-top:3px}
+ .site-header .text-button {order:2;flex:1 1 auto;padding:3px 4px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){.site-header :is(.text-button,.icon-button){transition:color .16s ease}}
