@@ -39,6 +39,16 @@ files["v2-integrated/footer.css"] = (root/"site/v2-integrated/footer.css").read_
 replace_once("index.html", b"</head>", b'<script defer src="v2-integrated/perles.js"></script></head>')
 files["v2-integrated/perles.js"] = (root/"site/v2-integrated/perles.js").read_bytes()
 
+# The two display faces used in the first viewport should start with its CSS.
+font_start = index.index(b'  <link rel="preload" href="v2-integrated/assets/fonts/instrument-serif-italic')
+style_start = index.index(b'  <link rel="stylesheet" href="v2-integrated/edition.css">',font_start)
+style_link = b'  <link rel="stylesheet" href="v2-integrated/edition.css">'
+replace_once("index.html", style_link, index[font_start:style_start] + style_link)
+source = "src/script.js"
+original = subprocess.check_output(["git", "-C", str(root), "show", "6b6906a:" + source])
+replace_once("v2-integrated/village-core.js", original.replace(b"\r\n", b"\n").rstrip(),
+             (root/source).read_bytes().replace(b"\r\n", b"\n").rstrip())
+
 for module in ["music-bed.js", "audio.js", "effects.js", "calendar.js", "experience.js"]:
     source = "src/v2-integrated/" + module
     original = subprocess.check_output(["git", "-C", str(root), "show", "6b6906a:" + source])
@@ -49,8 +59,10 @@ source = "src/v2-integrated/adventure.js"
 original = subprocess.check_output(["git", "-C", str(root), "show", "cc4081c:" + source])
 replace_once("v2-integrated/village-ateliers.js", original.replace(b"\r\n", b"\n").rstrip(),
              (root/source).read_bytes().replace(b"\r\n", b"\n").rstrip())
-replace_once("index.html", "Une quête relie les trois maisons. Dans chacune, des découvertes différentes nourriront vos cadeaux.".encode(),
-             "Une lettre chez Mira, un éclat de givre chez Éloi, un ruban chez Alba. De maison en maison, votre cadeau prend forme.".encode())
+# Keep the first rendered layout identical to the editable interactive document.
+def main_before_footer(data):
+    return data[data.index(b"<main "):data.index(b'<footer class="story-footer')]
+replace_once("index.html", main_before_footer(files["index.html"]), main_before_footer(index))
 channel = args.channel
 host = ("bureau-village-staging" if channel == "production" else "bureau-fetes-preview") + ".benjaminmasirika67.workers.dev"
 signal = f"https://{host}/publications/v1/celebrations/{channel}"

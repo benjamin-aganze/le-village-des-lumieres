@@ -16,6 +16,8 @@
   <link rel="preload" href="v2-integrated/assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="v2-integrated/assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
 
+  <link rel="preload" href="v2-integrated/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="v2-integrated/assets/fonts/plus-jakarta-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="v2-integrated/edition.css">
 
   <link rel="stylesheet" href="v2-integrated/reveil.css">
@@ -39,13 +41,13 @@
       <button class="icon-button sound-button" id="sound-toggle" aria-label="Activer les sons" aria-pressed="false" title="Activer les sons">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="sound-slash" d="m16 9 5 6m0-6-5 6"/></svg> Musique
         </button>
-      <label class="volume-label">Volume <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.25"></label>
+
 
     </header>
 
     <main id="accueil">
 
-      <section class="world-controls" aria-label="Ambiance du village"><label for="theme-select">Ambiance <select id="theme-select"><option value="warm">Noël chaleureux</option><option value="aurora">Aurore boréale</option><option value="golden">Réveillon doré</option></select></label><p id="theme-welcome">Une fenêtre allumée, un chemin vers les autres.</p></section>
+
       <section class="village-section" id="village" aria-labelledby="village-heading">
         <div class="section-strap"><span class="small-line"></span><span id="village-heading">LE VILLAGE ENDORMI</span><span class="small-line"></span></div>
         <div class="scene-frame" id="scene-frame">
@@ -171,9 +173,9 @@
           <div class="location-chip chip-gifts" aria-hidden="true"><span class="chip-symbol">🎁</span> Le Chalet des cadeaux <span class="chip-arrow"></span></div>
           <div class="scene-finale" id="scene-finale" role="status" aria-live="polite"><span>✧</span> La magie est revenue au village ! <span>✧</span></div>
         </div>
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" data-editorial-home aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span> UNE AVENTURE AU CŒUR DE L'HIVER</div>
+          <div class="eyebrow">UNE NUIT À RALLUMER · ÉDITION 2026</div>
           <h1 id="hero-title"><span><b>La nuit des</b></span><span><em>Lumières.</em></span></h1>
           <p id="hero-description">Une lettre chez Mira, un éclat de givre chez Éloi, un ruban chez Alba. De maison en maison, votre cadeau prend forme.</p>
           <button type="button" id="hero-action" class="primary-link">Commencer l’aventure</button>
@@ -187,12 +189,17 @@
         </div>
       </section>
         <div class="finale-tools" id="finale-tools" hidden><button class="dialog-secondary" id="show-tree">Voir le Grand Sapin</button><button class="dialog-secondary" id="meet-santa">Rencontrer le Père Noël</button><button class="dialog-primary" id="open-studio">Écrire au Studio des souhaits</button><button id="open-souvenirs" class="dialog-secondary">Galerie des souvenirs</button></div>
-        <div class="scene-destinations" aria-label="Lieux du village"><button data-chapter="wishes" class="spot spot-wishes">1 · Poste aux souhaits</button><button data-chapter="snow" class="spot spot-snow">2 · Atelier des flocons</button><button data-chapter="gifts" class="spot spot-gifts">3 · Chalet des cadeaux</button><button data-chapter="tree" class="spot spot-tree">✦ Grand Sapin</button></div>
-        <details class="camera-disclosure"><summary>Explorer le village sans entrer</summary><div class="camera-controls" aria-label="Cadrage du village"><span>Explorer sans entrer :</span><button data-camera="wishes">Poste</button><button data-camera="snow">Atelier</button><button data-camera="gifts">Chalet</button><button data-camera="tree">Sapin</button><button data-camera="overview">Vue d’ensemble</button></div>
-        </details>
+        <div class="scene-destinations" aria-label="Lieux du village"><button data-chapter="wishes" class="spot spot-wishes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 6l9 7 9-7"/></svg><span>La Poste</span></button><button data-chapter="snow" class="spot spot-snow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20 M3.3 7l17.4 10 M3.3 17L20.7 7 M9 4l3 3 3-3 M9 20l3-3 3 3"/></svg><span>L’Atelier</span></button><button data-chapter="gifts" class="spot spot-gifts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C2 9 7 0 12 9c5-9 10 0 0 0"/></svg><span>Les Cadeaux</span></button><button data-chapter="tree" class="spot spot-tree"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l-5 7h3l-5 6h4l-4 4h14l-4-4h4l-5-6h3z M12 19v3"/></svg><span>Le Sapin</span></button></div>
+
         <p id="scene-media-status" role="status" hidden></p>
         <div class="scene-legend"><span><span class="legend-dot"></span> Sélectionne une maison pour entrer</span><span>Trois maisons. Trois éclats. Une grande surprise.</span></div>
       </section>
+      <section class="chapter-index" data-await-photos="true"><div class="index-heading"><span>LE CHEMIN DES LUMIÈRES</span><h2>Trois maisons.<br><em>Un cadeau à offrir.</em></h2><p>Poussez la porte de la Poste. Mira garde toujours une enveloppe pour les mots qui cherchent leur chemin.</p><a id="season-controls-link" href="#commandes-fete" hidden>Commandes de célébration</a></div><div class="chapter-cards"><button type="button" class="chapter-card" data-recovery-chapter="wishes"><span class="card-art" aria-hidden="true"></span><span class="chapter-no">Chapitre 01</span><span class="card-title">Poste de Mira</span><span class="card-description">Le chemin du souhait</span><span class="card-arrow">Entrer</span></button>
+<button type="button" class="chapter-card" data-recovery-chapter="snow"><span class="card-art" aria-hidden="true"></span><span class="chapter-no">Chapitre 02</span><span class="card-title">Atelier des flocons</span><span class="card-description">Accorder l’hiver</span><span class="card-arrow">Voir le prérequis</span></button>
+<button type="button" class="chapter-card" data-recovery-chapter="gifts"><span class="card-art" aria-hidden="true"></span><span class="chapter-no">Chapitre 03</span><span class="card-title">Chalet des cadeaux</span><span class="card-description">Assembler ce que l’on transmet</span><span class="card-arrow">Voir le prérequis</span></button>
+</div></section>
+      <section class="recovery-settings" aria-label="Ambiance et accessibilité"><details><summary>Régler l’ambiance</summary><div class="setting-row" id="setting-row"><section class="world-controls" aria-label="Ambiance du village"><label for="theme-select">Ambiance <select id="theme-select"><option value="warm">Noël chaleureux</option><option value="aurora">Aurore boréale</option><option value="golden">Réveillon doré</option></select></label><p id="theme-welcome">Une fenêtre allumée, un chemin vers les autres.</p></section><details class="camera-disclosure"><summary>Explorer le village sans entrer</summary><div class="camera-controls" aria-label="Cadrage du village"><span>Explorer sans entrer :</span><button data-camera="wishes">Poste</button><button data-camera="snow">Atelier</button><button data-camera="gifts">Chalet</button><button data-camera="tree">Sapin</button><button data-camera="overview">Vue d’ensemble</button></div>
+        </details><label class="volume-label">Volume <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.25"></label></div></details><details class="classic"><summary>Retrouver les jeux classiques</summary><p>Les jeux d’origine restent disponibles en complément. Ta progression est conservée.</p><div id="classic-actions"></div></details><p class="credits">Photographies synthétiques originales du projet · <a href="v2-integrated/credits.html">Crédits et droits</a></p></section>
       <section class="countdown" aria-label="Compte à rebours du Nouvel An"><span>Vers le 1er janvier <span id="countdown-year"></span></span><div id="countdown-values" role="timer" aria-live="off"></div></section>
       <footer class="story-footer nuit-footer" aria-label="Le Village des Lumières">
         <div class="nuit-signature">

@@ -486,10 +486,34 @@ function setupCountdown(){
  sky.className='feast-sky';sky.setAttribute('aria-hidden','true');
  // Paint once per size. Only three transparent planes move during the visit.
  const planes=Array.from({length:3},()=>sky.appendChild(document.createElement('canvas')));
+ // The fine dust travels independently. Stars and halos keep their optical planes.
+ let drops=[],rainContext,rainWidth=0,rainHeight=0,frameId=null,lastFrame=0,rainTime=0;
+ function drawRain(){
+  if(!rainContext)return;
+  rainContext.clearRect(0,0,rainWidth,rainHeight);
+  for(const drop of drops){
+   const phase=(drop.phase+rainTime*drop.speed/rainHeight)%1;
+   const y=phase*rainHeight;
+   const x=drop.x+Math.sin(phase*4+drop.angle)*drop.drift;
+   const edge=Math.min(1,phase*12,(1-phase)*10);
+   rainContext.globalAlpha=drop.light*edge*(.8+.2*Math.sin(rainTime*1.8+drop.angle));
+   rainContext.fillStyle=drop.color;rainContext.beginPath();
+   rainContext.arc(x,y,drop.radius,0,Math.PI*2);rainContext.fill();
+  }
+ }
+ function advance(timestamp){
+  if(lastFrame)rainTime+=Math.min(timestamp-lastFrame,80)/1000;
+  lastFrame=timestamp;drawRain();frameId=requestAnimationFrame(advance);
+ }
+ function setRain(active){
+  if(active && frameId===null)frameId=requestAnimationFrame(advance);
+  if(!active && frameId!==null){cancelAnimationFrame(frameId);frameId=null;lastFrame=0;}
+ }
  const paintPearls=()=>{
   const width=sky.clientWidth,height=sky.clientHeight;
   if(!width||!height)return;
   const scale=Math.min(window.devicePixelRatio||1,2);
+  drops=[];rainWidth=width;rainHeight=height;
   planes.forEach((canvas,depth)=>{
    canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
    const ctx=canvas.getContext('2d');if(!ctx)return;
@@ -503,8 +527,10 @@ function setupCountdown(){
     const strength=.48+.52*Math.abs(2*u-1);
     ctx.globalAlpha=depth===1 ? .78+.22*random() : strength*(.55+.45*random());
     if(depth===0){
-     ctx.fillStyle=i%4?'#f3c98e':'#fff5d8';
-     ctx.beginPath();ctx.arc(x,y,.45+random()*1.05,0,2*Math.PI);ctx.fill();continue;
+     rainContext=ctx;
+     drops.push({x,phase:(y/height+1)%1,angle:random()*Math.PI*2,drift:2+random()*8,
+      speed:7+random()*18,radius:.45+random()*1.05,light:ctx.globalAlpha,color:i%4?'#f3c98e':'#fff5d8'});
+     continue;
     }
     const radius=depth===1?3+12*random():10+22*random();
     const glow=ctx.createRadialGradient(x,y,0,x,y,radius);
@@ -524,6 +550,7 @@ function setupCountdown(){
     }
    }
   });
+  drawRain();
  };
  new ResizeObserver(paintPearls).observe(sky);
  host.append(sky,message);
@@ -537,7 +564,7 @@ function setupCountdown(){
   if(!window.RecoveryCalendar)return;
   const date=RecoveryCalendar.now(), state=RecoveryCalendar.bannerAt(date);
   const active=visible&&!document.hidden&&full()&&!document.documentElement.dataset.celebration&&document.documentElement.dataset.ambiencePaused!=='true';
-  host.dataset.shimmer=active?'on':'off';
+  host.dataset.shimmer=active?'on':'off';setRain(active);
   const holiday=!state.target,changed=host.dataset.feast!==state.kind || host.dataset.feastYear!==String(state.year);
   if(changed){
    if(active && host.dataset.feast){
@@ -1463,9 +1490,11 @@ function updateView() {
   document.documentElement.dataset.theme = state.theme;
   $('#theme-select').value = state.theme;
   $('#theme-welcome').textContent = VillageStory.themes[state.theme].welcome;
-  $('#hero-title').textContent = hero.title;
-  $('#hero-description').textContent = hero.description;
-  $('#hero-action').textContent = hero.label + (document.querySelector('#recovery-stage') ? '' : ' ↗');
+  if (!document.querySelector('[data-editorial-home]')) {
+    $('#hero-title').textContent = hero.title;
+    $('#hero-description').textContent = hero.description;
+    $('#hero-action').textContent = hero.label + (document.querySelector('#recovery-stage') ? '' : ' ↗');
+  }
   $('#hero-action').dataset.next = hero.next;
   $('#progress-number').textContent = String(count).padStart(2, '0');
   $('#progress-bar').setAttribute('aria-valuenow', String(count));
@@ -1858,57 +1887,28 @@ window.RecoveryCalendar=(()=>{
  const roomNames={wishes:'post',snow:'workshop',gifts:'chalet',santa:'santa',tree:'village'};
  function roomPicture(key,cls='room-photo') {const name=roomNames[key]||'village';return `<picture class="${cls}"><source media="(max-width:900px)" srcset="v2-integrated/assets/${name}-mobile.avif"><img src="v2-integrated/assets/${name}-desktop.avif" width="1672" height="941" alt="${{wishes:'Le comptoir de Mira, dans la Poste du village',snow:'L’établi sous la verrière de l’Atelier',gifts:'La table de cadeaux du Chalet',santa:'Le Père Noël auprès de la cheminée du Chalet',tree:'La place et le Grand Sapin'}[key]}" decoding="async"></picture>`;}
  const names={wishes:'La Poste',snow:'L’Atelier',gifts:'Les Cadeaux',tree:'Le Sapin'};
- const placeMarks={
-  wishes:'M3 6h18v12H3z M3 6l9 7 9-7',
-  snow:'M12 2v20 M3.3 7l17.4 10 M3.3 17L20.7 7 M9 4l3 3 3-3 M9 20l3-3 3 3',
-  gifts:'M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C2 9 7 0 12 9c5-9 10 0 0 0',
-  tree:'M12 2l-5 7h3l-5 6h4l-4 4h14l-4-4h4l-5-6h3z M12 19v3'
- };
- document.querySelectorAll('[data-chapter]').forEach(b=>{
-  const key=b.dataset.chapter;
-  b.innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${placeMarks[key]}"/></svg><span>${names[key]}</span>`;
- });
  document.querySelectorAll('[data-scene-action]').forEach((b,i)=>b.textContent=i<3?'0'+(i+1):'✦');
- const tools=document.createElement('section');tools.className='recovery-settings';tools.setAttribute('aria-label','Ambiance et accessibilité');
- tools.innerHTML='<details><summary>Régler l’ambiance</summary><div class="setting-row" id="setting-row"></div></details><details class="classic"><summary>Retrouver les jeux classiques</summary><p>Les jeux d’origine restent disponibles en complément. Ta progression est conservée.</p><div id="classic-actions"></div></details><p class="credits">Photographies synthétiques originales du projet · <a href="v2-integrated/credits.html">Crédits et droits</a></p>';
- $('.village-section').after(tools);$('#setting-row').append($('.world-controls'),$('.camera-disclosure'),$('.volume-label'));
  const fxLabel=document.createElement('label');fxLabel.innerHTML='Mouvements <select id="fx-mode"><option value="auto">Suivre mon appareil</option><option value="full">Mouvements complets</option><option value="reduced">Réduire les effets</option><option value="off">Sans animation</option></select>';$('#setting-row').append(fxLabel);
  const pauseAmbience=document.createElement('button');pauseAmbience.id='ambience-pause';pauseAmbience.className='recovery-secondary';pauseAmbience.textContent='Mettre l’ambiance en pause';pauseAmbience.onclick=()=>{const paused=!RecoveryFX.stats().paused;RecoveryFX.pause(paused);document.documentElement.dataset.ambiencePaused=String(paused);pauseAmbience.textContent=paused?'Reprendre l’ambiance':'Mettre l’ambiance en pause';};$('#setting-row').append(pauseAmbience);
  const motionNote=document.createElement('p');motionNote.id='motion-note';motionNote.textContent=reduced.matches?'Votre appareil demande des mouvements réduits. La scène reste jouable ; vous pouvez choisir les mouvements complets.':'Les mouvements suivent votre appareil. Ils restent facultatifs.';$('#setting-row').append(motionNote);
  $('#fx-mode').onchange=e=>{RecoveryFX.setMode(e.target.value);document.documentElement.dataset.effects=e.target.value;if(!motion()){$('.hero-copy').getAnimations().forEach(a=>a.cancel());if(window.gsap){transition?.progress(1);gsap.globalTimeline.getChildren().forEach(t=>{t.progress(1);t.kill();});gsap.set(curtain,{visibility:'hidden'});}motionInstalled=false;}else startMotion();};
  for(const key of ['wishes','snow','gifts','tree']){const b=document.createElement('button');b.textContent=key==='tree'?'Finale et carte classique PNG':names[key];b.type='button';b.onclick=()=>legacy[key](key==='snow');$('#classic-actions').append(b);}
- const manifesto=document.createElement('section');manifesto.className='chapter-index';manifesto.innerHTML='<div class="index-heading"><span>LE CHEMIN DES LUMIÈRES</span><h2>Trois maisons.<br><em>Un cadeau à offrir.</em></h2><p>Poussez la porte de la Poste. Mira garde toujours une enveloppe pour les mots qui cherchent leur chemin.</p></div><div class="chapter-cards"></div>';
+ const manifesto=$('.chapter-index');
  if('IntersectionObserver' in window){
   manifesto.dataset.awaitPhotos='true';
   const observer=new IntersectionObserver(entries=>{
    if(entries.some(entry=>entry.isIntersecting)){delete manifesto.dataset.awaitPhotos;observer.disconnect();}
   },{rootMargin:'64px'});
   observer.observe(manifesto.querySelector('.chapter-cards'));
- }
- tools.before(manifesto);
- const destinationCards = [
-  ['wishes', 'Poste de Mira', 'Le chemin du souhait'],
-  ['snow', 'Atelier des flocons', 'Accorder l’hiver'],
-  ['gifts', 'Chalet des cadeaux', 'Assembler ce que l’on transmet']
- ];
- destinationCards.forEach(([key, title, description], index) => {
-  const card = document.createElement('button');
-  card.type = 'button';
-  card.className = 'chapter-card';
-  card.dataset.recoveryChapter = key;
-  card.innerHTML = `<span class="card-art" aria-hidden="true"></span>
-   <span class="chapter-no">Chapitre 0${index + 1}</span>
-   <span class="card-title">${title}</span>
-   <span class="card-description">${description}</span>
-   <span class="card-arrow"></span>`;
-  card.onclick = () => open(key, card);
-  $('.chapter-cards').append(card);
+ }else{delete manifesto.dataset.awaitPhotos;}
+ document.querySelectorAll('.chapter-card[data-recovery-chapter]').forEach(card=>{
+  card.onclick=()=>open(card.dataset.recoveryChapter,card);
  });
  const curtain=document.createElement('div');curtain.className='recovery-curtain';curtain.setAttribute('aria-hidden','true');curtain.innerHTML='<span></span><span></span>';document.body.append(curtain);
  const skipTravel=document.createElement('button');skipTravel.id='travel-skip';skipTravel.textContent='Passer l’approche';skipTravel.hidden=true;document.body.append(skipTravel);
  const dialog=document.createElement('dialog');dialog.id='recovery-stage';dialog.className='recovery-stage';dialog.setAttribute('aria-labelledby','stage-title');
  dialog.innerHTML='<div class="stage-toolbar"><a href="#" id="stage-back">← La place du village</a><span id="stage-chapter">01 / 03</span><button id="stage-skip" hidden>Passer la révélation</button><button id="stage-close" aria-label="Fermer la scène">×</button></div><div id="stage-content"></div>';document.body.append(dialog);
- const eventPanel=document.createElement('section');eventPanel.className='event-panel';eventPanel.hidden=true;eventPanel.innerHTML='<span class="event-date"></span><h2 id="event-title"></h2><p id="event-copy" role="status"></p><div class="event-actions"><button id="event-close" hidden>Fermer la fête</button><button id="event-sound" hidden>Activer le son de la fête</button><button id="event-pause">Mettre les effets en pause</button><button id="event-off">Sans animation</button><button id="replay-christmas" hidden>Revoir Noël</button><button id="replay-newyear" hidden>Revoir le Réveillon</button></div>';$('.village-section').after(eventPanel);
+ const eventPanel=document.createElement('section');eventPanel.className='event-panel';eventPanel.hidden=true;eventPanel.innerHTML='<span class="event-date"></span><h2 id="event-title"></h2><p id="event-copy" role="status"></p><div class="event-actions"><button id="event-close" hidden>Fermer la fête</button><button id="event-sound" hidden>Activer le son de la fête</button><button id="event-pause">Mettre les effets en pause</button><button id="event-off">Sans animation</button><button id="replay-christmas" hidden>Revoir Noël</button><button id="replay-newyear" hidden>Revoir le Réveillon</button></div>';eventPanel.id='commandes-fete';eventPanel.setAttribute('aria-label','Commandes de célébration');eventPanel.tabIndex=-1;document.querySelector('.story-footer').after(eventPanel);
  const closeShow=$('#event-close'),soundShow=$('#event-sound');
  frame.append(soundShow);
  Object.assign(soundShow.style,{position:'absolute',right:'12px',top:'12px',zIndex:'8',minHeight:'44px',padding:'8px 14px',border:'1px solid #bba67c',borderRadius:'6px',background:'#202925',color:'#fff5dc',fontSize:'14px'});
@@ -1918,13 +1918,12 @@ window.RecoveryCalendar=(()=>{
  $('#event-pause').onclick=()=>{const paused=!RecoveryFX.stats().paused;RecoveryFX.pause(paused);document.documentElement.dataset.ambiencePaused=String(paused);$('#event-pause').textContent=paused?'Reprendre les effets':'Mettre les effets en pause';};$('#event-off').onclick=()=>{RecoveryFX.setMode('off');document.documentElement.dataset.effects='off';$('#fx-mode').value='off';};
  for(const key of ['christmas','newyear'])$('#replay-'+key).onclick=()=>RecoveryCalendar.replay(key);
  document.addEventListener('recovery:celebration',e=>{eventPanel.hidden=false;$('#event-title').textContent=e.detail.name==='christmas'?'Joyeux Noël.':'Bienvenue, 2027.';$('#event-copy').textContent=VillageStory.craftSummary(state).message;});
- document.addEventListener('recovery:calendar',()=>{let reached=false;for(const key of ['christmas','newyear']){const available=RecoveryCalendar.eligible(key)&&RecoveryCalendar.seen(key);$('#replay-'+key).hidden=!available;reached||=available;}eventPanel.hidden=!RecoveryCalendar.stats().current&&!reached;});
+ document.addEventListener('recovery:calendar',()=>{let reached=false;for(const key of ['christmas','newyear']){const available=RecoveryCalendar.eligible(key)&&RecoveryCalendar.seen(key);$('#replay-'+key).hidden=!available;reached||=available;}eventPanel.hidden=!RecoveryCalendar.stats().current&&!reached;$('#season-controls-link').hidden=eventPanel.hidden;});
  let active=null,origin=null,transition=null,transitionResolve=null,finaleTimer=0,dragPart=null,selectedPart=0,hints=0,motionInstalled=false,navigationId=0;
  const metrics={transitions:[],games:{wishes:0,snow:0,gifts:0},routes:[],finales:0};
  function animateTitle(){
   const title=$('#hero-title'),complete=state.chapters.tree;document.documentElement.dataset.recoveryComplete=String(complete);title.innerHTML=complete?'<span><b>Cette nuit</b></span><span><em>vous ressemble.</em></span>':'<span><b>La nuit des</b></span><span><em>Lumières.</em></span>';
-  $('#hero-description').textContent=complete?'Un souhait, une lumière, un cadeau. Retrouvez ce que vous avez créé.':'Dessinez un souhait. Accordez l’hiver. Offrez une lumière qui ne ressemble qu’à vous.';
-  $('#hero-action').textContent=complete?'Retrouver ma lumière':'Commencer la traversée';
+
  }
  function refresh(){animateTitle();document.documentElement.dataset.intention=state.choices.intention||'comfort';document.querySelectorAll('[data-recovery-chapter]').forEach(card => {
   const key = card.dataset.recoveryChapter;

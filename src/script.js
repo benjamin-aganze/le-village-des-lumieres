@@ -48,9 +48,11 @@ function updateView() {
   document.documentElement.dataset.theme = state.theme;
   $('#theme-select').value = state.theme;
   $('#theme-welcome').textContent = VillageStory.themes[state.theme].welcome;
-  $('#hero-title').textContent = hero.title;
-  $('#hero-description').textContent = hero.description;
-  $('#hero-action').textContent = hero.label + (document.querySelector('#recovery-stage') ? '' : ' ↗');
+  if (!document.querySelector('[data-editorial-home]')) {
+    $('#hero-title').textContent = hero.title;
+    $('#hero-description').textContent = hero.description;
+    $('#hero-action').textContent = hero.label + (document.querySelector('#recovery-stage') ? '' : ' ↗');
+  }
   $('#hero-action').dataset.next = hero.next;
   $('#progress-number').textContent = String(count).padStart(2, '0');
   $('#progress-bar').setAttribute('aria-valuenow', String(count));

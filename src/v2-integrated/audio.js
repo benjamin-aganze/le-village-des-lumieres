@@ -130,10 +130,34 @@ function setupCountdown(){
  sky.className='feast-sky';sky.setAttribute('aria-hidden','true');
  // Paint once per size. Only three transparent planes move during the visit.
  const planes=Array.from({length:3},()=>sky.appendChild(document.createElement('canvas')));
+ // The fine dust travels independently. Stars and halos keep their optical planes.
+ let drops=[],rainContext,rainWidth=0,rainHeight=0,frameId=null,lastFrame=0,rainTime=0;
+ function drawRain(){
+  if(!rainContext)return;
+  rainContext.clearRect(0,0,rainWidth,rainHeight);
+  for(const drop of drops){
+   const phase=(drop.phase+rainTime*drop.speed/rainHeight)%1;
+   const y=phase*rainHeight;
+   const x=drop.x+Math.sin(phase*4+drop.angle)*drop.drift;
+   const edge=Math.min(1,phase*12,(1-phase)*10);
+   rainContext.globalAlpha=drop.light*edge*(.8+.2*Math.sin(rainTime*1.8+drop.angle));
+   rainContext.fillStyle=drop.color;rainContext.beginPath();
+   rainContext.arc(x,y,drop.radius,0,Math.PI*2);rainContext.fill();
+  }
+ }
+ function advance(timestamp){
+  if(lastFrame)rainTime+=Math.min(timestamp-lastFrame,80)/1000;
+  lastFrame=timestamp;drawRain();frameId=requestAnimationFrame(advance);
+ }
+ function setRain(active){
+  if(active && frameId===null)frameId=requestAnimationFrame(advance);
+  if(!active && frameId!==null){cancelAnimationFrame(frameId);frameId=null;lastFrame=0;}
+ }
  const paintPearls=()=>{
   const width=sky.clientWidth,height=sky.clientHeight;
   if(!width||!height)return;
   const scale=Math.min(window.devicePixelRatio||1,2);
+  drops=[];rainWidth=width;rainHeight=height;
   planes.forEach((canvas,depth)=>{
    canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
    const ctx=canvas.getContext('2d');if(!ctx)return;
@@ -147,8 +171,10 @@ function setupCountdown(){
     const strength=.48+.52*Math.abs(2*u-1);
     ctx.globalAlpha=depth===1 ? .78+.22*random() : strength*(.55+.45*random());
     if(depth===0){
-     ctx.fillStyle=i%4?'#f3c98e':'#fff5d8';
-     ctx.beginPath();ctx.arc(x,y,.45+random()*1.05,0,2*Math.PI);ctx.fill();continue;
+     rainContext=ctx;
+     drops.push({x,phase:(y/height+1)%1,angle:random()*Math.PI*2,drift:2+random()*8,
+      speed:7+random()*18,radius:.45+random()*1.05,light:ctx.globalAlpha,color:i%4?'#f3c98e':'#fff5d8'});
+     continue;
     }
     const radius=depth===1?3+12*random():10+22*random();
     const glow=ctx.createRadialGradient(x,y,0,x,y,radius);
@@ -168,6 +194,7 @@ function setupCountdown(){
     }
    }
   });
+  drawRain();
  };
  new ResizeObserver(paintPearls).observe(sky);
  host.append(sky,message);
@@ -181,7 +208,7 @@ function setupCountdown(){
   if(!window.RecoveryCalendar)return;
   const date=RecoveryCalendar.now(), state=RecoveryCalendar.bannerAt(date);
   const active=visible&&!document.hidden&&full()&&!document.documentElement.dataset.celebration&&document.documentElement.dataset.ambiencePaused!=='true';
-  host.dataset.shimmer=active?'on':'off';
+  host.dataset.shimmer=active?'on':'off';setRain(active);
   const holiday=!state.target,changed=host.dataset.feast!==state.kind || host.dataset.feastYear!==String(state.year);
   if(changed){
    if(active && host.dataset.feast){

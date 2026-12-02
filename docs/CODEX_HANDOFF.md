@@ -1,3 +1,7 @@
+## 2 décembre 2026 · Stabilisation avant revue humaine
+
+Base 910d793. Les cartes et les réglages occupent leur emplacement dès le HTML initial. La bannière réserve son espace dans les cinq états. Les commandes de célébration restent accessibles au lien de l’index et en fin de page. La poussière champagne descend sur son propre canvas. La recette locale du 2 décembre à 390 et 1440 px tient le seuil CLS 0,100 dans les douze chargements à froid et à chaud. Rapport, traces et films dans artifacts/stabilisation-20261202. Décision de publication réservée au propriétaire.
+
 ## Décembre · Perles champagne
 
 Le décor des bannières se compose de trois plans lumineux en mouvement continu. Les activations utilisent la même famille de reflets. Les vidéos à 390 et 1440 px figurent dans la revue perles-champagne. Base 97a0b8c, validation artistique locale en attente.

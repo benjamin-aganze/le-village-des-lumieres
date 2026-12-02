@@ -240,3 +240,23 @@
 .village-pearls i.facet::after {content:"";position:absolute;inset:-100%;background:radial-gradient(circle,#fffbe5,#ffdb98 47%,#f4c27088);
  clip-path:polygon(50% 0,53% 40%,76% 24%,60% 47%,100% 50%,60% 53%,76% 76%,53% 60%,50% 100%,47% 60%,24% 76%,40% 53%,0 50%,40% 47%,24% 24%,47% 40%)}
 .village-pearls i.bokeh {background:radial-gradient(circle at 40% 38%,#fff0bb80,#edc08355 59%,#deaa6010 77%,transparent);box-shadow:none}
+
+/* Reserve the largest approved festive composition throughout the calendar. */
+.app-shell .countdown {min-height:clamp(190px,20vw,290px)}
+@media(max-width:600px){.app-shell .countdown{min-height:204px}}
+
+.chapter-index .index-heading {position:relative}
+#season-controls-link {position:absolute;inset:auto 0 -32px auto;font:500 13px/1.4 var(--font-body);
+ color:var(--village-ivory);text-decoration:underline;text-underline-offset:3px;padding:7px 0}
+#season-controls-link:focus-visible {outline:2px solid #ffe0a2;outline-offset:2px}
+
+.feast-sky canvas:first-child {animation:none}
+
+/* Keep the short opening title on its natural line during the local font swap. */
+@font-face {
+ font-family:"Village Serif de secours";src:local("Georgia Italic"),local("Georgia-Italic"),local("Times New Roman Italic");
+ font-style:italic;font-weight:400;size-adjust:76%;
+}
+@media(min-width:389px) and (max-width:500px){
+ .hero .hero-copy #hero-title em {font-family:"Instrument Serif","Village Serif de secours",serif}
+}
