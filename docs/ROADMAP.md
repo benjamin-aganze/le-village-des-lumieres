@@ -1,3 +1,7 @@
+## 2 décembre 2026 · Décembre publié
+
+Le calendrier éditorial de Toronto, la pluie champagne, les préférences de mouvement, le retour à l’établi et la notice de confidentialité sont en production. Le [handoff](CODEX_HANDOFF.md) donne la version, les preuves de réception et la cible de restauration. Le calendrier des spectacles existants reste celui de leur contrat.
+
 ## Décembre 2026 · Revue artistique
 
 Examiner les deux journées festives, les transitions de minuit, la réponse des commandes et le retour à l’établi dans la candidate locale. Publication soumise à une décision humaine distincte.

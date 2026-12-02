@@ -1,3 +1,11 @@
+## 2 décembre 2026 · Version festive en production
+
+La [production](https://le-village-des-lumieres.pages.dev/) sert la version applicative `65c859b309fc77d2b327e0381296a1d45b64e9b4`. Déploiement Pages `2772d82e-2771-4b45-bdf2-eeceeea7c4d8`. Les 80 ressources web correspondent par SHA-256 à la [Preview de réception](https://4f2daa61.le-village-des-lumieres.pages.dev/). Le paquet contient également les deux fichiers de configuration Pages. ZIP SHA-256 `08ec04b843a78b80dbdf324beb8bd0f2d47c25f4a3a0e47b277fc85c042a5e0e`.
+
+Les 35 tests passent. Sur trois passes par condition, CLS maximal à 390 px de 0,0094 à froid et 0,0070 à chaud, à 1440 px de 0,0074 et 0,0055. Contrôles aux cinq largeurs, zoom natif 200 %, progression, Studio, cadeaux, PNG/WAV et transitions de Toronto. Les essais mobiles sont émulés. WebKit a exécuté les ressources récupérées sur la Preview en HTTPS avec un transport de test, son transport natif Windows expirant également sur le site précédent. Les spectacles distants et les écritures de statistiques ont été simulés. Aucun appel IA distant.
+
+**Rollback.** Restaurer dans le projet Pages existant le déploiement stable `f9b1de48-8006-40e2-8ecd-3ab6943e0ce1`, puis vérifier les 79 ressources de cette version sur le domaine canonique et la reprise des sauvegardes. Son ZIP a pour SHA-256 `2e030f0d4d14fa8b903aa9d0b5e32bfed3f36692a7f6c3bb0b243800eb455dac`. Le projet est en téléversement direct. La synchronisation GitHub est indépendante de Pages.
+
 ## 2 décembre 2026 · Stabilisation avant revue humaine
 
 Base 910d793. Les cartes et les réglages occupent leur emplacement dès le HTML initial. La bannière réserve son espace dans les cinq états. Les commandes de célébration restent accessibles au lien de l’index et en fin de page. La poussière champagne descend sur son propre canvas. La recette locale du 2 décembre à 390 et 1440 px tient le seuil CLS 0,100 dans les douze chargements à froid et à chaud. Rapport, traces et films dans artifacts/stabilisation-20261202. Décision de publication réservée au propriétaire.
