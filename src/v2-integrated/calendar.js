@@ -32,6 +32,23 @@ window.RecoveryCalendar=(()=>{
  function stop(){clearTimeout(showTimer);current=null;manual=null;window.RecoveryFX?.setEvent(null);window.VillageAudio?.setCelebration('winter');delete document.documentElement.dataset.celebration;document.dispatchEvent(new Event('recovery:calendar'));}
  function tick(){const date=now();if(current&&!manual&&!eligible(current,date))stop();for(const name of Object.keys(targets))if(sameDay(date,targets[name])&&!seen(name)&&!document.hidden)play(name);document.dispatchEvent(new Event('recovery:calendar'));}
  function start(){if(started)return;started=true;tick();timer=setInterval(tick,500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});window.addEventListener('pageshow',tick);}
- const api={now,targets,eligible,seen,start,stop,playManual,stopManual:id=>{if(id&&manual===id)stop();},replay:name=>eligible(name)&&seen(name)&&play(name,true),stats:()=>({now:now().toISOString(),current,manual,christmasEligible:eligible('christmas'),newyearEligible:eligible('newyear')})};
+ // Only the editorial banner uses Toronto. The shows keep their existing local clock.
+ const winterHour=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',hourCycle:'h23'});
+ let boundaries;
+ function bannerAt(date=now()){
+  const year=date.getUTCFullYear(),time=date.getTime();
+  if(!boundaries || boundaries.year!==year){
+   // All endpoints are in December or January. Resolve noon's local offset for each date.
+   const midnight=(y,m,d)=>{const noon=Date.UTC(y,m,d,12);return noon-Number(winterHour.format(noon))*3600000;};
+   boundaries={year,january:midnight(year,0,1),christmas:midnight(year,11,25),next:midnight(year+1,0,1)};
+  }
+  const {january,christmas,next}=boundaries,day=86400000;
+  if(time<january)return {kind:'to-newyear',year,target:january};
+  if(year===2027 && time<january+day)return {kind:'newyear',year};
+  if(time<christmas)return {kind:'to-christmas',year,target:christmas};
+  if(year===2026 && time<christmas+day)return {kind:'christmas',year};
+  return {kind:'to-newyear',year:year+1,target:next};
+ }
+ const api={now,bannerAt,targets,eligible,seen,start,stop,playManual,stopManual:id=>{if(id&&manual===id)stop();},replay:name=>eligible(name)&&seen(name)&&play(name,true),stats:()=>({now:now().toISOString(),current,manual,christmasEligible:eligible('christmas'),newyearEligible:eligible('newyear')})};
  return api;
 })();

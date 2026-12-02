@@ -479,25 +479,67 @@ function setupAudio(){
 function setupCountdown(){
  const host=document.querySelector('.countdown'), caption=host.querySelector(':scope > span');
  const timer=host.querySelector('[role=timer]');
+ const message=document.createElement('div');
+ message.className='feast-message';
+ message.innerHTML='<h2><span></span> <em></em></h2><p></p>';
+ const sky=document.createElement('div');
+ sky.className='feast-sky';sky.setAttribute('aria-hidden','true');
+ for(let i=0;i<18;i++){
+  const bead=document.createElement('i');
+  bead.style.setProperty('--x',((i*37+4)%100)+'%');bead.style.setProperty('--size',(i%4+2)+'px');
+  bead.style.setProperty('--fall',(6+i%5)+'s');bead.style.setProperty('--start',(-i*1.47)+'s');
+  sky.append(bead);
+ }
+ host.append(sky,message);
  const digits=['jours','heures','minutes','secondes'].map(label=>{
-  const unit=document.createElement('span'), value=document.createElement('b'), small=document.createElement('small');
+  const unit=document.createElement('span'),value=document.createElement('b'),small=document.createElement('small');
   small.textContent=label;unit.append(value,small);timer.append(unit);return value;
  });
+ let visible=false;
+ const full=()=>{const mode=document.documentElement.dataset.effects||'auto';return mode==='full'||(mode==='auto'&&!matchMedia('(prefers-reduced-motion: reduce)').matches);};
  function render(){
-  const now=window.RecoveryCalendar?.now()||new Date(),year=now.getFullYear();
-  const christmas=new Date(year,11,25),before=now<christmas;
-  const target=before?christmas:new Date(year+1,0,1);
-  const label=before?'Jusqu’à Noël':'Jusqu’au Nouvel An';
-  if(caption.firstChild.nodeValue!==label+' · '){
-   caption.firstChild.nodeValue=label+' · ';host.setAttribute('aria-label',label);
+  if(!window.RecoveryCalendar)return;
+  const date=RecoveryCalendar.now(), state=RecoveryCalendar.bannerAt(date);
+  const active=visible&&!document.hidden&&full()&&!document.documentElement.dataset.celebration&&document.documentElement.dataset.ambiencePaused!=='true';
+  host.dataset.shimmer=active?'on':'off';
+  const holiday=!state.target,changed=host.dataset.feast!==state.kind || host.dataset.feastYear!==String(state.year);
+  if(changed){
+   if(active && host.dataset.feast){
+    const previous=message.hidden?[caption,timer]:[message];
+    const box=host.getBoundingClientRect();
+    previous.forEach(node=>{
+     const rect=node.getBoundingClientRect(), ghost=document.createElement('div');
+     ghost.className='feast-departure';
+     ghost.setAttribute('aria-hidden','true');ghost.inert=true;
+     ghost.textContent=node===timer?digits.map(n=>n.textContent).join('  ·  '):node.textContent;
+     ghost.style.left=(rect.left-box.left)+'px';ghost.style.top=(rect.top-box.top)+'px';
+     ghost.style.width=rect.width+'px';host.append(ghost);
+     const fade=ghost.animate([{opacity:.48},{opacity:0}],{duration:200});
+     fade.onfinish=fade.oncancel=()=>ghost.remove();
+    });
+   }
+   host.dataset.feast=state.kind;host.dataset.feastYear=String(state.year);
+   const christmas=state.kind.includes('christmas');
+   const label=holiday?(christmas?'Joyeux Noël':'Bonne année'):(christmas?'Jusqu’à Noël':'Jusqu’au Nouvel An');
+   host.setAttribute('aria-label',label+' '+state.year);
+   caption.hidden=timer.hidden=holiday;message.hidden=!holiday;
+   if(holiday){
+    message.querySelector('span').textContent=label;message.querySelector('em').textContent=state.year;
+    message.querySelector('p').textContent=christmas?'Que la lumière de cette nuit accompagne vos plus beaux souhaits.':'Une nouvelle année, mille lumières à partager.';
+   }else{caption.firstChild.nodeValue=label+' · ';caption.lastElementChild.textContent=state.year;}
+   if(active)(holiday?message:caption).animate?.([{opacity:.35,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:480});
   }
-  const yearText=String(target.getFullYear());
-  if(caption.lastElementChild.textContent!==yearText)caption.lastElementChild.textContent=yearText;
-  const secs=Math.ceil((target-now)/1000);
-  [Math.floor(secs/86400),Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60].forEach((v,i)=>{
-   const text=String(v).padStart(2,'0');if(digits[i].textContent!==text)digits[i].textContent=text;
-  });
+  if(!holiday){
+   const secs=Math.max(0,Math.ceil((state.target-date)/1000));
+   [Math.floor(secs/86400),Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60].forEach((v,i)=>{
+    const text=String(v).padStart(2,'0');if(digits[i].textContent===text)return;
+    digits[i].textContent=text;
+    if(active)digits[i].animate?.([{opacity:.7,transform:'translateY(-2px)'},{opacity:1,transform:'none'}],{duration:240});
+   });
+  }
  }
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;render();}).observe(host);
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-effects','data-celebration','data-ambience-paused']});
  render();setInterval(()=>{if(!document.hidden)render();},1000);
  document.addEventListener('visibilitychange',render);window.addEventListener('pageshow',render);
 }
@@ -1748,7 +1790,24 @@ window.RecoveryCalendar=(()=>{
  function stop(){clearTimeout(showTimer);current=null;manual=null;window.RecoveryFX?.setEvent(null);window.VillageAudio?.setCelebration('winter');delete document.documentElement.dataset.celebration;document.dispatchEvent(new Event('recovery:calendar'));}
  function tick(){const date=now();if(current&&!manual&&!eligible(current,date))stop();for(const name of Object.keys(targets))if(sameDay(date,targets[name])&&!seen(name)&&!document.hidden)play(name);document.dispatchEvent(new Event('recovery:calendar'));}
  function start(){if(started)return;started=true;tick();timer=setInterval(tick,500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});window.addEventListener('pageshow',tick);}
- const api={now,targets,eligible,seen,start,stop,playManual,stopManual:id=>{if(id&&manual===id)stop();},replay:name=>eligible(name)&&seen(name)&&play(name,true),stats:()=>({now:now().toISOString(),current,manual,christmasEligible:eligible('christmas'),newyearEligible:eligible('newyear')})};
+ // Only the editorial banner uses Toronto. The shows keep their existing local clock.
+ const winterHour=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',hourCycle:'h23'});
+ let boundaries;
+ function bannerAt(date=now()){
+  const year=date.getUTCFullYear(),time=date.getTime();
+  if(!boundaries || boundaries.year!==year){
+   // All endpoints are in December or January. Resolve noon's local offset for each date.
+   const midnight=(y,m,d)=>{const noon=Date.UTC(y,m,d,12);return noon-Number(winterHour.format(noon))*3600000;};
+   boundaries={year,january:midnight(year,0,1),christmas:midnight(year,11,25),next:midnight(year+1,0,1)};
+  }
+  const {january,christmas,next}=boundaries,day=86400000;
+  if(time<january)return {kind:'to-newyear',year,target:january};
+  if(year===2027 && time<january+day)return {kind:'newyear',year};
+  if(time<christmas)return {kind:'to-christmas',year,target:christmas};
+  if(year===2026 && time<christmas+day)return {kind:'christmas',year};
+  return {kind:'to-newyear',year:year+1,target:next};
+ }
+ const api={now,bannerAt,targets,eligible,seen,start,stop,playManual,stopManual:id=>{if(id&&manual===id)stop();},replay:name=>eligible(name)&&seen(name)&&play(name,true),stats:()=>({now:now().toISOString(),current,manual,christmasEligible:eligible('christmas'),newyearEligible:eligible('newyear')})};
  return api;
 })();
 ;

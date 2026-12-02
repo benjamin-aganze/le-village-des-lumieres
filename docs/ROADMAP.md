@@ -1,3 +1,7 @@
+## Décembre 2026 · Revue artistique
+
+Examiner les deux journées festives, les transitions de minuit, la réponse des commandes et le retour à l’établi dans la candidate locale. Publication soumise à une décision humaine distincte.
+
 ## 27 novembre 2026 · Signature V4 publiée
 
 Le header « Parcourir », les trois destinations photographiques et le footer compact de la direction B sont en production. Les contrôles de réception et la cible de restauration figurent dans le [handoff](CODEX_HANDOFF.md). Le lot est clos.

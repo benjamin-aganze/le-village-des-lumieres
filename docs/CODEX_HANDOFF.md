@@ -1,3 +1,7 @@
+## Décembre 2026 · Candidate festive en revue locale
+
+Base locale 6aa122b, branche codex/decembre-signature-finale. La bannière suit America/Toronto. Les spectacles gardent leur propre horloge. Les retours auprès du Père Noël ouvrent l’établi. Le réglage des perles est indépendant du son et de la sauvegarde. Revue portable et résultats dans artifacts/decembre-signature-finale du dépôt de travail. Le prochain geste appartient au propriétaire après inspection des vidéos.
+
 ## 1er décembre 2026 · Raffinement V4 en revue locale
 
 Base publique cc4081c. Branche locale codex/v4-perles-decembre. La candidate complète est servie sur http://localhost:5862/. Galerie, films et rapport dans artifacts/v4-perles-20261201 du dépôt de travail. Revoir le ton de l’accueil, les enseignes, le compteur, les perles et le retour chez le Père Noël. Le compteur de visites conserve son fonctionnement V1.2. Revue humaine avant publication.

@@ -39,7 +39,7 @@
 .nuit-footer :is(a,button,summary) {min-height:44px;align-content:center;color:inherit;cursor:pointer}
 .nuit-retour,.nuit-mentions {display:flex;align-items:center;flex-wrap:wrap;gap:0 22px}
 .nuit-retour {margin:2px 0 7px 59px}
-.nuit-retour a {display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid #ab9b80;text-decoration:none}
+.nuit-retour a {display:inline-flex;gap:10px;align-items:center;border-bottom:0;text-decoration:none}
 .nuit-retour a::after {content:"→"}
 .nuit-mentions {position:relative;padding-top:3px}
 .nuit-mentions::before {content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#9b8e79 16%,#706f68 68%,transparent)}
@@ -168,3 +168,70 @@
 #adventure-dialog .santa-dialogue > p:first-child {
  font:400 clamp(22px,2.1vw,32px)/1.4 var(--font-editorial);max-width:40ch
 }
+
+/* The feast stays inside its photographic frame. Only the light moves. */
+.app-shell .countdown {
+ --metal:linear-gradient(110deg,#edd099 3%,#fff1d1 34%,#d7ae71 67%,#fff1cb);
+ min-height:132px;border:0;border-radius:2px;
+ background:linear-gradient(100deg,#19252d,#252728 54%,#18222a);
+ box-shadow:inset 0 1px #c8aa755e,inset 0 -1px #c8aa7540;
+}
+.app-shell .countdown [hidden]{display:none!important}
+.app-shell .countdown[data-shimmer]::before {animation:none;opacity:.32}
+.app-shell #countdown-values b {
+ display:block;font:400 clamp(36px,4.7vw,68px)/1 var(--font-editorial);
+ font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.035em;
+}
+.app-shell #countdown-values small {display:block;margin-top:5px;font-size:clamp(12px,1vw,15px);color:#f1e5cb}
+@supports (background-clip:text){
+ .app-shell #countdown-values b,.feast-message h2 {
+  background:var(--metal);background-clip:text;color:transparent;
+ }
+}
+.countdown[data-feast=christmas],.countdown[data-feast=newyear] {
+ justify-content:center;text-align:center;min-height:clamp(190px,20vw,290px);
+}
+.countdown[data-feast=christmas] {
+ background:linear-gradient(90deg,#211a1aec,#472522d6 36%,#302323e8 65%,#1e161bea),
+ url("assets/chalet-thumb.avif") center 48%/cover;
+}
+.countdown[data-feast=newyear] {
+ background:radial-gradient(ellipse at 50% 115%,#314659 0%,transparent 65%),linear-gradient(120deg,#111e32,#172536 55%,#102034);
+}
+.countdown:is([data-feast=christmas],[data-feast=newyear])::before {
+ inset:9px;border-block:1px solid #b7945750;background:none;opacity:1;
+}
+.feast-message {position:relative;z-index:1;max-width:100%;padding:12px 0}
+.feast-message h2 {margin:0;font:400 clamp(48px,6.8vw,102px)/1.07 var(--font-editorial);letter-spacing:-.045em}
+.feast-message h2 em {font-weight:400}
+.feast-message p {margin:12px auto 0;max-width:42ch;color:#f0e3d1;font:400 clamp(14px,1.2vw,18px)/1.5 var(--font-body)}
+[data-feast=newyear] .feast-message h2 span {display:block;font:500 clamp(13px,1.4vw,19px)/1.7 var(--font-heading);letter-spacing:.15em;text-transform:uppercase;color:#f2dfba}
+[data-feast=newyear] .feast-message h2 em {font-style:normal;font-size:1.15em;letter-spacing:.025em}
+.feast-sky {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.feast-sky i {position:absolute;left:var(--x);top:-10%;width:var(--size);height:var(--size);border-radius:50%;
+ background:radial-gradient(circle at 32% 25%,#fff8dc 18%,#eacc98 44%,#ad7d40 86%);box-shadow:0 0 5px #e1b27675;
+ animation:feast-fall var(--fall) linear var(--start) infinite;animation-play-state:paused}
+.feast-sky i:nth-child(4n) {border-radius:0;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);width:9px;height:9px}
+[data-feast^=to-] .feast-sky i:nth-child(2n){display:none}
+.feast-sky::after {content:"";position:absolute;inset:0;background:linear-gradient(111deg,transparent 43%,#f5cf8620 50%,transparent 57%);animation:feast-sweep 13s ease-in-out infinite;animation-play-state:paused}
+[data-feast=newyear] .feast-sky::before {content:"";position:absolute;inset:0;
+ background:repeating-conic-gradient(from 6deg at 50% 50%,transparent 0 24deg,#e7d6b9a6 25deg,transparent 26deg 30deg);
+ mask-image:radial-gradient(circle at center,transparent 15%,black 19%,transparent 31%);width:135px;height:135px;left:9%;top:8%;
+ animation:feast-bloom 6s ease-out infinite;animation-play-state:paused}
+[data-shimmer=on] .feast-sky :is(i),[data-shimmer=on] .feast-sky::after,[data-shimmer=on] .feast-sky::before {animation-play-state:running}
+@keyframes feast-fall {0%{opacity:0;transform:translate(0,0)}18%{opacity:.8}65%{opacity:.46}87%{opacity:.85}100%{opacity:0;transform:translate(16px,320px)}}
+@keyframes feast-sweep {0%,48%{opacity:0;transform:translateX(-75%)}60%{opacity:.8}78%,100%{opacity:0;transform:translateX(75%)}}
+@keyframes feast-bloom {0%,28%{transform:scale(.3);opacity:0}42%{opacity:.65}78%,100%{transform:scale(1.25);opacity:0}}
+.pearl-option {display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
+.pearl-option input {width:20px;height:20px;accent-color:#ddc18e}
+.pearl-option small {display:block;font:400 13px/1.5 var(--font-body);color:#d6cfc3}
+.village-section .scene-destinations .spot:is(:hover,:focus-visible,:active) svg {stroke:#ffedc5;filter:drop-shadow(0 0 3px #eec67c75)}
+@media(max-width:600px){
+ .app-shell .countdown {min-height:145px;gap:12px}
+ .app-shell .countdown:is([data-feast=christmas],[data-feast=newyear]) {min-height:204px}
+ .feast-sky i:nth-child(3n){display:none}
+ .feast-message p {max-width:29ch}
+}
+@media(forced-colors:active){.feast-message h2,.app-shell #countdown-values b {background:none;color:CanvasText}}
+
+.feast-departure {position:absolute;pointer-events:none;color:#f4dfb6;font:400 clamp(20px,3vw,40px)/1.1 var(--font-editorial);text-align:center}

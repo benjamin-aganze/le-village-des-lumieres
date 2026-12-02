@@ -114,7 +114,7 @@ if args.release_v12:
     end = page.index('</details>', start) + len('</details>')
     notice = 'Avec votre accord, l’équipe du Village des Lumières compte les pages vues par section et par jour. Pendant 30 jours, le compteur conserve uniquement ces totaux, sans adresse IP, identifiant personnel ni contenu de création. Si vous êtes adulte, vous pouvez participer, refuser ou changer d’avis ici à tout moment.'
     controls = ('<details id="visit-notice"><summary>Confidentialité des visites</summary><p>'+notice+
-                '</p><details><summary>Hébergement de la mesure</summary><p>Cloudflare peut traiter les données techniques de connexion et de sécurité hors du Québec. Votre choix reste mémorisé dans ce navigateur.</p></details><button type="button" id="visit-choice" class="reset-button" hidden></button> '
+                '</p><details><summary>Comment fonctionne le compteur ?</summary><p>Ces totaux aident l’équipe à comprendre quelles sections sont consultées. Le choix est proposé aux adultes. Vous pouvez jouer sans participer et retirer votre accord à tout moment ici. </p><p>Cloudflare peut traiter les données techniques de connexion et de sécurité hors du Québec. Votre choix reste mémorisé dans ce navigateur. <a href="v2-integrated/credits.html">Crédits et responsable du Village</a>.</p></details><button type="button" id="visit-choice" class="reset-button" hidden></button> '
                 '<button type="button" id="visit-decline" class="reset-button" hidden>Refuser les statistiques de visite</button></details>')
     insert("index.html", page[start:end], controls)
     insert("index.html", "</head>", '<link rel="stylesheet" href="/visites-v12.css"></head>')

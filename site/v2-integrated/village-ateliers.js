@@ -840,12 +840,7 @@ window.VillageAdventure=(()=>{
   if(!state.chapters.tree)return locked('tree');
   const key='vdl-rencontre-noel-session';
   try { greetedSanta ||= sessionStorage.getItem(key)==='1'; } catch {}
-  if(greetedSanta){
-   shell('Près du feu', '<div class="santa-dialogue"><p>Le Père Noël vous a gardé une place à l’établi.</p><button id="santa-return-bench">Retrouver mon établi</button></div>', 'santa');
-   q('#santa-return-bench').onclick=arrive;
-   VillageAudio.setRoom('santa');
-   return;
-  }
+  if(greetedSanta)return arrive();
   greetedSanta=true;
   try { sessionStorage.setItem(key,'1'); } catch {}
   let page=0;const show=()=>{const story=VillageStory.santaWelcome(state),s=story[page];shell(s.title,`<div class="santa-dialogue"><p>${esc(s.text)}</p><button id="santa-dialogue-next">${page===story.length-1?'Entrer au Grand Atelier':'Près du feu, la suite →'}</button><button id="santa-dialogue-skip">Passer l’accueil et rejoindre l’établi</button><p class="dialogue-page">${page+1} / ${story.length}</p></div>`,'santa');q('#santa-dialogue-next').onclick=()=>{if(page<story.length-1){page++;show();}else arrive();};q('#santa-dialogue-skip').hidden=page===story.length-1;q('#santa-dialogue-skip').onclick=arrive;};function arrive(){S.completeChapter('santa',state);S.visit(state,'santa');persist();workshop();}show();VillageAudio.setRoom('santa');}
