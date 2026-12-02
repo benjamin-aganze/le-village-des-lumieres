@@ -128,12 +128,48 @@ function setupCountdown(){
  message.innerHTML='<h2><span></span> <em></em></h2><p></p>';
  const sky=document.createElement('div');
  sky.className='feast-sky';sky.setAttribute('aria-hidden','true');
- for(let i=0;i<18;i++){
-  const bead=document.createElement('i');
-  bead.style.setProperty('--x',((i*37+4)%100)+'%');bead.style.setProperty('--size',(i%4+2)+'px');
-  bead.style.setProperty('--fall',(6+i%5)+'s');bead.style.setProperty('--start',(-i*1.47)+'s');
-  sky.append(bead);
- }
+ // Paint once per size. Only three transparent planes move during the visit.
+ const planes=Array.from({length:3},()=>sky.appendChild(document.createElement('canvas')));
+ const paintPearls=()=>{
+  const width=sky.clientWidth,height=sky.clientHeight;
+  if(!width||!height)return;
+  const scale=Math.min(window.devicePixelRatio||1,2);
+  planes.forEach((canvas,depth)=>{
+   canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+   const ctx=canvas.getContext('2d');if(!ctx)return;
+   ctx.scale(scale,scale);
+   let seed=7381+depth*991;
+   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+   const count=Math.ceil(Math.sqrt(width*height)/[2.3,7,39][depth]);
+   for(let i=0;i<count;i++){
+    const u=random(),v=random(),x=u*width;
+    const y=(i%3===0?v:.13+.68*u+.13*Math.sin(u*7)+(v-.5)*.7)*height;
+    const strength=.48+.52*Math.abs(2*u-1);
+    ctx.globalAlpha=depth===1 ? .78+.22*random() : strength*(.55+.45*random());
+    if(depth===0){
+     ctx.fillStyle=i%4?'#f3c98e':'#fff5d8';
+     ctx.beginPath();ctx.arc(x,y,.45+random()*1.05,0,2*Math.PI);ctx.fill();continue;
+    }
+    const radius=depth===1?3+12*random():10+22*random();
+    const glow=ctx.createRadialGradient(x,y,0,x,y,radius);
+    glow.addColorStop(0,depth===1?'#fff9db':'#f5c48f57');
+    glow.addColorStop(depth===1?.20:.72,depth===1?'#f9dca984':'#d5a06230');
+    glow.addColorStop(1,'#d9a06300');ctx.fillStyle=glow;
+    ctx.fillRect(x-radius,y-radius,2*radius,2*radius);
+    if(depth===1){
+     ctx.save();ctx.translate(x,y);ctx.rotate((random()-.5)*.35);
+     ctx.fillStyle='#fff1c8';ctx.beginPath();
+     for(let j=0;j<16;j++){
+      const a=j*Math.PI/8,r=j%2?radius*.105:radius*(j%4?.39:1);
+      const px=Math.cos(a)*r,py=Math.sin(a)*r;
+      if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+     }
+     ctx.closePath();ctx.fill();ctx.restore();
+    }
+   }
+  });
+ };
+ new ResizeObserver(paintPearls).observe(sky);
  host.append(sky,message);
  const digits=['jours','heures','minutes','secondes'].map(label=>{
   const unit=document.createElement('span'),value=document.createElement('b'),small=document.createElement('small');

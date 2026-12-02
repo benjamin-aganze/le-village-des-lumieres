@@ -1,3 +1,7 @@
+## Décembre · Perles champagne
+
+Le décor des bannières se compose de trois plans lumineux en mouvement continu. Les activations utilisent la même famille de reflets. Les vidéos à 390 et 1440 px figurent dans la revue perles-champagne. Base 97a0b8c, validation artistique locale en attente.
+
 ## Décembre 2026 · Candidate festive en revue locale
 
 Base locale 6aa122b, branche codex/decembre-signature-finale. La bannière suit America/Toronto. Les spectacles gardent leur propre horloge. Les retours auprès du Père Noël ouvrent l’établi. Le réglage des perles est indépendant du son et de la sauvegarde. Revue portable et résultats dans artifacts/decembre-signature-finale du dépôt de travail. Le prochain geste appartient au propriétaire après inspection des vidéos.

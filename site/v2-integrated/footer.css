@@ -208,18 +208,20 @@
 [data-feast=newyear] .feast-message h2 span {display:block;font:500 clamp(13px,1.4vw,19px)/1.7 var(--font-heading);letter-spacing:.15em;text-transform:uppercase;color:#f2dfba}
 [data-feast=newyear] .feast-message h2 em {font-style:normal;font-size:1.15em;letter-spacing:.025em}
 .feast-sky {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
-.feast-sky i {position:absolute;left:var(--x);top:-10%;width:var(--size);height:var(--size);border-radius:50%;
- background:radial-gradient(circle at 32% 25%,#fff8dc 18%,#eacc98 44%,#ad7d40 86%);box-shadow:0 0 5px #e1b27675;
- animation:feast-fall var(--fall) linear var(--start) infinite;animation-play-state:paused}
-.feast-sky i:nth-child(4n) {border-radius:0;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);width:9px;height:9px}
-[data-feast^=to-] .feast-sky i:nth-child(2n){display:none}
+.feast-sky canvas {position:absolute;inset:0;width:100%;height:100%;
+ animation:pearl-current 11s ease-in-out -4s infinite alternate;animation-play-state:paused}
+.feast-sky canvas:nth-child(2){animation-duration:6.8s;animation-delay:-2s;--drift:12px}
+.feast-sky canvas:nth-child(3){animation-duration:17s;animation-delay:-9s;--drift:-9px}
+@keyframes pearl-current {
+ from{transform:translate(-5px,-7px);opacity:.62}
+ to{transform:translate(var(--drift,7px),9px);opacity:1}
+}
 .feast-sky::after {content:"";position:absolute;inset:0;background:linear-gradient(111deg,transparent 43%,#f5cf8620 50%,transparent 57%);animation:feast-sweep 13s ease-in-out infinite;animation-play-state:paused}
 [data-feast=newyear] .feast-sky::before {content:"";position:absolute;inset:0;
  background:repeating-conic-gradient(from 6deg at 50% 50%,transparent 0 24deg,#e7d6b9a6 25deg,transparent 26deg 30deg);
  mask-image:radial-gradient(circle at center,transparent 15%,black 19%,transparent 31%);width:135px;height:135px;left:9%;top:8%;
  animation:feast-bloom 6s ease-out infinite;animation-play-state:paused}
-[data-shimmer=on] .feast-sky :is(i),[data-shimmer=on] .feast-sky::after,[data-shimmer=on] .feast-sky::before {animation-play-state:running}
-@keyframes feast-fall {0%{opacity:0;transform:translate(0,0)}18%{opacity:.8}65%{opacity:.46}87%{opacity:.85}100%{opacity:0;transform:translate(16px,320px)}}
+[data-shimmer=on] .feast-sky canvas,[data-shimmer=on] .feast-sky::after,[data-shimmer=on] .feast-sky::before {animation-play-state:running}
 @keyframes feast-sweep {0%,48%{opacity:0;transform:translateX(-75%)}60%{opacity:.8}78%,100%{opacity:0;transform:translateX(75%)}}
 @keyframes feast-bloom {0%,28%{transform:scale(.3);opacity:0}42%{opacity:.65}78%,100%{transform:scale(1.25);opacity:0}}
 .pearl-option {display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
@@ -229,9 +231,12 @@
 @media(max-width:600px){
  .app-shell .countdown {min-height:145px;gap:12px}
  .app-shell .countdown:is([data-feast=christmas],[data-feast=newyear]) {min-height:204px}
- .feast-sky i:nth-child(3n){display:none}
  .feast-message p {max-width:29ch}
 }
 @media(forced-colors:active){.feast-message h2,.app-shell #countdown-values b {background:none;color:CanvasText}}
 
 .feast-departure {position:absolute;pointer-events:none;color:#f4dfb6;font:400 clamp(20px,3vw,40px)/1.1 var(--font-editorial);text-align:center}
+
+.village-pearls i.facet::after {content:"";position:absolute;inset:-100%;background:radial-gradient(circle,#fffbe5,#ffdb98 47%,#f4c27088);
+ clip-path:polygon(50% 0,53% 40%,76% 24%,60% 47%,100% 50%,60% 53%,76% 76%,53% 60%,50% 100%,47% 60%,24% 76%,40% 53%,0 50%,40% 47%,24% 24%,47% 40%)}
+.village-pearls i.bokeh {background:radial-gradient(circle at 40% 38%,#fff0bb80,#edc08355 59%,#deaa6010 77%,transparent);box-shadow:none}

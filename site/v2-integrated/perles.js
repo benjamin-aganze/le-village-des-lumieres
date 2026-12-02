@@ -42,7 +42,7 @@
    if (layer.showPopover && !layer.matches(':popover-open')) layer.showPopover();
    const modest=compact.matches || navigator.hardwareConcurrency<=4;
    const max=modest?28:46;
-   const count = still ? 1 : (modest ? 8 : 13) + (major ? 6 : 0);
+   const count = still ? 1 : (modest ? 17 : 30) + (major ? 9 : 0);
    while (layer.childElementCount + count > max) layer.firstElementChild.remove();
    for (let i=0; i<count; i++) {
     const pearl = document.createElement('i');
@@ -50,7 +50,11 @@
     const radius = still ? 0 : 3+Math.random()*12;
     const size = still ? 5 : 3+Math.random()*(major?5.5:4);
     pearl.style.cssText = `left:${x+Math.cos(angle)*radius}px;top:${y+Math.sin(angle)*radius}px;width:${size}px;height:${size}px`;
-    if(!still && i%4===0) pearl.className='tailed';
+    if(!still){
+     if(i%7===0){pearl.className='bokeh';pearl.style.width=pearl.style.height=(size*3)+'px';}
+     else if(i%3===0)pearl.className='facet';
+     else if(i%4===0)pearl.className='tailed';
+    }
     layer.append(pearl);
     const clean = () => {pearl.remove();if(!layer.childElementCount)layer.remove();};
     if(still || !pearl.animate){setTimeout(clean,150);continue;}
