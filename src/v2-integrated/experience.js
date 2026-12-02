@@ -8,7 +8,16 @@
  const roomNames={wishes:'post',snow:'workshop',gifts:'chalet',santa:'santa',tree:'village'};
  function roomPicture(key,cls='room-photo') {const name=roomNames[key]||'village';return `<picture class="${cls}"><source media="(max-width:900px)" srcset="v2-integrated/assets/${name}-mobile.avif"><img src="v2-integrated/assets/${name}-desktop.avif" width="1672" height="941" alt="${{wishes:'Le comptoir de Mira, dans la Poste du village',snow:'L’établi sous la verrière de l’Atelier',gifts:'La table de cadeaux du Chalet',santa:'Le Père Noël auprès de la cheminée du Chalet',tree:'La place et le Grand Sapin'}[key]}" decoding="async"></picture>`;}
  const names={wishes:'La Poste',snow:'L’Atelier',gifts:'Les Cadeaux',tree:'Le Sapin'};
- document.querySelectorAll('[data-chapter]').forEach((b,i)=>{b.innerHTML=`<small>${i<3?'0'+(i+1):'✦'}</small><span>${names[b.dataset.chapter]}</span>`;});
+ const placeMarks={
+  wishes:'M3 6h18v12H3z M3 6l9 7 9-7',
+  snow:'M12 2v20 M3.3 7l17.4 10 M3.3 17L20.7 7 M9 4l3 3 3-3 M9 20l3-3 3 3',
+  gifts:'M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C2 9 7 0 12 9c5-9 10 0 0 0',
+  tree:'M12 2l-5 7h3l-5 6h4l-4 4h14l-4-4h4l-5-6h3z M12 19v3'
+ };
+ document.querySelectorAll('[data-chapter]').forEach(b=>{
+  const key=b.dataset.chapter;
+  b.innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${placeMarks[key]}"/></svg><span>${names[key]}</span>`;
+ });
  document.querySelectorAll('[data-scene-action]').forEach((b,i)=>b.textContent=i<3?'0'+(i+1):'✦');
  const tools=document.createElement('section');tools.className='recovery-settings';tools.setAttribute('aria-label','Ambiance et accessibilité');
  tools.innerHTML='<details><summary>Régler l’ambiance</summary><div class="setting-row" id="setting-row"></div></details><details class="classic"><summary>Retrouver les jeux classiques</summary><p>Les jeux d’origine restent disponibles en complément. Ta progression est conservée.</p><div id="classic-actions"></div></details><p class="credits">Photographies synthétiques originales du projet · <a href="v2-integrated/credits.html">Crédits et droits</a></p>';
@@ -18,7 +27,7 @@
  const motionNote=document.createElement('p');motionNote.id='motion-note';motionNote.textContent=reduced.matches?'Votre appareil demande des mouvements réduits. La scène reste jouable ; vous pouvez choisir les mouvements complets.':'Les mouvements suivent votre appareil. Ils restent facultatifs.';$('#setting-row').append(motionNote);
  $('#fx-mode').onchange=e=>{RecoveryFX.setMode(e.target.value);document.documentElement.dataset.effects=e.target.value;if(!motion()){$('.hero-copy').getAnimations().forEach(a=>a.cancel());if(window.gsap){transition?.progress(1);gsap.globalTimeline.getChildren().forEach(t=>{t.progress(1);t.kill();});gsap.set(curtain,{visibility:'hidden'});}motionInstalled=false;}else startMotion();};
  for(const key of ['wishes','snow','gifts','tree']){const b=document.createElement('button');b.textContent=key==='tree'?'Finale et carte classique PNG':names[key];b.type='button';b.onclick=()=>legacy[key](key==='snow');$('#classic-actions').append(b);}
- const manifesto=document.createElement('section');manifesto.className='chapter-index';manifesto.innerHTML='<div class="index-heading"><span>LE CHEMIN DES LUMIÈRES</span><h2>Trois gestes.<br><em>Une nuit qui change.</em></h2><p>À la Poste, dessine ton intention.<br>À l’Atelier, fais voyager la lumière.<br>Au Chalet, donne-lui une forme à offrir.</p></div><div class="chapter-cards"></div>';
+ const manifesto=document.createElement('section');manifesto.className='chapter-index';manifesto.innerHTML='<div class="index-heading"><span>LE CHEMIN DES LUMIÈRES</span><h2>Trois maisons.<br><em>Un cadeau à offrir.</em></h2><p>Poussez la porte de la Poste. Mira garde toujours une enveloppe pour les mots qui cherchent leur chemin.</p></div><div class="chapter-cards"></div>';
  if('IntersectionObserver' in window){
   manifesto.dataset.awaitPhotos='true';
   const observer=new IntersectionObserver(entries=>{
@@ -199,6 +208,7 @@
   finaleTimer=setTimeout(finish,motion()?1500:0);$('#santa-meeting').onclick=santa;$('#finale-studio-new').onclick=()=>openStudio();
  }
  function santa(){
+  if(window.VillageAdventure)return VillageAdventure.meetSanta(document.activeElement);
   if(!state.chapters.tree)return;active='santa';VillageAudio.setRoom('santa');const f=VillageStory.craftSummary(state);$('#stage-chapter').textContent='L’ATELIER DU PÈRE NOËL';$('#stage-content').innerHTML=`<section class="santa-composition"><figure class="santa-portrait">${roomPicture('santa','santa-master')}<figcaption>Auprès du feu · le Chalet des cadeaux</figcaption></figure><div class="santa-copy"><span>UNE LUMIÈRE POUR CHAQUE FENÊTRE</span><h1 id="stage-title" tabindex="-1">Je reconnais<br><em>votre lumière.</em></h1><p>Mira m’a confié votre intention. Éloi en a fait ${state.choices.winterMethod==='sparkling'?'un cristal de neige':'un souffle de neige douce'}. Et Alba lui a donné cette forme : ${escapeHtml(f.name.toLowerCase())}.</p><blockquote>${escapeHtml(f.message)}</blockquote><p>Le plus beau de ce cadeau, c’est le geste que vous y avez laissé. Vos mots, votre lumière.</p><button class="recovery-primary" id="santa-studio">Composer mon souvenir</button></div></section>`;$('#stage-title').focus({preventScroll:true});$('#santa-studio').onclick=()=>{VillageState.completeChapter('santa',state);persist();openStudio();};if(window.gsap&&motion())gsap.fromTo('.santa-portrait',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.8,ease:'power3.inOut'});
  }
  function openStudio(){dialog.close();active=null;RecoveryFX.setEvent(null);VillageAudio.setRoom('studio');VillageStudio.open(state);}

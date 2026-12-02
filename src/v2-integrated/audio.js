@@ -121,5 +121,27 @@ function setupAudio(){
 }
 
 function setupCountdown(){
- const render=()=>{const now=window.RecoveryCalendar?.now()||new Date();const christmas=new Date(2026,11,25),target=now<christmas?christmas:new Date(now.getFullYear()+1,0,1),caption=document.querySelector('.countdown>span');if(caption?.firstChild)caption.firstChild.textContent=now<christmas?'Vers Noël · ':'Vers le Nouvel An · ';const seconds=Math.max(0,Math.ceil((target-now)/1000));document.querySelector('#countdown-year').textContent=target.getFullYear();document.querySelector('#countdown-values').innerHTML=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map((v,i)=>`<span><b>${String(v).padStart(2,'0')}</b><small>${['jours','heures','minutes','secondes'][i]}</small></span>`).join('');};render();setInterval(()=>{if(!document.hidden)render();},1000);document.addEventListener('visibilitychange',render);
+ const host=document.querySelector('.countdown'), caption=host.querySelector(':scope > span');
+ const timer=host.querySelector('[role=timer]');
+ const digits=['jours','heures','minutes','secondes'].map(label=>{
+  const unit=document.createElement('span'), value=document.createElement('b'), small=document.createElement('small');
+  small.textContent=label;unit.append(value,small);timer.append(unit);return value;
+ });
+ function render(){
+  const now=window.RecoveryCalendar?.now()||new Date(),year=now.getFullYear();
+  const christmas=new Date(year,11,25),before=now<christmas;
+  const target=before?christmas:new Date(year+1,0,1);
+  const label=before?'Jusqu’à Noël':'Jusqu’au Nouvel An';
+  if(caption.firstChild.nodeValue!==label+' · '){
+   caption.firstChild.nodeValue=label+' · ';host.setAttribute('aria-label',label);
+  }
+  const yearText=String(target.getFullYear());
+  if(caption.lastElementChild.textContent!==yearText)caption.lastElementChild.textContent=yearText;
+  const secs=Math.ceil((target-now)/1000);
+  [Math.floor(secs/86400),Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60].forEach((v,i)=>{
+   const text=String(v).padStart(2,'0');if(digits[i].textContent!==text)digits[i].textContent=text;
+  });
+ }
+ render();setInterval(()=>{if(!document.hidden)render();},1000);
+ document.addEventListener('visibilitychange',render);window.addEventListener('pageshow',render);
 }

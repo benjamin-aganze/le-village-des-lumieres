@@ -36,12 +36,21 @@ replace_once("index.html", footer(files["index.html"]), footer(index))
 replace_once("index.html", b"</head>", b'<link rel="stylesheet" href="v2-integrated/footer.css">\n</head>')
 files["v2-integrated/footer.css"] = (root/"site/v2-integrated/footer.css").read_bytes()
 
+replace_once("index.html", b"</head>", b'<script defer src="v2-integrated/perles.js"></script></head>')
+files["v2-integrated/perles.js"] = (root/"site/v2-integrated/perles.js").read_bytes()
+
 for module in ["music-bed.js", "audio.js", "effects.js", "calendar.js", "experience.js"]:
     source = "src/v2-integrated/" + module
     original = subprocess.check_output(["git", "-C", str(root), "show", "6b6906a:" + source])
     replace_once("v2-integrated/village-core.js", original.replace(b"\r\n", b"\n").rstrip(),
                  (root/source).read_bytes().replace(b"\r\n", b"\n").rstrip())
 
+source = "src/v2-integrated/adventure.js"
+original = subprocess.check_output(["git", "-C", str(root), "show", "cc4081c:" + source])
+replace_once("v2-integrated/village-ateliers.js", original.replace(b"\r\n", b"\n").rstrip(),
+             (root/source).read_bytes().replace(b"\r\n", b"\n").rstrip())
+replace_once("index.html", "Une quête relie les trois maisons. Dans chacune, des découvertes différentes nourriront vos cadeaux.".encode(),
+             "Une lettre chez Mira, un éclat de givre chez Éloi, un ruban chez Alba. De maison en maison, votre cadeau prend forme.".encode())
 channel = args.channel
 host = ("bureau-village-staging" if channel == "production" else "bureau-fetes-preview") + ".benjaminmasirika67.workers.dev"
 signal = f"https://{host}/publications/v1/celebrations/{channel}"

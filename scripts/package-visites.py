@@ -112,9 +112,9 @@ if args.release_v12:
     page = (out/"index.html").read_text(encoding="utf-8")
     start = page.index('<details><summary>Confidentialité des visites')
     end = page.index('</details>', start) + len('</details>')
-    notice = 'Le Village des Lumières mesure, avec votre accord, les pages vues par jour et par section. Benjamin Aganze M. utilise ces totaux pendant 30 jours. Le compteur ne conserve ni adresse IP, ni identifiant de visiteur, ni contenu personnel. Cloudflare héberge le service et traite les données techniques de connexion et de sécurité, y compris hors Québec. La participation est proposée aux adultes. Aucun âge ni date de naissance n’est enregistré. Votre choix est mémorisé dans ce navigateur. Vous pouvez jouer sans participer, refuser ou retirer votre accord ici.'
+    notice = 'Avec votre accord, l’équipe du Village des Lumières compte les pages vues par section et par jour. Pendant 30 jours, le compteur conserve uniquement ces totaux, sans adresse IP, identifiant personnel ni contenu de création. Si vous êtes adulte, vous pouvez participer, refuser ou changer d’avis ici à tout moment.'
     controls = ('<details id="visit-notice"><summary>Confidentialité des visites</summary><p>'+notice+
-                '</p><button type="button" id="visit-choice" class="reset-button" hidden></button> '
+                '</p><details><summary>Hébergement de la mesure</summary><p>Cloudflare peut traiter les données techniques de connexion et de sécurité hors du Québec. Votre choix reste mémorisé dans ce navigateur.</p></details><button type="button" id="visit-choice" class="reset-button" hidden></button> '
                 '<button type="button" id="visit-decline" class="reset-button" hidden>Refuser les statistiques de visite</button></details>')
     insert("index.html", page[start:end], controls)
     insert("index.html", "</head>", '<link rel="stylesheet" href="/visites-v12.css"></head>')

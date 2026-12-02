@@ -172,7 +172,21 @@ window.VillageAdventure=(()=>{
  }
  update();VillageAudio.setRoom(a.place==='tree'?'village':a.place);
  }
- function meetSanta(trigger=document.activeElement){origin=trigger;if(!state.chapters.tree)return locked('tree');let page=0;const show=()=>{const story=VillageStory.santaWelcome(state),s=story[page];shell(s.title,`<div class="santa-dialogue"><p>${esc(s.text)}</p><button id="santa-dialogue-next">${page===story.length-1?'Entrer au Grand Atelier':'Près du feu, la suite →'}</button><button id="santa-dialogue-skip">Passer l’accueil et rejoindre l’établi</button><p class="dialogue-page">${page+1} / ${story.length}</p></div>`,'santa');q('#santa-dialogue-next').onclick=()=>{if(page<story.length-1){page++;show();}else arrive();};q('#santa-dialogue-skip').hidden=page===story.length-1;q('#santa-dialogue-skip').onclick=arrive;};function arrive(){S.completeChapter('santa',state);S.visit(state,'santa');persist();workshop();}show();VillageAudio.setRoom('santa');}
+ let greetedSanta = false;
+ function meetSanta(trigger=document.activeElement){
+  origin=trigger;
+  if(!state.chapters.tree)return locked('tree');
+  const key='vdl-rencontre-noel-session';
+  try { greetedSanta ||= sessionStorage.getItem(key)==='1'; } catch {}
+  if(greetedSanta){
+   shell('Près du feu', '<div class="santa-dialogue"><p>Le Père Noël vous a gardé une place à l’établi.</p><button id="santa-return-bench">Retrouver mon établi</button></div>', 'santa');
+   q('#santa-return-bench').onclick=arrive;
+   VillageAudio.setRoom('santa');
+   return;
+  }
+  greetedSanta=true;
+  try { sessionStorage.setItem(key,'1'); } catch {}
+  let page=0;const show=()=>{const story=VillageStory.santaWelcome(state),s=story[page];shell(s.title,`<div class="santa-dialogue"><p>${esc(s.text)}</p><button id="santa-dialogue-next">${page===story.length-1?'Entrer au Grand Atelier':'Près du feu, la suite →'}</button><button id="santa-dialogue-skip">Passer l’accueil et rejoindre l’établi</button><p class="dialogue-page">${page+1} / ${story.length}</p></div>`,'santa');q('#santa-dialogue-next').onclick=()=>{if(page<story.length-1){page++;show();}else arrive();};q('#santa-dialogue-skip').hidden=page===story.length-1;q('#santa-dialogue-skip').onclick=arrive;};function arrive(){S.completeChapter('santa',state);S.visit(state,'santa');persist();workshop();}show();VillageAudio.setRoom('santa');}
  function workshop(trigger=origin||document.activeElement){if(!state.chapters.tree)return locked('tree');if(dialog.open)leave();if(document.querySelector('#recovery-stage')?.open)RecoveryExperience.close();GrandAtelier.open(trigger);}
  function studio(trigger){
   if(!state.chapters.tree)return locked('tree');
@@ -215,7 +229,7 @@ window.VillageAdventure=(()=>{
   q('#gallery-studio').onclick=()=>studio(origin);
  }
  function routeClick(e){const b=e.target.closest('[data-chapter],[data-scene-action],[data-recovery-chapter],#hero-action,#meet-santa,#show-tree,#santa-meeting,#santa-studio,#finale-studio-new,#open-studio');if(!b)return false;e.preventDefault();e.stopImmediatePropagation();origin=b;if(['open-studio','santa-studio','finale-studio-new'].includes(b.id))studio(b.closest('dialog')?document.querySelector('#open-studio'):b);else if(['meet-santa','santa-meeting'].includes(b.id))meetSanta(b);else if(b.id==='hero-action')state.chapters.tree?workshop():quest(model.getHero(state).next,b);else if(b.id==='show-tree')quest('tree',b);else visit(b.dataset.chapter||b.dataset.sceneAction||b.dataset.recoveryChapter,b);return true;}
- function refresh(){document.querySelector('#explore-streets').hidden=!S.canEnter('tree',state);const started=Object.values(state.chapters).some(Boolean)||state.adventure.visited.length>0;document.querySelector('#hero-action').textContent=state.chapters.tree?'Revenir au Grand Atelier':started?'Reprendre mon aventure':'Commencer l’aventure';document.querySelector('#hero-description').textContent=state.chapters.tree?'Votre aventure reste ici. Une carte, une lettre ou une lanterne vous attend près du feu.':'Une quête relie les trois maisons. Dans chacune, des découvertes différentes nourriront vos cadeaux.';document.querySelector('#scene-frame')?.classList.toggle('collective-lit',state.adventure.activities.collective.complete);}
+ function refresh(){document.querySelector('#explore-streets').hidden=!S.canEnter('tree',state);const started=Object.values(state.chapters).some(Boolean)||state.adventure.visited.length>0;document.querySelector('#hero-action').textContent=state.chapters.tree?'Revenir au Grand Atelier':started?'Reprendre mon aventure':'Commencer l’aventure';document.querySelector('#hero-description').textContent=state.chapters.tree?'Les fenêtres brillent de nouveau. Près du feu, vos lettres et vos lanternes attendent les mains qui les recevront.':'Une lettre chez Mira, un éclat de givre chez Éloi, un ruban chez Alba. De maison en maison, votre cadeau prend forme.';document.querySelector('#scene-frame')?.classList.toggle('collective-lit',state.adventure.activities.collective.complete);}
  function chapterWon(key){setTimeout(()=>{const host=document.querySelector('#mission-outcome');if(!host||!state.chapters[key]||host.querySelector('.chapter-reward'))return;const a=A.all.find(a=>a.main&&a.place===key),div=document.createElement('div');div.className='chapter-reward';div.textContent=a.rewardLabel+' · conservé dans le Carnet des Lumières. ';const b=document.createElement('button');b.textContent='Découvrir les autres activités de cette maison';b.onclick=()=>visit(key);div.append(b);host.append(div);},0);}
  const bookButton=document.querySelector('#open-journal')||document.createElement('button');bookButton.id='open-journal';bookButton.className='text-button';bookButton.textContent='Carnet';bookButton.onclick=()=>{origin=bookButton;book();};document.querySelector('.header-actions').append(bookButton);
  document.querySelector('#open-souvenirs').onclick=e=>{origin=e.currentTarget;gallery()};

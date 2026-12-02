@@ -1,3 +1,7 @@
+## 1er décembre 2026 · Raffinement V4 en revue locale
+
+Base publique cc4081c. Branche locale codex/v4-perles-decembre. La candidate complète est servie sur http://localhost:5862/. Galerie, films et rapport dans artifacts/v4-perles-20261201 du dépôt de travail. Revoir le ton de l’accueil, les enseignes, le compteur, les perles et le retour chez le Père Noël. Le compteur de visites conserve son fonctionnement V1.2. Revue humaine avant publication.
+
 ## 27 novembre 2026 · Signature V4 en production
 
 La direction B « Nuit cinématographique » est publiée sur [le Village](https://le-village-des-lumieres.pages.dev/). Le code applicatif validé est `6df9ea3f12d5c12e836dd792ef8d01ceed4c8f80`. La [Preview de réception](https://6b668b1b.le-village-des-lumieres.pages.dev/) et la production servent les mêmes 79 ressources web. Le ZIP de 81 fichiers a pour SHA-256 `2e030f0d4d14fa8b903aa9d0b5e32bfed3f36692a7f6c3bb0b243800eb455dac`.
