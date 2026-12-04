@@ -1,3 +1,7 @@
+## 4 décembre 2026
+
+Guirlande festive publiée. [Réception, mesures et rollback](GUIRLANDE_PUBLICATION.md).
+
 ## 2 décembre 2026 · Décembre publié
 
 Le calendrier éditorial de Toronto, la pluie champagne, les préférences de mouvement, le retour à l’établi et la notice de confidentialité sont en production. Le [handoff](CODEX_HANDOFF.md) donne la version, les preuves de réception et la cible de restauration. Le calendrier des spectacles existants reste celui de leur contrat.
