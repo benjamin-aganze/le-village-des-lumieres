@@ -1,7 +1,7 @@
 
 .village-guirlande {
   position:relative; isolation:isolate; pointer-events:none; user-select:none;
-  width:76%; aspect-ratio:2172/299; margin:-7px auto 0; z-index:1;
+  width:100%; aspect-ratio:1440/131; margin:-10px 0 0; z-index:1;
 }
 .village-guirlande picture,.village-guirlande img {display:block;width:100%;height:100%}
 .village-guirlande img {filter:drop-shadow(0 2px 2px #080c1080)}
@@ -11,56 +11,93 @@
   animation-play-state:paused;
 }
 .village-guirlande[data-visible] i {animation-play-state:running}
-@keyframes guirlande-champagne {0%{opacity:.16} 28%{opacity:.55} 49%{opacity:.32} 77%{opacity:.97} 100%{opacity:.62}}
+@keyframes guirlande-champagne {0%{opacity:.04} 28%{opacity:.55} 49%{opacity:.18} 77%{opacity:1} 100%{opacity:.62}}
 @media(prefers-reduced-motion:reduce){.village-guirlande i{animation:none}}
 html:is([data-effects="off"],[data-effects="reduced"],[data-ambience-paused="true"]) .village-guirlande i {animation:none}
-.village-guirlande i:nth-of-type(1) {--periode:3.9s;--avance:-0.4s;background:
-  radial-gradient(ellipse 8px 7px at 8.10% 47.49%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 25.28% 60.20%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 40.10% 61.20%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 58.24% 66.22%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 71.27% 65.55%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 87.20% 63.55%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent)}
-.village-guirlande i:nth-of-type(2) {--periode:5.3s;--avance:-1.4s;background:
-  radial-gradient(ellipse 8px 7px at 12.02% 65.22%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 26.84% 67.89%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 47.65% 72.91%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 59.99% 52.17%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 73.34% 64.55%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 92.59% 44.82%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent)}
-.village-guirlande i:nth-of-type(3) {--periode:6.7s;--avance:-2.4s;background:
-  radial-gradient(ellipse 8px 7px at 14.04% 70.90%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 28.78% 62.54%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 51.38% 72.58%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 62.98% 45.15%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 79.19% 73.58%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent)}
-.village-guirlande i:nth-of-type(4) {--periode:8.1s;--avance:-3.4s;background:
-  radial-gradient(ellipse 8px 7px at 19.43% 67.56%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 31.22% 45.15%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 56.26% 64.88%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 68.23% 40.80%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 8px 7px at 82.23% 69.23%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent)}
+.village-guirlande i:nth-of-type(1){--periode:3.9s;--avance:-0.4s;background:
+  radial-gradient(ellipse 9px 9px at 13.050% 23.706%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 9.903% 45.992%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 23.377% 38.274%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 28.271% 34.502%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 32.605% 40.918%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 46.227% 35.827%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 44.350% 39.029%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 59.353% 36.955%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 56.143% 41.482%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 60.585% 23.002%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 64.269% 37.332%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 62.584% 25.454%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 64.973% 36.577%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 82.246% 36.769%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 74.087% 25.454%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent)}
+.village-guirlande i:nth-of-type(2){--periode:5.3s;--avance:-1.4s;background:
+  radial-gradient(ellipse 9px 9px at 16.682% 26.773%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 18.804% 39.971%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 35.242% 37.332%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 37.063% 25.454%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 34.481% 36.577%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 40.993% 36.391%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 52.897% 35.827%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 54.911% 39.029%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 68.033% 41.104%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 75.948% 38.274%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 90.199% 41.166%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent)}
+.village-guirlande i:nth-of-type(3){--periode:6.7s;--avance:-2.4s;background:
+  radial-gradient(ellipse 9px 9px at 10.855% 37.641%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 22.819% 33.939%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 24.070% 35.258%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 20.729% 38.088%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 31.172% 41.104%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 48.263% 25.268%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 58.514% 36.391%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 63.647% 29.412%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 83.912% 26.773%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 81.387% 39.971%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent)}
+.village-guirlande i:nth-of-type(4){--periode:8.1s;--avance:-3.4s;background:
+  radial-gradient(ellipse 9px 9px at 18.082% 36.769%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 24.941% 25.454%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 35.914% 29.412%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 40.211% 36.955%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 43.202% 41.482%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 39.063% 23.002%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 50.712% 25.268%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 70.716% 34.502%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 66.707% 40.918%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 76.611% 33.939%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 75.124% 35.258%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 79.097% 38.088%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 87.936% 24.122%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 9px 9px at 91.124% 52.057%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent)}
 @media(max-width:600px){
-.village-guirlande{width:82%;aspect-ratio:2172/423;margin-top:-3px}
-.village-guirlande i:nth-of-type(1) {--periode:3.9s;--avance:-0.4s;background:
-  radial-gradient(ellipse 4px 4px at 11.51% 52.25%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 29.93% 65.48%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 54.51% 40.66%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 73.34% 70.92%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 88.95% 34.52%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent)}
-.village-guirlande i:nth-of-type(2) {--periode:5.3s;--avance:-1.4s;background:
-  radial-gradient(ellipse 4px 4px at 16.57% 60.99%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 40.75% 62.88%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 59.90% 49.65%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 78.87% 59.34%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent)}
-.village-guirlande i:nth-of-type(3) {--periode:6.7s;--avance:-2.4s;background:
-  radial-gradient(ellipse 4px 4px at 21.82% 78.72%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 44.52% 41.13%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 65.24% 71.63%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 82.14% 62.65%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent)}
-.village-guirlande i:nth-of-type(4) {--periode:8.1s;--avance:-3.4s;background:
-  radial-gradient(ellipse 4px 4px at 26.24% 73.29%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 46.32% 48.70%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 66.85% 58.63%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent),
-  radial-gradient(ellipse 4px 4px at 86.79% 48.94%,#fff7d9 0%,#ffcf78aa 26%,#f7b35535 58%,transparent)}
+.village-guirlande{aspect-ratio:390/75;margin-top:-6px}
+.village-guirlande i:nth-of-type(1){--periode:3.9s;--avance:-0.4s;background:
+  radial-gradient(ellipse 5px 5px at 9.365% 34.609%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 52.635% 32.105%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent)}
+.village-guirlande i:nth-of-type(2){--periode:5.3s;--avance:-1.4s;background:
+  radial-gradient(ellipse 5px 5px at 6.396% 50.381%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 6.094% 76.468%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 18.562% 41.257%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 68.235% 55.998%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 57.100% 39.204%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 61.524% 56.559%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 62.858% 46.294%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent)}
+.village-guirlande i:nth-of-type(3){--periode:6.7s;--avance:-2.4s;background:
+  radial-gradient(ellipse 5px 5px at 33.081% 51.703%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 22.550% 48.158%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 26.689% 62.157%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 30.173% 57.870%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 81.167% 27.257%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 72.816% 46.855%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 75.525% 49.468%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 79.378% 38.643%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent)}
+.village-guirlande i:nth-of-type(4){--periode:8.1s;--avance:-3.4s;background:
+  radial-gradient(ellipse 5px 5px at 41.610% 49.650%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 44.582% 32.476%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 46.001% 38.454%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 90.668% 23.799%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 94.714% 68.220%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 92.854% 54.505%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent),
+  radial-gradient(ellipse 5px 5px at 91.200% 35.315%,#fffbe8 0%,#ffdf9bea 20%,#ffc677a8 39%,#f4a64a3b 65%,transparent)}
 }
+
+.village-guirlande:not([data-photo-ready]) i {visibility:hidden}
