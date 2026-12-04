@@ -1,3 +1,7 @@
+## 4 décembre 2026 · Guirlande V2 compacte en revue locale
+
+Base publiée 384d8b4. La décoration originale se place entre le panorama et la première section éditoriale. Les cadrages ont été réduits proportionnellement. Voir GUIRLANDE_V2_REVUE.md et GUIRLANDE_V2_PROVENANCE.md. Candidate locale uniquement ; validation artistique en attente.
+
 ## 2 décembre 2026 · Version festive en production
 
 La [production](https://le-village-des-lumieres.pages.dev/) sert la version applicative `65c859b309fc77d2b327e0381296a1d45b64e9b4`. Déploiement Pages `2772d82e-2771-4b45-bdf2-eeceeea7c4d8`. Les 80 ressources web correspondent par SHA-256 à la [Preview de réception](https://4f2daa61.le-village-des-lumieres.pages.dev/). Le paquet contient également les deux fichiers de configuration Pages. ZIP SHA-256 `08ec04b843a78b80dbdf324beb8bd0f2d47c25f4a3a0e47b277fc85c042a5e0e`.

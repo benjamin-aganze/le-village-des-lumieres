@@ -75,6 +75,9 @@ if channel == "preview":
 for name in ["v2-integrated/celebration-signal.js", "v2-integrated/assets/music/03_reveillon_45s.mp3",
              "v2-integrated/assets/music/04_veillee_35s.mp3"]:
     files[name] = (root/"site"/name).read_bytes()
+replace_once("index.html", b"</head>", b'<link rel="stylesheet" href="v2-integrated/guirlande.css">\n<script defer src="v2-integrated/guirlande.js"></script>\n' + b"</head>")
+for name in ['v2-integrated/guirlande.js', 'v2-integrated/guirlande.css', 'v2-integrated/assets/sapin-mobile.webp', 'v2-integrated/assets/sapin-large.webp']:
+    files[name] = (root/'site'/name).read_bytes()
 if args.output.exists() and any(args.output.iterdir()):
     raise ValueError("Le répertoire de destination doit être vide")
 for name, content in files.items():

@@ -26,7 +26,9 @@
   <script defer src="v2-integrated/village-core.js"></script>
   <script defer src="v2-integrated/village-ateliers.js"></script>
 <link rel="stylesheet" href="v2-integrated/footer.css">
-<script defer src="v2-integrated/perles.js"></script></head>
+<script defer src="v2-integrated/perles.js"></script><link rel="stylesheet" href="v2-integrated/guirlande.css">
+<script defer src="v2-integrated/guirlande.js"></script>
+</head>
 <body>
   <a href="#village" class="skip-link">Aller au village interactif</a>
   <div class="app-shell">
@@ -172,6 +174,11 @@
           <div class="location-chip chip-tree" aria-hidden="true"><span class="chip-symbol">✦</span> Le Grand Sapin <span class="chip-arrow"></span></div>
           <div class="location-chip chip-gifts" aria-hidden="true"><span class="chip-symbol">🎁</span> Le Chalet des cadeaux <span class="chip-arrow"></span></div>
           <div class="scene-finale" id="scene-finale" role="status" aria-live="polite"><span>✧</span> La magie est revenue au village ! <span>✧</span></div>
+        </div>
+        <div class="village-guirlande" aria-hidden="true">
+          <picture><source media="(max-width:600px)" srcset="v2-integrated/assets/sapin-mobile.webp">
+            <img src="v2-integrated/assets/sapin-large.webp" width="2172" height="299" alt="" decoding="async" fetchpriority="low"></picture>
+          <i></i><i></i><i></i><i></i>
         </div>
       <section class="hero" data-editorial-home aria-labelledby="hero-title">
         <div class="hero-copy">
