@@ -1,3 +1,7 @@
+## 12 décembre 2026 · Publication V5 et manuel officiel
+
+La V5 est en Production au déploiement `b44b87d4-08a1-446d-a47e-fa212e16dabf`. Le commit applicatif publié est `c9b7da86f869930535eef94362fe415084e7de40`, issu du checkpoint local `c09d326`. Le déploiement V4 `7fc57fd7-bacc-41ca-a822-4b9ca5d70533` est la cible de retour documentée. Le lot de vitrine rassemble les captures et le manuel 2.0. [Galerie](images/GALERIE_V5.md) · [Manuel](manuals/village/README.md)
+
 ## 4 décembre 2026 · Publication officielle de la guirlande
 
 Version applicative 8bf6e5a58917d146d46c6954ccfe1d0e9f9bd076, déploiement 7fc57fd7-bacc-41ca-a822-4b9ca5d70533. [Preview](https://aa2214e0.le-village-des-lumieres.pages.dev/) et [Production](https://le-village-des-lumieres.pages.dev/) identiques sur 84 ressources. ZIP SHA-256 d236336a62ebf274d035b84824f26b9c1a24e5dbd4c11e2765948fbc0c4bf901. Retour arrière Pages adae9019-7a09-4027-a7e6-d65359d8089f. 35 tests réussis. Les halos attendent le décodage de la photo, restent fixes en pause ou en mouvement réduit et sont suspendus hors champ. Les mesures et limites figurent dans [le rapport](GUIRLANDE_PUBLICATION.md).

@@ -1,448 +1,241 @@
-# Manuel officiel — Le Village des Lumières
+# Le Village des Lumières
 
-Guide du site, de l’expérience visiteur et des créations
-Conception du projet · Benjamin Aganze M.
-Édition finale 1.1 · 20 novembre 2026 · Festive.js 2026
+Manuel officiel du visiteur · Édition 2.0 · Village V5 · Décembre 2026
 
-![Couverture du manuel du Village](assets/couverture.jpg)
+Conception du Village · **Benjamin Aganze M.**
+
+[Visiter le Village](https://le-village-des-lumieres.pages.dev/) · [Galerie documentaire](../../images/GALERIE_V5.md)
 
 ## Sommaire
 
-[Démarrage rapide · Explorer les activités](#fiche-express)
-
-1. [Une première visite](#ch01)
-2. [Entrer et se repérer](#ch02)
-3. [À la Poste de Mira](#ch03)
-4. [Dans l’Atelier d’Éloi](#ch04)
-5. [Au Chalet d’Alba](#ch05)
-6. [Le Sapin, la Place et le pont](#ch06)
-7. [Trois découvertes dans les rues](#ch07)
-8. [Lire le Carnet des Lumières](#ch08)
-9. [Écrire au Studio des souhaits](#ch09)
-10. [Choisir une proposition créative](#ch10)
-11. [Confectionner au Grand Atelier](#ch11)
-12. [Retrouver une pièce en Galerie](#ch12)
-13. [Écouter le Village et ses veillées](#ch13)
-14. [Exporter et partager](#ch14)
-15. [Garder et reprendre son travail](#ch15)
-16. [Visiter à sa façon](#ch16)
-17. [Questions fréquentes et dépannage rapide](#ch17)
-18. [Les mots du Village](#ch18)
-
-### Adresse du Village
-
-- Visite publique · [le-village-des-lumieres.pages.dev](https://le-village-des-lumieres.pages.dev/)
-
-<a id="fiche-express"></a>
-
-## Démarrage rapide · Explorer les activités
-
-**Vous avez quelques minutes ?** Entrez par **Commencer l’aventure**. Pour reprendre une visite, ouvrez **Carnet**, en haut de la page. Le premier encadré indique où aller ensuite.
-
-![Conditions d’ouverture des maisons et des créations](assets/deblocages.svg)
-
-*Repère de visite · Suivez la ligne des trois maisons. Les découvertes facultatives peuvent attendre. La constellation personnelle a sa propre condition à l’établi.*
-
-1. **Explorer un lieu.** Choisissez un repère sur le panorama ou le nom d’une maison dans le Carnet. La fiche du lieu distingue la quête de l’histoire et les découvertes facultatives.
-2. **Ouvrir une porte fermée.** Lisez le message de la porte et choisissez **Reprendre le fil de l’aventure**. Chez Mira, inscrivez un souhait, alignez les trois anneaux et confiez le sceau. La maison suivante s’ouvre après la validation.
-3. **Gagner une matière.** Dans une découverte facultative, réalisez le geste demandé. Quand la commande devient active, choisissez **Confier cette découverte**. Le nom de la matière apparaît.
-4. **Retrouver sa progression.** Dans **Carnet → Gestes et découvertes**, cherchez la maison. **Disponible** ouvre l’activité accessible. **Accomplie** confirme la réussite. Les matières se retrouvent sous **Vos matières et souvenirs**.
-5. **Rejouer.** Sélectionnez une ligne accomplie dans le Carnet, ou **Revisiter** sur la fiche de la maison. **Nouvelle variante** relance une découverte facultative en conservant la récompense déjà acquise.
-
-Pour ouvrir le Studio, terminez les trois quêtes puis illuminez le Sapin. Le [guide du Carnet](#ch08) et le [dépannage rapide](#ch17) restent accessibles depuis le sommaire.
-
-<a id="ch01"></a>
-
-## 01 · Une première visite
-
-Une lettre mise à la poste, un éclat de lumière, un cadeau assemblé à la main. Le Village des Lumières, conçu par Benjamin Aganze M., fait de ces trois gestes le fil d’une nuit d’hiver. Les maisons s’ouvrent l’une après l’autre. Votre intention pour la lettre donne sa forme au sceau et infléchit le travail d’Éloi. Au bout du chemin, vous pouvez emporter une création qui reprend vos mots.
-
-![Carte des lieux et des outils du Village](assets/carte.svg)
-
-*Figure 1 · Les trois maisons conduisent au Sapin. Les rues se visitent dans l’ordre de votre choix. Studio, établi et Carnet ont des usages distincts.*
-
-### Pour commencer ce soir
-
-1. Ouvrez le [Village public](https://le-village-des-lumieres.pages.dev/) dans le navigateur que vous comptez retrouver plus tard. Choisissez **Commencer l’aventure** ou entrez par le repère de la Poste.
-2. Chez Mira, choisissez une intention, écrivez un souhait et terminez le sceau. Poursuivez chez Éloi, puis chez Alba. Les deux découvertes supplémentaires de chaque maison peuvent attendre.
-3. Portez les trois éclats au Grand Sapin. Pour une première carte, ouvrez ensuite **Carnet → Écrire au Studio des souhaits**. Pour confectionner un objet, rejoignez le **Grand Atelier**.
-
-> **Bon à savoir** — Un visiteur peut suivre l’histoire, revenir pour les douze activités ou se consacrer à une création après le Sapin. Aucun compte visiteur n’est requis. Le même appareil et le même profil de navigateur permettent de retrouver ce qui a été conservé.
-
-<a id="ch02"></a>
-
-## 02 · Entrer et se repérer
-
-La lanterne donne le premier signe de vie du Village. Au premier chargement admissible d’une session, elle apparaît brièvement puis s’efface. Une touche, un toucher ou la molette termine l’entrée. Si l’image arrive trop tard, si l’onglet est masqué, si l’adresse ouvre directement une section ou si le mouvement est réduit, vous pouvez arriver directement sur la page. La lanterne ne mesure pas un pourcentage de téléchargement.
-
-![Bandeau et scène d’accueil, avec commandes repérées](assets/accueil.jpg)
-
-*Figure 2 · ① Le haut-parleur commande l’audio. ② Le Carnet permet de retrouver la prochaine étape.*
-
-### Trouver une porte
-
-Sur le panorama, les repères numérotés ouvrent la Poste, l’Atelier et le Chalet. L’étoile mène au Sapin. Le bouton principal reprend le fil narratif. **Comment jouer** redonne les indications. Une porte fermée explique la condition à remplir et permet de reprendre la quête.
-
-Le sélecteur **Ambiance** propose *Noël chaleureux*, *Aurore boréale* et *Réveillon doré*. Choisir une ambiance change la présentation. Les dates des deux veillées restent régies par l’horloge du navigateur.
-
-> **Astuce** — Sur téléphone, faites défiler les commandes sous l’image ou ouvrez le Carnet en haut de page. Sur ordinateur, utilisez **Tab** pour atteindre la même destination et **Entrée** pour l’ouvrir.
-
-<a id="ch03"></a>
-
-## 03 · À la Poste de Mira
-
-Entrez par le repère **1** ou par **Carnet → Poste**. Les trois fiches de la maison donnent accès à la quête principale et à deux découvertes. Une fois un objectif facultatif atteint, choisissez **Confier cette découverte** pour inscrire la matière au Carnet.
-
-![Les activités de la Poste dans leur décor](assets/poste.jpg)
-
-*Figure 3 · ① Le sceau fait avancer le récit. ② Le courrier peut être repris indépendamment.*
-
-### 1. Le sceau des souhaits
-
-Mira confie une lettre à Éloi. Choisissez l’intention qui guidera le message et écrivez un souhait de quelques mots. Le jeu indique trois étoiles cibles. Tournez les trois anneaux jusqu’à lire les trois positions demandées, puis scellez la lettre. Un souhait vide ou un seul anneau mal aligné maintient le bouton inactif. Le **Cachet de Mira** rejoint les matières et l’Atelier d’Éloi devient accessible.
-
-### 2. Le courrier égaré
-
-Trois lettres attendent leur boîte. Lisez un indice, sélectionnez la lettre, puis la destination correspondante. Relisez les associations avant de les confier. Si la disposition change lors d’une nouvelle variante, repartez des indices visibles. Les trois correspondances justes donnent le **Papier postal**.
-
-### 3. L’encre invisible
-
-Éclairez les six zones de la lettre pour en révéler les fragments. Sur petit écran ou au clavier, utilisez les zones nommées. Une zone déjà révélée reste lisible. S’il manque un fragment, parcourez les six emplacements avant de valider. La **Formule secrète** s’ajoute au Carnet.
-
-<a id="ch04"></a>
-
-## 04 · Dans l’Atelier d’Éloi
-
-La lettre scellée ouvre la deuxième maison. Éloi reçoit l’intention choisie chez Mira et vous invite à donner sa couleur à l’hiver. Les trois activités se retrouvent dans **Carnet → Gestes et découvertes** sous le nom du lieu.
-
-### 4. Les miroirs d’hiver
-
-1. Choisissez la neige douce ou les facettes cristallines. Observez le rayon qui part de l’émetteur.
-2. Tournez la première facette avec ses flèches. Suivez le faisceau jusqu’à la suivante, puis jusqu’au cœur de la machine. Les angles et le message de progression complètent le dessin.
-3. Si le rayon quitte le trajet attendu, demandez **Éloi, un indice ?** et corrigez la première déviation. Confiez la lumière quand les trois réflexions atteignent le cœur. Vous recevez le **Cristal d’Éloi** et le Chalet s’ouvre.
-
-![Le faisceau et ses trois miroirs](assets/miroirs.jpg)
-
-*Figure 4 · Suivez le rayon à partir de sa source pour identifier la première facette qui l’écarte du cœur de la machine.*
-
-### 5. Le flocon parfait
-
-Éloi propose un motif à répéter sur six rayons. Chaque rayon comporte trois positions, soit dix-huit branches à régler. Comparez un rayon entier au modèle, puis reportez le même motif sur les cinq autres. Touchez une case pour corriger son état. Une branche de trop suffit à laisser la validation fermée. Une fois le motif symétrique, confiez le **Flocon personnel**.
-
-### 6. Les cloches du Nord
-
-Observez la partition, mémorisez l’ordre des notes puis reproduisez-le avec les quatre cloches. Les suites varient avec la variante. Vous pouvez suivre les repères visuels en silence et prendre votre temps entre deux notes. Si la suite diverge, relisez le modèle et recommencez la saisie. La **Mélodie du Nord** garde la trace de la réussite.
-
-> **À retenir** — Éloi ouvre le Chalet dès que le cœur de la machine reçoit le rayon et que la quête est validée. Le flocon et les cloches enrichissent les souvenirs que vous pourrez ensuite confectionner.
-
-<a id="ch05"></a>
-
-## 05 · Au Chalet d’Alba
-
-Entrez au repère **3** après les miroirs. Ici, le choix d’une forme et celui de sa finition se voient sur l’objet. Une commande de sélection, de rotation et de placement permet aussi de travailler sans glisser de pièce à la souris.
-
-### 7. La lanterne à assembler
-
-Choisissez la forme de l’objet parmi celles proposées. Même si la fiche s’intitule *La lanterne à assembler*, l’atelier permet aussi une étoile ou un globe. Sélectionnez une pièce, pivotez-la et choisissez **Ajuster la pièce dans l’objet**. Recommencez pour les trois pièces. La mention **Ajustée** confirme chacune. En cas de refus, gardez la pièce sélectionnée et corrigez son orientation. **Confier mon cadeau à Alba** enregistre le choix, donne la **Lanterne d’Alba** et rend le Grand Sapin accessible.
-
-![La pièce et les réglages d’assemblage au Chalet](assets/assemblage.jpg)
-
-*Figure 5 · Le rendu de l’objet et les commandes de sélection permettent de vérifier une pièce avant de l’ajuster.*
-
-### 8. L’art d’emballer
-
-Sélectionnez le papier, puis pliez les côtés dans l’ordre indiqué par Alba, à gauche, en bas, à droite et en haut. Choisissez votre ruban. Les boutons de déplacement permettent de l’amener à la position **Au centre**. Posez ensuite la décoration finale et confiez la découverte pour obtenir le **Ruban de velours**. Si la décoration refuse de tenir, vérifiez les quatre plis puis le centrage du ruban.
-
-### 9. Les objets disparus
-
-Retrouvez la lanterne, les ciseaux et le fauteuil dans la photographie. Chaque découverte ajoute son nom à la liste. **Un indice d’Alba** décrit un objet qui reste à trouver. Pour travailler sans inspection visuelle, ouvrez **Explorer par descriptions, sans recherche visuelle** et associez une réponse à chaque description. Les trois objets retrouvés donnent la **Décoration du Chalet**.
-
-> **Astuce** — Avant de partir pour le Sapin, ouvrez le Carnet. Les trois quêtes principales portent désormais la mention **Accomplie**. Une découverte facultative peut attendre votre prochaine visite.
-
-<a id="ch06"></a>
-
-## 06 · Le Sapin, la Place et le pont
-
-Après Alba, choisissez **Porter mes éclats au Sapin** ou le repère étoilé. L’illumination conclut la traversée des trois maisons et ouvre les outils de création. Vous pouvez passer la séquence. Dans la Maison du Père Noël, l’accueil se déroule en trois répliques. Lisez-les ou choisissez de rejoindre l’établi. Le Studio est accessible directement depuis le Carnet dès le Sapin illuminé.
-
-![Halte photographique du Pont des Souhaits](assets/pont.jpg)
-
-*Figure 6 · En cours de traversée, les commandes permettent de passer le film ou de faire demi-tour. À la halte du pont, on retrouve la constellation.*
-
-### Aller, faire demi-tour, revenir
-
-Après avoir achevé les trois maisons, **Explorer les rues** permet d’ouvrir la Place. Choisissez le pont pour lancer le trajet. La caméra suit un rail créé en 3D, présenté au visiteur sous forme de film. **Faire demi-tour** inverse la traversée depuis la position atteinte. **Passer le film** rejoint directement la halte d’arrivée. À l’autre bout, reprenez le passage pour revenir sur la Place.
-
-En mouvement réduit, le site relie les deux vues fixes. Si le film échoue, la halte photographique permet de poursuivre. **Réessayer la traversée filmée** reste disponible après une panne. Les versions mobile et large adaptent le cadrage du même lieu.
-
-<a id="ch07"></a>
-
-## 07 · Trois découvertes dans les rues
-
-Depuis la Place, choisissez une destination. Vous pouvez aussi retrouver l’activité par le Carnet quand la Place est accessible. Chaque jeu possède un indice écrit, des commandes au clavier et une validation finale.
-
-### 10. Le chemin des lanternes · Ruelle des Lanternes
-
-Suivez les trois balises de la nuit. À chaque carrefour, associez la couleur écrite à l’embranchement correspondant. Le plan se dessine à mesure. En cas d’erreur, le tracé en cours revient au premier carrefour. **Demander un indice** précise le passage attendu. Après la troisième balise, confiez l’**Itinéraire des lanternes**. Sa variante nourrit la composition de la boule à neige.
-
-### 11. La constellation d’hiver · Pont des Souhaits
-
-Parmi huit étoiles, reliez les cinq repères dans l’ordre indiqué. **Révéler le prochain repère** aide à lire le ciel. Une étoile erronée laisse le fil déjà posé. **Effacer le tracé** permet de repartir. Confiez la **Constellation personnelle** à la fin. Votre figure ouvre le cadeau céleste et se retrouve dans son dessin à l’établi.
-
-![Carte céleste de l’activité du pont](assets/etoiles.jpg)
-
-*Figure 7 · ① Un repère parmi les huit étoiles. La numérotation sur le tracé indique l’ordre des étoiles déjà reliées.*
-
-### 12. L’illumination collective · Passage des Échoppes
-
-Quatre secteurs affichent chacun une cible de halos. Trois relais alimentent deux secteurs voisins. Touchez un relais pour faire défiler ses niveaux de 0 à 2 et revenir à 0. Réglez les extrémités en observant la Poste et le Sapin, puis ajustez le centre jusqu’à atteindre les quatre cibles ensemble. Confiez l’**Accord de la Place**. La scène garde la trace de la lumière collective.
-
-> **Bon à savoir** — Dans ces découvertes, **Nouvelle variante** renouvelle l’essai. Une réussite antérieure reste acquise et le Carnet conserve une seule matière par activité. Le trajet du pont lui-même ne compte pas comme victoire à la constellation.
-
-<a id="ch08"></a>
-
-## 08 · Lire le Carnet des Lumières
-
-Ouvrez **Carnet** depuis l’en-tête. En haut, *Le fil de votre nuit* résume la prochaine étape. Plus bas, les lieux, les matières, les créations et les douze activités répondent à quatre questions différentes.
-
-![Carnet ouvert sur le fil de la nuit et les matières](assets/carnet.jpg)
-
-*Figure 8 · Exercice local · ① Reprendre l’objectif de l’histoire. ② Consulter les matières confiées par les habitants.*
-
-| Ce que vous cherchez | Où regarder | Geste suivant |
+1. [Votre première visite](#visite)
+2. [La Poste, l’Atelier et le Chalet](#maisons)
+3. [Le Sapin, la Place et les rues](#rues)
+4. [Le Réseau des Lumières](#reseau)
+5. [Le Prisme des Lumières](#prisme)
+6. [Le Secret des Correspondances](#correspondances)
+7. [L’Art des Présents](#presents)
+8. [Les Studios et les Empreintes](#studios)
+9. [Le Grand Atelier](#atelier)
+10. [Carnet, Galerie et portefeuille](#conserver)
+11. [Exporter, partager et reprendre](#exports)
+12. [Ambiances, mouvement et fêtes](#fetes)
+13. [Confidentialité, dépannage et glossaire](#aide)
+
+<a id="visite"></a>
+## 01 · Votre première visite
+
+Une lettre confiée à Mira, un éclat de givre façonné chez Éloi, puis un cadeau assemblé chez Alba. Ces trois gestes vous mènent au Grand Sapin. Le Village propose douze activités historiques et quatre jeux V5, avec des chemins courts pour jouer ou créer dès l’accueil.
+
+1. **Suivre l’histoire.** Choisissez **Commencer l’aventure** ou le repère de la Poste. Une porte encore fermée indique le geste qui lui manque. Les quêtes s’enchaînent de la Poste au Sapin.
+2. **Jouer dès maintenant.** Sous le bandeau, ouvrez **Passage des Échoppes · Le Réseau des Lumières**. Dans le Passage, vous pouvez rejoindre la Table ou choisir l’un des trois autres jeux.
+3. **Créer dès maintenant.** **Studio des Lumières**, sous le Passage, ouvre une édition. Pour le Studio des souhaits et le Grand Atelier, suivez l’histoire jusqu’au Sapin.
+4. **Se repérer.** Le panorama associe un repère à chaque maison et une étoile au Sapin. Les boutons sous la scène offrent les mêmes destinations. Le **Carnet** rassemble le chemin, les découvertes et les créations.
+
+![L’accueil du Village avec la guirlande et le panorama](../../images/v5/accueil-desktop.jpg)
+
+*Figure 1. Après la lanterne, les repères restent utilisables au clavier et au toucher. Le Village ne demande aucun compte visiteur.*
+
+<a id="maisons"></a>
+## 02 · La Poste, l’Atelier et le Chalet
+
+Les activités marquées **Quête** conduisent au prochain chapitre. Les deux découvertes de chaque maison peuvent attendre. Une découverte terminée peut être validée avec **Confier cette découverte**. Le Carnet indique les gestes accomplis et les matières acquises.
+
+| Maison | Activité | Premier geste |
 |---|---|---|
-| La prochaine maison | Le fil de votre nuit | **Reprendre mon aventure** |
-| Une activité précise | Gestes et découvertes, par lieu | Choisir sa ligne |
-| Une récompense | Vos matières et souvenirs | Déplier la liste des matières |
-| Une pièce déjà conservée | Vos créations | **Galerie des souvenirs** |
+| Poste de Mira | **Le sceau des souhaits** · Quête | Choisir une intention, écrire un souhait et aligner les anneaux du sceau. |
+| Poste de Mira | Le courrier égaré | Observer les indices pour associer les plis et leurs destinations. |
+| Poste de Mira | L’encre invisible | Explorer le support et faire apparaître le message caché. |
+| Atelier d’Éloi | **Les miroirs d’hiver** · Quête | Orienter les miroirs jusqu’à former le chemin du givre. |
+| Atelier d’Éloi | Le flocon parfait | Observer le modèle et régler la forme du flocon. |
+| Atelier d’Éloi | Les cloches du Nord | Reproduire la suite à l’aide des repères visuels, avec le son si souhaité. |
+| Chalet d’Alba | **La lanterne à assembler** · Quête | Assembler les pièces de la lanterne et valider le cadeau. |
+| Chalet d’Alba | L’art d’emballer | Choisir une présentation et suivre les étapes de l’emballage. |
+| Chalet d’Alba | Les objets disparus | Examiner le décor et retrouver les objets demandés. |
 
-**À découvrir plus tard** indique un lieu encore fermé. **Disponible** permet de commencer ou de poursuivre. **Accomplie** indique que la réussite est enregistrée. Par exemple, après le sceau de Mira, vous pouvez ouvrir les miroirs d’Éloi tout en retrouvant *L’encre invisible* disponible à la Poste. Après le Sapin, le raccourci principal mène au Grand Atelier.
+![Les cartes photographiques des trois maisons](../../images/v5/maisons.jpg)
 
-<a id="ch09"></a>
+*Figure 2. Les cartes indiquent si la prochaine étape est accessible. Une réussite n’est inscrite qu’après la validation attendue.*
 
-## 09 · Écrire au Studio des souhaits
+<a id="rues"></a>
+## 03 · Le Sapin, la Place et les rues
 
-Depuis le Carnet, choisissez **Écrire au Studio des souhaits** après l’illumination du Sapin. Le Studio compose une carte personnelle. Son aperçu montre l’effet de la composition, du cadrage et des mots avant le téléchargement.
+Après les trois quêtes, portez les éclats au **Grand Sapin**. Le parcours propose alors de rencontrer le Père Noël, d’écrire au **Studio des souhaits** ou de rejoindre les créations du Carnet. La rencontre du Père Noël reste facultative pour accéder au Studio historique après le Sapin.
 
-![Triptyque sur l’établi du Studio](assets/atelier-carte.jpg)
+Sur la **Place**, les rues mènent à trois découvertes supplémentaires. Le pont permet d’aller, de faire demi-tour et de revenir avec les commandes de la scène. Les animations et le décor accompagnent la visite. Les boutons donnent toujours accès aux gestes utiles.
 
-*Figure 9 · Le triptyque répartit la photographie sur trois fenêtres. ① Examiner la carte et sa papeterie. ② Télécharger le PNG du triptyque, ici en 1800 × 1200 pixels.*
+| Rue | Activité | Résultat |
+|---|---|---|
+| Ruelle des Lanternes | Le chemin des lanternes | Rallumer les points du chemin et faire reconnaître la découverte. |
+| Pont des Souhaits | La constellation d’hiver | Réunir les cinq étoiles pour ouvrir la constellation personnelle à l’atelier. |
+| Passage des Échoppes | L’illumination collective | Suivre les contributions et l’effet lumineux prévu par la découverte. |
 
-1. Allez à **Modifier les textes et la photo**. Saisissez le destinataire si vous le souhaitez, la salutation, le message et la signature. Le message peut comprendre jusqu’à 600 caractères.
-2. Choisissez une composition et un ton. Le médaillon convient au portrait vertical, la correspondance associe image, adresse et timbre. Ajoutez si vous le souhaitez une photo locale JPEG, PNG ou WebP jusqu’à 8 Mo. Ajustez **Zoom** et les positions horizontale et verticale.
-3. Sur mobile, **Voir l’aperçu** ramène directement au rendu. Utilisez **Examiner** pour observer la carte et le mode de lecture pour relire le texte.
-4. **Enregistrer le brouillon sur cet appareil** permet de reprendre les champs plus tard. **Télécharger le PNG** conserve l’image finale, photo comprise.
+Le **Passage des Échoppes** ouvre également les quatre jeux V5. Chaque jeu a son propre état et son propre résultat. Dans l’histoire, les fiches d’Éloi, Mira et Alba proposent aussi leur jeu lorsque le lien est présenté. **Revenir** ramène à l’entrée du parcours. **Revisiter** et **Nouvelle variante** permettent de rejouer les activités historiques qui proposent ces commandes.
 
-> **Attention** — Le brouillon ne contient pas les pixels de votre photo. Après rechargement, sélectionnez-la de nouveau avant de produire un second exemplaire.
+![Le Pont des Souhaits](../../images/v5/pont.jpg)
 
-<a id="ch10"></a>
+*Figure 3. Le pont appartient au parcours historique conservé en V5.*
 
-## 10 · Choisir une proposition créative
+<a id="reseau"></a>
+## 04 · Le Réseau des Lumières
 
-Au Studio, **Trouver une idée** ouvre une aide à l’écriture. À l’établi, les outils de mots et de finitions proposent aussi un texte ou un ruban. Une proposition est un essai. Le brouillon est le contenu que vous êtes en train de composer. L’aperçu est sa représentation à l’écran.
+Depuis l’accueil, ouvrez **Passage des Échoppes · Le Réseau des Lumières**, puis **Prendre place à l’établi**. Le but est d’alimenter les fenêtres demandées sans surcharger les conduits, les sources ou les relais.
 
-![Épreuve d’une proposition sous l’aperçu du Studio](assets/proposition.jpg)
+- **Lire le plan.** Choisissez un lieu dans **Inspecter un lieu**. Les boutons de vannes offrent la même commande sans passer par le dessin. Les conduits actifs changent l’état du réseau.
+- **Essayer.** Ouvrez une vanne au départ de la source et observez la fenêtre ou l’état du relais. Une vanne ouverte peut rester sans débit si rien ne l’alimente. En cas de surcharge, relisez le message puis fermez une branche ou créez un autre chemin.
+- **Obtenir un indice.** **Indice** indique une piste. **Annuler** et **Rétablir** permettent de revenir sur les gestes. **Mettre en pause** est disponible sur la Table.
+- **Valider.** **Valider le réseau** vérifie l’ensemble. Une réussite affiche *Les fenêtres veillent*, inscrit l’Empreinte et ouvre **Composer mon souvenir**. L’encadré **Leçons et défis libres** donne accès aux trois leçons, au choix de difficulté et à la graine d’un défi libre.
+- **Reprendre.** La reprise se fait dans le même navigateur. Dans **Empreintes et sauvegarde**, exportez la tentative en JSON pour la transporter ou pour conserver une copie indépendante. Deux solutions distinctes d’un même plan peuvent être comparées si elles ont toutes deux été enregistrées.
 
-*Figure 10 · Relire la proposition dans son espace d’essai avant de l’appliquer à la carte.*
+> **Lire le sens du flux** · Source → conduit → relais éventuel → fenêtre. Un conduit ouvert en aval ne transporte rien tant que le trajet depuis la source est interrompu.
 
-### Partir d’un texte ou d’une page blanche
+![La Table du Réseau en cours de partie](../../images/v5/reseau.jpg)
 
-Choisissez l’occasion, le lien avec le destinataire, le ton et la longueur. Comparez les formulations. **Réchauffer mes mots** prend pour point de départ le texte déjà écrit. Relisez et retouchez la proposition, puis utilisez la commande d’application. Si le texte personnel a changé depuis l’essai, relisez la version actuelle et préparez une nouvelle proposition. Enregistrez votre brouillon lorsque le résultat vous convient.
+*Figure 4. Exemple de partie. L’état du conduit et le texte de contrôle sont complémentaires.*
 
-### Si une variante distante est proposée
+<a id="prisme"></a>
+## 05 · Le Prisme des Lumières
 
-Le moteur local fonctionne immédiatement. Sur le site officiel, un consentement distinct peut autoriser une demande créative distante et une vérification humaine. Les catégories créatives sont transmises. Les noms, signatures, textes libres et photos personnelles restent sur l’appareil. Une connexion autorisée communique au service les informations réseau nécessaires. Si le service est fermé, saturé ou trop lent, poursuivez avec la proposition locale. Une réponse reçue tardivement ne doit pas écraser une modification en cours.
+Dans le **Passage des Échoppes**, choisissez **Le Prisme des Lumières**. Dans l’Atelier d’Éloi, cherchez aussi **Approfondir les miroirs · Le Prisme des Lumières**. Guidez le rayon qui entre par la gauche jusqu’au cristal.
 
-> **Astuce** — Pour une dédicace très personnelle, écrivez d’abord votre propre phrase et gardez-la dans le brouillon. Comparez ensuite une suggestion. La Galerie permet de conserver deux versions d’un cadeau après leur enregistrement à l’établi.
+1. Activez une case contenant un miroir pour tourner sa face. Le rayon change de direction à angle droit. Suivez-le depuis son entrée, de miroir en miroir.
+2. Si le rayon sort du cadre ou revient sur lui-même, repartez de la première bifurcation douteuse. **Indice** nomme une case pertinente. **Annuler** revient sur l’action précédente.
+3. Le jeu confirme la réussite dès que le cristal reçoit le faisceau. **Configuration suivante** ouvre un autre montage. **Composer une édition** transmet le tracé lumineux au Studio.
+4. Le jeu garde la configuration et l’état dans la mémoire de la visite. Pour conserver le résultat au-delà de cette partie, enregistrez ou exportez l’édition dans le Studio.
 
-<a id="ch11"></a>
+![Établi du Prisme avec faisceau et miroirs](../../images/v5/prisme.jpg)
 
-## 11 · Confectionner au Grand Atelier
+*Figure 5. Lire la direction donnée par un miroir aide davantage que de tourner plusieurs faces au hasard.*
 
-Depuis le Carnet, après le Sapin, choisissez **Rejoindre le Grand Atelier**. L’établi permet de fabriquer un cadeau, de le présenter et de le conserver sur l’appareil. Le choix de la famille détermine les réglages proposés.
+<a id="correspondances"></a>
+## 06 · Le Secret des Correspondances
 
-| Famille | Ce que vous façonnez |
+Ouvrez **Le Secret des Correspondances** dans le Passage ou **Enquêter sur les correspondances** chez Mira. Les cachets marquent les arrêts de la tournée. Attribuez chaque pli au bon destinataire à partir des témoignages.
+
+1. Lisez les contraintes et repérez les relations les plus précises. « Juste avant » impose un voisin immédiat. Un écart indiqué réserve autant de places dans la tournée.
+2. Choisissez un destinataire pour chaque arrêt. Évitez les doublons et remplissez toute la tournée. **Indice** rapproche deux plis dont la relation doit être relue.
+3. Lancez la vérification. Une tournée incomplète ou incompatible indique ce qui manque. Après validation, le dossier suivant et la composition d’une édition deviennent accessibles.
+4. La tournée en cours vit dans la mémoire de la visite. L’édition créée après réussite peut être conservée dans le portefeuille ou exportée en PNG ou JSON.
+
+![La tournée en cours à la Poste de Mira](../../images/v5/correspondances.jpg)
+
+*Figure 6. Les témoignages restent affichés pendant que vous choisissez les destinataires.*
+
+<a id="presents"></a>
+## 07 · L’Art des Présents
+
+Dans le Passage, ouvrez **L’Art des Présents**, ou choisissez **Composer le coffret · L’Art des Présents** au Chalet d’Alba. Couvrez le bois libre avec des rubans de deux cases en laissant les ferrures dégagées.
+
+1. Utilisez la commande d’orientation pour passer entre horizontal et vertical. Activez la case de départ du ruban. Chaque bande occupe deux cases adjacentes.
+2. Un ruban refusé peut dépasser du coffret, chevaucher une pièce ou recouvrir une ferrure. **Annuler** enlève le dernier geste et **Indice** suggère un placement légal. Observez les petites zones isolées avant de remplir le milieu.
+3. Le jeu valide le coffret quand toute la place disponible est couverte. Ouvrez son motif ou composez une édition. **Configuration suivante** relance le jeu avec une autre planche.
+4. La composition en cours est conservée pendant la visite. Enregistrez ou exportez l’édition pour la retrouver plus tard.
+
+![Coffret et rubans de deux cases dans L’Art des Présents](../../images/v5/presents.jpg)
+
+*Figure 7. Les ferrures restent visibles et libres. Le message d’état explique les placements refusés.*
+
+<a id="studios"></a>
+## 08 · Les Studios et les Empreintes
+
+**Studio des Lumières** est accessible depuis l’accueil et depuis les résultats V5. **Vos mots** règle le destinataire, le titre, le message et la signature. **Composition** donne accès au papier, au format, à l’alignement, à la photographie et, lorsque le motif s’y prête, à la gravure.
+
+- **Formats.** Portrait, paysage et carré. Sur petit écran, utilisez les onglets pour retrouver l’aperçu et les commandes.
+- **Photo.** Choisissez un JPG, PNG ou WebP de votre appareil. Réglez le zoom et le cadrage horizontal. **Retirer la photo** efface sa présence dans l’édition en cours.
+- **Motifs.** La Table inscrit une **Empreinte des Lumières** à la validation d’une solution. **Composer mon souvenir** reprend son tracé. Le Prisme, la tournée et le coffret proposent leurs propres motifs à la réussite.
+- **Encre et papier.** Givre boréal, Laiton impérial, Noël chaleureux et Nuit céleste sont les quatre palettes du Studio. **Annuler** et **Rétablir** agissent sur les modifications de l’édition active.
+
+Après le Sapin, **Écrire au Studio des souhaits** ouvre l’outil historique. Celui-ci permet d’écrire une carte et de la télécharger, ou de passer au Studio des Lumières. Les suggestions locales fonctionnent sans service externe. Le parcours actuel de création distante n’est pas ouvert dans cette V5.
+
+![Studio des Lumières sur ordinateur](../../images/v5/studio-desktop.jpg)
+
+*Figure 8. Une édition peut reprendre un motif gagné et rester entièrement modifiable.*
+
+<a id="atelier"></a>
+## 09 · Le Grand Atelier
+
+Après le Sapin, ouvrez le Carnet et choisissez **Rejoindre le Grand Atelier**. Passez par **Matières**, **Vos mots**, **Finitions**, puis **Offrir**. Selon la famille, vous pourrez modifier une image, une dédicace, une matière ou un rendu sonore. La commande d’emballage prépare la présentation et les sorties proposées.
+
+| Famille | À retenir |
 |---|---|
-| Carte | Composition, photo, mots et cadrage |
-| Lettre | Papier, message et signature |
-| Lanterne | Structure, lumière et finition |
-| Boule à neige | Scène d’hiver, tracé et neige |
-| Coffret-surprise | Contenu, présentation et ouverture |
-| Constellation personnelle | Figure gagnée au pont, composition et dédicace |
-| Souvenir musical | Partition, dédicace, volume et mélodie exportable |
+| Carte | Photo facultative, composition et mots. |
+| Lettre | Papier, texte et signature. |
+| Lanterne | Structure, lumière et finition. |
+| Boule à neige | Scène, dessin et neige. |
+| Coffret-surprise | Contenu, emballage et ouverture. |
+| Constellation personnelle | Figure gagnée au pont, composition et dédicace. |
+| Souvenir musical | Partition et mélodie exportable en WAV. |
 
-![L’établi du Grand Atelier avec une création et ses commandes](assets/atelier.jpg)
+**Conserver cette création sur cet appareil** l’ajoute à la collection historique du Grand Atelier. **Éditer le tirage de ce cadeau** ouvre le Studio des Lumières à partir de ses mots. Une constellation grisée indique que les cinq étoiles du pont sont encore à réunir. La Galerie de l’Atelier et le portefeuille du Studio utilisent des espaces distincts.
 
-*Figure 11 · Les commandes de confection accompagnent le rendu de la famille sélectionnée.*
+![Grand Atelier et aperçu de cadeau](../../images/v5/grand-atelier.jpg)
 
-Passez par **Matières**, **Vos mots**, **Finitions**, puis **Offrir**. Sur téléphone, faites défiler la fiche pour rejoindre les commandes sous l’objet. Emballez la pièce pour accéder à sa remise, au PNG ou au partage. **Conserver cette création sur cet appareil** ajoute la pièce à la collection. Une constellation encore grisée indique qu’il reste à achever les cinq étoiles au pont.
+*Figure 9. Les commandes et le rendu changent selon la famille choisie.*
 
-<a id="ch12"></a>
+<a id="conserver"></a>
+## 10 · Carnet, Galerie et portefeuille
 
-## 12 · Retrouver une pièce en Galerie
+Le **Carnet** indique le prochain geste, distingue quêtes et découvertes et rassemble les créations ou matières déjà obtenues. Une ligne disponible permet de rejoindre l’activité. Une ligne accomplie permet de retrouver le lieu ou de rejouer, selon l’activité. La **Galerie des souvenirs** regroupe les créations historiques conservées et présente les matières et souvenirs gagnés.
 
-Ouvrez **Carnet → Vos créations → Galerie des souvenirs**. La Place donne aussi accès à la création et aux souvenirs. La Galerie lit la collection du Grand Atelier sur cet appareil. Elle affiche séparément les créations conservées et les matières gagnées.
+Dans le **Studio des Lumières**, ouvrez **Portefeuille**, puis **Conserver le projet**. L’espace local peut contenir **vingt projets**. Pour reprendre un projet, choisissez son titre dans la liste. Après réouverture, sélectionnez de nouveau votre photographie personnelle. Le projet conserve notamment le cadrage, les mots et la composition. Le fichier PNG emporte les pixels visibles de la photo.
 
-![Une création conservée et sa commande de variante](assets/galerie.jpg)
+Gardez un fichier projet JSON avant de supprimer une entrée ou d’utiliser un autre appareil. Si deux onglets modifient le même projet, le Studio signale un conflit. Exportez votre version, puis importez-la comme copie si vous souhaitez garder les deux.
 
-*Figure 12 · Exercice local · ① Le titre rouvre la pièce. ② Préparer une variante ouvre une copie de travail. Exemple de collection locale.*
+![Le portefeuille du Studio, avec un projet de démonstration conservé](../../images/v5/portefeuille.jpg)
 
-### Garder un original et sa variante
+*Figure 10. Fermer le Studio après avoir vérifié que la version est conservée.*
 
-1. Ouvrez une pièce déjà conservée. Une pièce **Prête à offrir** reprend à l’étape de remise. Les autres rouvrent l’établi pour continuer la confection.
-2. Pour faire une seconde version, revenez à la Galerie et choisissez **Préparer une variante** à côté du titre. Donnez-lui un titre reconnaissable, par exemple « La fenêtre de décembre · bleu ».
-3. Modifiez les mots ou la finition. Si la fiche indique **photo à rechoisir**, reprenez le fichier sur l’appareil. Conservez la nouvelle pièce puis revenez en Galerie. Les deux titres doivent apparaître.
+<a id="exports"></a>
+## 11 · Exporter, partager et reprendre
 
-> **Attention** — Rouvrir l’original puis l’enregistrer met à jour cette même pièce. Choisissez la variante avant de retoucher un original que vous souhaitez garder. La collection accepte vingt pièces. À la limite, exportez le résultat en PNG. Un téléchargement ne libère aucune place dans la Galerie.
-
-La variante de Galerie fonctionne localement. Une suggestion créative éventuellement utilisée dans l’établi suit le même choix d’application et de sauvegarde. Un service distant indisponible laisse ces gestes accessibles.
-
-<a id="ch13"></a>
-
-## 13 · Écouter le Village et ses veillées
-
-À chaque ouverture, le Village démarre en silence. Touchez le haut-parleur ou la commande **Musique**, puis réglez **Volume**. Sur téléphone, effectuez le geste dans la page active. Un appel, des écouteurs connectés ou la mise en arrière-plan peuvent changer ce que vous entendez.
-
-| Scène | Affectation d’origine | Indice à contrôler |
+| Sortie | Où la trouver | Usage |
 |---|---|---|
-| Accueil, Place, Grand Atelier | 01 · Winter Wonderland | Ambiance de la Place |
-| Maisons, jeux, Carnet, Studio | 02 · Calme de Noël | Passage en atmosphère calme |
-| Noël 2026 | 03 · Jingling Sleigh Bells | Veillée du 25 décembre, 18 s |
-| Nouvel An 2027 | 04 · Mobile et contrôle partout | Veillée du 1er janvier, 20 s |
+| PNG | Studio des Lumières, Studio des souhaits et créations du Grand Atelier selon leur commande | Image prête à emporter, avec la photo si elle était affichée. |
+| JSON de projet | Studio des Lumières → Portefeuille → **Exporter le projet éditable** | Permet de reprendre les réglages dans le Studio via **Importer une copie**. |
+| JSON de tentative | Table du Réseau → **Empreintes et sauvegarde** | Permet d’importer une tentative du Réseau. Ce fichier a un autre usage que le JSON du Studio. |
+| WAV | Famille **Souvenir musical** du Grand Atelier | Piste audio autonome que l’on peut conserver et écouter. |
 
-![Panneau public de Noël ouvert à sa date dans une session de démonstration locale](assets/noel.jpg)
+Le partage dépend du navigateur, du système et du contexte de sécurité. Si la feuille de partage ou l’application de courriel est indisponible, téléchargez le PNG ou le WAV et joignez-le vous-même. Une ouverture de la feuille de partage ne confirme ni l’envoi ni la réception.
 
-*Figure 13 · Horloge de test locale · Le panneau de Noël donne accès à la pause des effets et à la visite sans animation. Horloge simulée uniquement dans la séance locale illustrée.*
+Les données conservées restent liées au site, au profil et à l’appareil. Un changement d’adresse, le mode privé, un stockage refusé ou un effacement du site peuvent rendre une sauvegarde inaccessible. Le Village utilise le stockage du navigateur, sans sauvegarde dans un compte. Exportez une copie avant de changer de navigateur ou de nettoyer le stockage.
 
-### Quand une fête commence
+![Carte exportée à partir d’un souvenir du Réseau](../../images/v5/creation-exportee.jpg)
 
-L’horloge locale du navigateur reconnaît le 25 décembre 2026 et le 1er janvier 2027. La première visite visible de la journée déclenche la veillée correspondante, avec ses effets de fête et son ambiance musicale si l’audio a été activé. Le site vérifie aussi la date au retour d’un onglet. La fête vue est mémorisée sur l’appareil. **Revoir Noël** ou **Revoir le Réveillon** devient disponible après avoir vu la fête et atteint sa date.
+*Figure 11. Vérifiez le rendu du fichier téléchargé avec un prénom fictif avant une démonstration ou un partage public.*
 
-La préférence de mouvement réduit conserve une présentation calme. Une visite ultérieure ne rejoue pas automatiquement un spectacle déjà vu. Changer de thème dans le Village peut évoquer le Réveillon à toute époque. Pour montrer le spectacle à l’avance, Benjamin dispose de la projection privée dans le Bureau.
+<a id="fetes"></a>
+## 12 · Ambiances, mouvement et fêtes
 
-> **Bon à savoir** — La mélodie composée à l’établi est une création distincte des quatre ambiances enregistrées. Son téléchargement WAV se trouve dans la famille **Souvenir musical**.
+Le Village démarre sans son. Pour écouter, utilisez **Musique**, puis la pause ou le volume dans **Régler l’ambiance**. Les gestes importants donnent aussi un retour visuel. La Table propose des préférences pour les bruitages mécaniques et le carillon des fenêtres.
 
-<a id="ch14"></a>
+Le mode automatique suit la préférence du système. Réglez ensuite le mouvement dans le Village, ou utilisez les commandes de pause et la préférence des perles. Tabulation, Entrée et Échap permettent de parcourir les boutons et de quitter les scènes qui offrent cette commande. Les boutons de destination restent utilisables si la caméra est fixe. Le zoom et le lecteur d’écran peuvent profiter des libellés et des messages d’état.
 
-## 14 · Exporter et partager
+Les bandeaux du 25 décembre et du 1er janvier suivent l’heure de Toronto. Les spectacles automatiques ont leur propre horloge locale et leurs durées approuvées de 18 s pour Noël et 20 s pour le Nouvel An. Le lecteur public peut recevoir un signal éditorial distinct de 35 s ou de 45 s. La musique dépend de l’accord du visiteur et des règles de lecture du navigateur. Les captures du guide utilisent une horloge locale simulée.
 
-| Résultat souhaité | Où le fabriquer | Geste de sortie |
-|---|---|---|
-| Image de la carte | Studio, après vérification du cadrage | **Télécharger le PNG** |
-| Image d’un cadeau | Grand Atelier, étape Offrir, pièce emballée | **Télécharger le PNG** ou **Version imprimable PNG** |
-| Petite papeterie | Outils de papeterie du Studio ou de l’établi | Choisir signet, ex-libris ou étiquette, puis son PNG |
-| Son du souvenir musical | Grand Atelier, famille musicale | **Télécharger la mélodie WAV** |
-| Message seul | Studio | **Copier le message**, puis coller dans l’application choisie |
-| Envoi à préparer | Studio ou cadeau emballé | **Partager** si proposé, ou préparer le courriel |
+![Le bandeau de Noël, sur une recette en date simulée](../../images/v5/fete-noel.jpg)
 
-![Exemple de tirage du souvenir musical](assets/partition.jpg)
+*Figure 12. Noël en simulation locale. Le calendrier du site public n’a pas été modifié.*
 
-*Figure 14 · Exemple exporté en recette. Le PNG garde la partition visible. Le WAV se télécharge séparément pour l’écouter.*
+![Le bandeau du Nouvel An en date simulée](../../images/v5/fete-nouvel-an.jpg)
 
-### Vérifier le fichier qui partira
+*Figure 13. Le 1er janvier, les chiffres 2027 remplacent le compte à rebours.*
 
-Pour une carte avec portrait, regardez le rendu du médaillon en grand. Téléchargez le PNG puis ouvrez-le dans les téléchargements de votre appareil. Contrôlez l’orthographe, le cadrage et les marges. Pour une partition, ouvrez séparément le WAV et écoutez quelques secondes avant de le joindre. Une image PNG contient l’aspect visuel du cadeau. Le WAV contient le son.
+<a id="aide"></a>
+## 13 · Confidentialité, dépannage et glossaire
 
-Pour un courriel, la commande ouvre l’application disponible avec un texte préparé. Joignez vous-même le PNG ou le WAV si nécessaire. Le destinataire et l’envoi final se vérifient dans l’application de messagerie. Si le partage natif manque sur votre navigateur, utilisez le fichier téléchargé et le texte copié.
+**Confidentialité** donne le choix de contribuer au Carnet des visites. Le site compte les vues par section après accord. Refus, retrait et préférence d’exclusion sont distincts des sauvegardes de jeu. Les textes et photos personnels restent dans votre navigateur ou vos fichiers téléchargés. La V5 propose la création locale. La disponibilité d’un service IA historique séparé n’est pas attestée par ce manuel.
 
-> **Astuce** — Téléchargez la carte avant de fermer le Studio si vous avez ajouté une photo. Le fichier PNG garde les pixels du tirage même après la fermeture du navigateur.
-
-<a id="ch15"></a>
-
-## 15 · Garder et reprendre son travail
-
-![Les trois modes de conservation du Village](assets/memoire.svg)
-
-*Figure 15 · L’aventure tient un Carnet, le Studio un brouillon volontaire et le Grand Atelier une collection locale.*
-
-| Élément | Ce que vous retrouverez après rechargement |
+| Si vous voyez… | Essayez… |
 |---|---|
-| Aventure | Chapitres, choix, souhait, éclats, activités et matières selon la progression conservée. Les anciennes sauvegardes compatibles sont reprises. |
-| Studio | Champs du dernier brouillon enregistré sur cet appareil. La photo doit être choisie de nouveau. |
-| Atelier et Galerie | Paramètres des pièces volontairement conservées, leur titre, leurs mots et leur état de remise. |
-| Calendrier et ambiance | Fêtes déjà vues et préférences prises en charge. L’audio demande un geste à la nouvelle ouverture. |
+| Une maison fermée | **Reprendre le fil de l’aventure**, puis le prochain geste indiqué. |
+| Un plateau dense ou lent | Le mouvement réduit et les boutons de commandes. Une réserve de performance demeure pour la Table dans WebKit Windows sur grand écran. |
+| Une photo absente après reprise | Sélectionnez le fichier à nouveau. Le JSON garde les réglages, le PNG garde l’image exportée. |
+| Un projet absent | Revenez au même site et au même profil. Importez la copie JSON si elle a été exportée. |
+| Un partage indisponible | Téléchargez le fichier puis partagez-le depuis votre appareil. |
+| Aucune musique | Activez **Musique** d’un geste et contrôlez la sortie audio de l’appareil. |
 
-### Vérification avant de quitter
+**Empreinte** · tracé inscrit après validation d’un réseau. **Graine** · numéro qui permet de retrouver un défi libre. **Portefeuille** · projets éditables conservés dans le Studio. **Galerie** · souvenirs et créations de la visite. **Matière** · élément obtenu en validant une découverte.
 
-- [ ] Mon dernier geste apparaît dans le Carnet.
-- [ ] J’ai gardé le brouillon ou conservé la pièce que je souhaite rouvrir.
-- [ ] J’ai ouvert le fichier exporté si je souhaite garder la photo ou offrir le souvenir.
+WebKit Windows a été testé localement. La recette sur iPhone physique reste à faire. La Table emploie des formes graphiques de secours pour plusieurs éléments. La collection photographique définitive reste à venir.
 
-Ouvrez le Carnet, repérez le dernier geste accompli et le nombre de créations. Au Studio, enregistrez le brouillon. À l’établi, conservez explicitement la pièce. Pour une création importante, gardez également le fichier exporté. À la prochaine visite, reprenez sur la même adresse, le même profil et le même appareil.
-
-Un navigateur privé ou un stockage refusé peut permettre de continuer pendant la session sans retrouver le travail après fermeture. Si l’interface signale une saturation ou une collection illisible, gardez la page ouverte et exportez ce qui est encore visible. Effacer les données du site emporte les sauvegardes locales. **Effacer le brouillon enregistré** concerne le Studio. La remise à zéro de l’aventure est une opération distincte.
-
-<a id="ch16"></a>
-
-## 16 · Visiter à sa façon
-
-### Clavier et lecture
-
-Utilisez **Tab** et **Maj + Tab** pour parcourir les commandes, **Entrée** ou **Espace** pour activer un bouton. Les repères des lieux ont un nom. Dans les jeux, les rotations possèdent des boutons, les cloches une partition visible et le Chalet un mode descriptif. Dans une fenêtre, utilisez sa commande de fermeture ou **Échap**, puis reprenez depuis le contrôle qui l’a ouverte. Le mode de lecture du Studio aide à contrôler les mots indépendamment du dessin.
-
-![Deux cadrages du bandeau du Village sur ordinateur et téléphone](assets/navigation.jpg)
-
-*Figure 16 · Recette publique · Le bandeau d’entrée dans deux largeurs de la recette publique. Sur téléphone, repérez les commandes à leur libellé et à leur icône.*
-
-### Mouvement, petit écran et grossissement
-
-| Besoin | Réglage ou geste | Résultat à observer |
-|---|---|---|
-| Limiter les animations | Préférence de mouvement réduit du système ou **Sans animation** dans l’expérience | Visite plus calme, pont entre deux haltes fixes |
-| Lire une carte sur téléphone | **Voir l’aperçu**, puis **Modifier les textes et la photo** | Passer du tirage aux champs sans chercher la bonne zone |
-| Grossir sur ordinateur | Régler le zoom du navigateur à 200 % | Les commandes se redistribuent. Faire défiler pour atteindre la suite |
-| Jouer en silence | Laisser l’audio coupé | Notes, états de progression et indices restent lisibles |
-
-La recette canonique du 20 novembre couvre le clavier, le focus, le mouvement réduit, le zoom natif 200 % et les largeurs de 320, 390, 768, 1024 et 1440 pixels. Ces contrôles portent sur les écrans et navigateurs de la recette. La sortie audio physique et les feuilles de partage varient selon l’appareil.
-
-> **Astuce** — Si une commande sort du cadre, faites d’abord défiler l’intérieur de la fenêtre ouverte. Pour retrouver un lieu après fermeture, passez par son entrée dans le Carnet.
-
-<a id="ch17"></a>
-
-## 17 · Questions fréquentes et dépannage rapide
-
-| Problème | Cause possible | Action à effectuer |
-|---|---|---|
-| La musique reste muette à l’ouverture | La visite commence en silence. Le navigateur attend un geste. | Touchez la commande **Musique** dans la page active, puis montez **Volume**. |
-| Le mobile reste silencieux après activation | Volume média trop bas, écouteurs connectés ou lecture suspendue après un appel. | Vérifiez la sortie audio du téléphone. Revenez à l’onglet et réactivez la musique. |
-| Le pont passe directement à la rive opposée | **Sans mouvement** ou la préférence du système utilise deux haltes fixes. | Continuez depuis la halte. Pour revoir le film, vérifiez le réglage de mouvement. Après une panne, utilisez **Réessayer la traversée filmée**. |
-| Une progression semble absente | Autre profil, autre adresse, navigation privée ou stockage refusé. | Rouvrez la même adresse dans le même profil. Consultez **Carnet** pour l’aventure, **Studio** pour le brouillon enregistré et **Galerie** pour le cadeau conservé. |
-| La carte ou le cadeau reste introuvable | La dernière création a été prévisualisée ou conservée sur l’appareil, sans téléchargement. | Au Studio, choisissez **Télécharger le PNG**. À l’établi, passez par **Offrir** et emballez le cadeau. Ouvrez le PNG depuis les téléchargements. |
-| La variante IA distante ne répond pas | Service temporairement fermé, délai dépassé ou quota atteint. | Continuez avec la proposition locale. Relisez-la avant de l’appliquer, puis gardez le brouillon ou exportez le résultat. |
-
-![Repères de dépannage pour le son, le pont et la reprise](assets/reperes-depannage.png)
-
-*Figure 17 · Trois détails des interfaces. De gauche à droite, la commande audio, les options du pont et la reprise dans le Carnet.*
-
-### Où regarder en premier ?
-
-**Son** · Retrouvez le haut-parleur sur la [figure de l’accueil](#ch02). **Pont** · Les deux commandes du film figurent dans le [chapitre de la traversée](#ch06). **Reprise** · Le [schéma des sauvegardes](#ch15) distingue aventure, brouillon et collection.
-
-**Mon jeu reste fermé.** Le Carnet indique le prochain geste. Une découverte facultative se termine avec **Confier cette découverte**. Pour jouer à nouveau, rouvrez sa ligne dans le Carnet.
-
-<a id="ch18"></a>
-
-## 18 · Les mots du Village
-
-| Mot | Sens dans le Village |
-|---|---|
-| Carnet | Registre de la progression, des lieux et des matières de cette visite. |
-| Matière | Trace d’un geste réussi, comme le cachet, le cristal ou le ruban. |
-| Studio | Espace où composer une carte, y intégrer une photo et enregistrer un brouillon. |
-| Établi | Surface du Grand Atelier où fabriquer, finir et emballer un cadeau. |
-| Galerie | Accès aux créations du Grand Atelier conservées sur l’appareil. |
-| Variante | Nouvelle interprétation d’une pièce. La commande dédiée garde l’original lorsque vous enregistrez la nouvelle création. |
-| Proposition | Texte ou finition que vous examinez avant de l’appliquer. |
-| Brouillon | Travail que vous conservez pour le reprendre. |
-| Aperçu | Représentation du résultat avant téléchargement ou partage. |
-| Export | Fichier produit sur l’appareil. PNG pour une image, WAV pour une mélodie. |
-| Staging | Village de test privé où le propriétaire éprouve une édition. |
-| Preview | Canal public de vérification d’une version préparée par le propriétaire. |
-| Production | Village canonique ouvert aux visiteurs. |
-| Version | État identifié d’un contenu. Le Bureau fixe le contenu éditorial pour la durée d’une visite. |
-
-### Avant d’éteindre la lanterne
-
-Vérifiez votre dernière matière dans le Carnet, rouvrez la création que vous souhaitez conserver et regardez une fois le fichier exporté. Le visiteur repart alors avec deux choses distinctes, une aventure qu’il peut reprendre au même endroit et un souvenir qu’il peut offrir.
-
-*Le Village des Lumières · Conception du projet par Benjamin Aganze M. · Édition de novembre 2026.*
+**Crédits** · Conception et photographies originales du Village, Benjamin Aganze M. Inter et Instrument Serif sont distribuées sous OFL. Les textures du pont et les autres apports sont détaillés dans les [licences](../../../LICENSES.md). Pour une lecture hors ligne, conservez le dossier `docs/` et ses images ou utilisez le PDF autonome.

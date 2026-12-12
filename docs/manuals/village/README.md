@@ -1,13 +1,11 @@
 # Manuel officiel du Village des Lumières
 
-**Édition finale 1.1 · 20 novembre 2026 · 21 pages.** Benjamin Aganze M. a conçu le Village des Lumières. Ce guide présente les douze activités, le Carnet, le pont, les créations du Studio et leurs exports.
+**Édition 2.0 · Village V5 · Décembre 2026 · 15 pages.** Benjamin Aganze M. a conçu le Village. Cette édition accompagne les seize expériences, les Studios, les cadeaux et la reprise des créations.
 
-[Lire le PDF](MANUEL_VILLAGE.pdf) · [Télécharger le dossier puis ouvrir le HTML](MANUEL_VILLAGE.html) · [Modifier la source Markdown](MANUEL_VILLAGE.md) · [Couverture](assets/couverture.jpg)
+[PDF imprimable](MANUEL_VILLAGE.pdf) · [HTML](MANUEL_VILLAGE.html) · [Markdown](MANUEL_VILLAGE.md) · [Galerie](../../images/GALERIE_V5.md)
 
-Le démarrage rapide se trouve en page 3. Le tableau de dépannage et ses trois détails d’interface figurent au chapitre 17. Le PDF est autonome. Pour lire le HTML hors ligne, gardez les répertoires `assets/` et `lecture/` à côté du fichier. Le sous-dossier `lecture/` contient les fontes Inter et Instrument Serif, leurs notices OFL, la lanterne et la feuille de style.
+Le PDF A4 contient le sommaire cliquable et les illustrations. Pour lire le HTML hors ligne, téléchargez le dépôt et ouvrez le fichier depuis ce dossier. Il charge ses fontes dans `lecture/` et les illustrations dans `docs/images/v5/`. Les navigateurs peuvent afficher la source HTML directement sur GitHub. Ouvrez le fichier téléchargé pour lire la page mise en forme.
 
-La couverture originale porte le millésime de la première édition. Les folios intérieurs et les sources indiquent la révision éditoriale 1.1. Les indications saisonnières et les fonctionnalités décrites correspondent à la date de référence.
+Le Markdown est la source éditoriale. Pour générer le HTML, utilisez Python 3 avec `markdown-it-py`, puis exécutez `python docs/manuals/village/generer-html.py` depuis la racine du dépôt. Pour l’impression, ouvrez le HTML dans Chromium, choisissez A4 et activez les graphiques d’arrière-plan. L’édition PDF officielle a été produite avec les styles d’impression et les styles de page du HTML, dont les folios.
 
-## Illustrations et crédits
-
-Les vues, schémas et extraits illustrent le Village public et ses parcours de démonstration. La partition présentée dans la section des exports est un tirage du moteur public du Village. L’exemple de carte utilise les données fictives de la recette. Le guide reprend le décor du Village, sa marque et les rendus du pont. Les textures Rock 01, Snow 01 et Snow 02 de Rob Tuytel proviennent de Poly Haven (CC0). Les conditions détaillées figurent au [registre des licences du projet](https://github.com/benjamin-aganze/le-village-des-lumieres/blob/main/LICENSES.md). Les notices des fontes sont jointes dans ce dossier.
+Les parties et les créations utilisent des textes fictifs. Les bandeaux saisonniers ont été capturés avec une horloge simulée à Toronto. Les notices d’Inter et d’Instrument Serif sont jointes dans `lecture/`. Les crédits d’images, du pont et du son figurent dans le [registre des licences](../../../LICENSES.md).

@@ -1,5 +1,9 @@
 # Médias et fichiers de police
 
+## Galerie V5 et replis photographiques
+
+Les vues de documentation résident sous `docs/images/v5/` et accompagnent le manuel, en dehors du paquet public du jeu. Les JPEG des trois miniatures rejoignent les cadrages AVIF des mêmes décors en 640 × 360. Les formes de secours du plateau relèvent du dessin et de la mise en scène. La collection photographique définitive reste à venir. [Galerie](images/GALERIE_V5.md) · [Licences](../LICENSES.md)
+
 Les tailles sont exprimées en octets. Les empreintes identifient les fichiers distribués. [Conditions par famille](../LICENSES.md).
 
 | Fichier | Provenance | Octets | SHA-256 |

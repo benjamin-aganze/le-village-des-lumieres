@@ -1,3 +1,7 @@
+## 12 décembre 2026 · V5 publiée
+
+Le Village public inclut les seize expériences et les outils de création. La vitrine et le manuel 2.0 documentent la version effectivement publiée. Le plateau actuel a été accepté. iPhone physique, performance WebKit Windows desktop, collection photographique définitive et conservation durable des photos personnelles restent à suivre. [Manuel](manuals/village/README.md)
+
 ## 4 décembre 2026
 
 Guirlande festive publiée. [Réception, mesures et rollback](GUIRLANDE_PUBLICATION.md).

@@ -1,5 +1,9 @@
 # Présentation pour Festive.js 2026
 
+## Édition publique V5
+
+Le 12 décembre 2026, la V5 a ajouté quatre jeux, des empreintes et un second Studio accessible dès l’accueil. Les douze activités, le Grand Atelier, le Carnet et les fêtes restent au cœur de la visite. Benjamin Aganze M. a conçu le Village. [Visiter](https://le-village-des-lumieres.pages.dev/) · [Vitrine](../README.md) · [Manuel officiel](manuals/village/README.md)
+
 **Le Village des Lumières, une création originale de Benjamin Aganze M.**
 
 Benjamin Aganze M. a imaginé, conçu, écrit et dirigé l’expérience. Il a défini les fonctionnalités, orienté la photographie, la musique et les parcours, coordonné le développement, évalué les propositions et validé les versions publiées.
