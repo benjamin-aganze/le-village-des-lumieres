@@ -1,0 +1,58 @@
+#vdl-creative{--paper:#152735;--line:#a4875e;box-sizing:border-box;width:min(1080px,97vw);max-height:94dvh;padding:clamp(12px,2vw,28px);background:var(--paper);color:#fff4df;border:1px solid var(--line);border-radius:20px;font-family:"Plus Jakarta Sans",sans-serif;overflow:auto}
+#vdl-creative::backdrop{background:#101825e8}
+#vdl-creative header{position:relative;isolation:isolate;overflow:hidden;padding:16px 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;background:#482533}
+#vdl-creative h1{font:clamp(32px,5vw,64px)/1 "Instrument Serif",Georgia,serif;margin:.25em 0}
+#vdl-creative .creative-light{position:absolute;inset:0;overflow:hidden;z-index:-1}
+#vdl-creative .vdl-field{position:absolute;inset:-42%;background:var(--field-img) center/cover;animation:vdl-orbit 16s ease-in-out infinite}
+#vdl-creative [data-still=true] .vdl-field{animation:none}
+.creative-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(255px,1fr);gap:24px;margin-top:18px}
+.creative-grid figure{margin:0;text-align:center;align-self:start;position:sticky;top:0}.creative-grid canvas{max-width:100%;max-height:64dvh;width:auto;height:auto;box-shadow:0 5px 18px #060e18}.creative-grid figcaption{font-size:.84rem;margin:.5rem}
+#vdl-creative :is(nav,footer){display:flex;gap:6px;flex-wrap:wrap;margin:.6rem 0}
+#vdl-creative label{display:block;margin:.5rem 0}#vdl-creative :is(input,select,textarea){display:block;width:100%;box-sizing:border-box;padding:8px;background:#fff4dc;color:#261e1d;border:1px solid #846f57;font:inherit;border-radius:8px;min-height:44px}
+#vdl-creative button,#passage-v5 [data-editions-village],#vdl-reseau button{min-height:44px;border-radius:12px}
+#vdl-creative button{padding:.45rem .8rem;color:#fff1d6;background:#294355;border:1px solid #a88c66;font:inherit}
+#vdl-creative :is([aria-pressed=true],[data-png]){background:#ecd3a3;color:#32231c;box-shadow:inset 0 0 0 2px #f9eacf,inset 0 0 0 3px #a88759}
+#vdl-creative :focus-visible{outline:3px solid #ffe28b;outline-offset:2px}
+#vdl-creative [hidden]{display:none!important}#vdl-creative button:disabled{opacity:.55}
+@media(max-width:680px){#vdl-creative{width:100vw;max-height:97dvh}.creative-grid{grid-template-columns:minmax(0,1fr);gap:5px}.creative-grid figure{position:relative}.creative-grid canvas{max-height:33dvh}#vdl-creative header{padding:8px 12px}#vdl-creative nav button{flex:1 1 auto}}
+
+
+#vdl-creative .creative-light{--field-img:url('/v5/design-system/media/noel.webp')}
+@keyframes edition-orbite{0%,100%{transform:translate(-9%,3%) rotate(-12deg) scale(1.08)}50%{transform:translate(9%,-4%) rotate(19deg) scale(1.17)}}
+@keyframes edition-pulsation{0%,100%{opacity:.65}55%{opacity:1}}
+#vdl-creative .creative-light .vdl-field,.village-champ .vdl-field{position:absolute;inset:-42%;background:var(--field-img) center/cover;animation:edition-orbite 15s ease-in-out infinite,edition-pulsation 9s ease-in-out infinite}
+.village-encre{position:relative;isolation:isolate;overflow:hidden;background:#1b2733;color:#fff4dc;padding:.65em .85em;border-radius:16px}
+.village-champ{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.village-champ[data-palette=givre]{--field-img:url('/v5/design-system/media/givre.webp')}
+.village-champ[data-palette=laiton]{--field-img:url('/v5/design-system/media/laiton.webp')}
+.village-champ[data-palette=noel]{--field-img:url('/v5/design-system/media/noel.webp')}
+.village-champ[data-palette=nuit]{--field-img:url('/v5/design-system/media/nuit.webp')}
+#vdl-creative .creative-light[data-still=true] .vdl-field,.village-champ[data-still=true] .vdl-field{animation:none}
+[data-editions-village]{border-radius:12px;min-height:44px;padding:.6rem 1rem;background:#283c47;color:#fff2d9;border:1px solid #ac9365}
+
+#passage-v5{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+#vdl-reseau .entete,.atelier-controls,.studio-preview-wrap{border-radius:18px}
+#vdl-reseau .console .outils button:first-child,#vdl-creative [data-png]{position:relative;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){html:not([data-effects=off]):not([data-effects=reduced]):not([data-ambience-paused=true]) #vdl-creative [data-png]:after{content:"";position:absolute;inset:-80% -15%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#fff8 50%,transparent 57%);animation:edition-reflet 6s ease-in-out infinite}}
+@keyframes edition-reflet{0%,45%{transform:translateX(-115%)}78%,100%{transform:translateX(115%)}}
+
+#editions-accueil{text-align:center;margin:.5rem auto 1rem}
+
+#vdl-creative .creative-light .vdl-field,.village-champ .vdl-field{inset:-95% -40%;mask-image:radial-gradient(ellipse at center,#000 35%,transparent 72%)}
+
+#hero-title.village-encre{display:inline-block;max-width:100%;padding:.12em .16em .16em;color:#fff2df}
+#hero-title>.village-champ{display:block;position:absolute;inset:0;overflow:hidden}
+#vdl-reseau .plan{box-shadow:inset 0 0 0 2px #a99164,inset 0 0 0 5px #403225,0 5px 12px #080c1666}
+#vdl-reseau .instrument-grid[data-instrument=coffret] button:not(:disabled):focus-visible{outline:3px solid #f7dfb6;outline-offset:-4px}
+#vdl-reseau [data-orders] label{position:relative;padding-right:1rem;border-top:1px solid #c6ae88;box-shadow:0 2px 4px #1d121a44}
+@media(max-width:680px){#grand-atelier .atelier-actions{display:flex;gap:6px;flex-wrap:wrap}#grand-atelier .atelier-actions button{min-height:44px}}
+
+#vdl-creative header>div:nth-child(2){flex:1}#vdl-creative header{gap:8px}
+.creative-grid{grid-template-columns:minmax(105px,.35fr) minmax(0,1.7fr) minmax(255px,1fr);align-items:start}
+#vdl-creative .creative-grid>nav{display:grid;gap:8px}.creative-grid>nav button{text-align:start}
+@media(max-width:780px){.creative-grid{grid-template-columns:minmax(0,1fr)}#vdl-creative .creative-grid>nav{display:flex;flex-wrap:wrap;order:1}.creative-grid>section{order:2}#vdl-creative header{flex-wrap:wrap}#vdl-creative header>div:nth-child(2){min-width:45%}}
+
+html[data-creative-active] .app-shell{display:none!important}
+html[data-creative-active] body>dialog[open]:not(#vdl-creative){visibility:hidden}
+html[data-creative-active] body>:not(#vdl-creative) *,html[data-creative-active] body>:not(#vdl-creative) ::before,html[data-creative-active] body>:not(#vdl-creative) ::after{animation-play-state:paused!important}
+#vdl-creative .creative-light{contain:strict}

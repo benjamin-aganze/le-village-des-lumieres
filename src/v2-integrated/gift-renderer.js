@@ -1,7 +1,10 @@
 'use strict';
 window.VillageGiftRenderer=(()=>{
  const cache=new Map(),colors={warm:['#13201e','#fde4a5','#fffbef'],ruby:['#711a31','#e8c47d','#fff7e7'],frost:['#142a3a','#b9dbe5','#f4faf8']};
- async function image(name){if(!cache.has(name))cache.set(name,(async()=>{const i=new Image();i.src=`v2-integrated/assets/${name}-desktop.avif`;try{await i.decode();return i;}catch{return null;}})());return cache.get(name);}
+ async function image(name){if(!cache.has(name))cache.set(name,(async()=>{const i=new Image();i.src=`v2-integrated/assets/${name}-desktop.avif`;try{await i.decode();return i;}catch{
+  const retry=window.VillagePhotoFallback?.(i.src);if(!retry)return null;
+  i.src=retry;try{await i.decode();return i;}catch{return null;}
+ }})());return cache.get(name);}
  function cover(c,im,x,y,w,h){if(!im){c.fillStyle='#172629';c.fillRect(x,y,w,h);return;}const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s;c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h);}
  function lines(c,text,width){const result=[];for(const para of String(text).split('\n')){let line='';for(const char of para){if(c.measureText(line+char).width>width&&line){const split=line.lastIndexOf(' ');if(split>0&&char!==' '){result.push(line.slice(0,split));line=line.slice(split+1)+char;}else{result.push(line);line=char;}}else line+=char;}result.push(line);}return result;}
  function block(c,text,x,y,width,size=34,color='#152127',max=900,font='Georgia'){let rows;do{c.font=`${size}px ${font}`;rows=lines(c,text,width);if(y+(rows.length-1)*size*1.35<=max)break;size-=1;}while(size>=12);if(size<12)throw Error('Ce texte dépasse la place disponible. Réduisez les sauts de ligne ou choisissez une autre composition ; aucun mot n’a été supprimé.');c.fillStyle=color;for(const line of rows){c.fillText(line,x,y);y+=size*1.35;}return y;}

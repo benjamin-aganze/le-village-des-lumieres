@@ -626,7 +626,8 @@ window.VillageScene=(()=>{
   if(!cache.has(key)){
    const image=native?opening:new Image();
    if(!native)image.src=url;
-   cache.set(key,image.decode().then(()=>{evidence.media.push(key);return url;}).catch(error=>{cache.delete(key);throw error;}));
+   const decode=window.VillagePhotoDecode ? window.VillagePhotoDecode(image) : image.decode().then(()=>image.currentSrc||image.src);
+   cache.set(key,decode.then(source=>{evidence.media.push(source);return source;}).catch(error=>{cache.delete(key);throw error;}));
   }
   return cache.get(key);
  }

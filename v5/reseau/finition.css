@@ -1,0 +1,186 @@
+/* Les champs restent dans les surfaces éditoriales. Les médiums gardent leurs propres calques. */
+#vdl-reseau .entete .vdl-field {
+  inset: -30% -16%;
+  background-size: 100% 100%;
+  animation: vdl-orbit var(--drift-time) ease-in-out var(--phase) infinite, edition-pulsation 9s ease-in-out infinite;
+}
+#vdl-reseau .entete .chroma { mask-image: none; }
+#vdl-reseau .chroma[data-still="true"] .vdl-field { animation: none; }
+#vdl-reseau [data-outside-view] .stream,
+#vdl-reseau [data-outside-view] .vdl-field { animation-play-state: paused; }
+#grand-atelier #atelier-title.village-encre {
+  color: #fff0d8;
+  -webkit-text-fill-color: currentColor;
+  background-color: #201c24;
+}
+#grand-atelier #atelier-title .village-champ { opacity: .32; }
+#vdl-reseau .titre {
+  color: #fff1db;
+}
+#vdl-reseau .plan {
+  box-shadow: inset 0 0 0 2px #c09a60, inset 0 0 0 5px #3a261f, 0 8px 20px #11101988;
+}
+#vdl-reseau .pipe .tube { stroke: #8b6e49; }
+#vdl-reseau .pipe.live .tube { stroke: #583b23; }
+#vdl-reseau .instrument-grid[data-instrument=prisme] > button {
+  background-image: linear-gradient(140deg, #101a2190, #ddfaff50 43%, #efffff76 47%, #42596950 50%, #12243190 70%);
+  border-color: #dbbc84;
+}
+#vdl-reseau .instrument-grid[data-instrument=coffret] > button {
+  background-image: repeating-linear-gradient(45deg, transparent 0 2px, #fff1be25 3px, transparent 4px), linear-gradient(110deg,#130a0a30,transparent 23% 76%,#130a0a66);
+}
+#vdl-reseau [data-orders] label {
+  background: #f5e7c8;
+  border: 1px solid #ba9b6c;
+  border-inline-start: 5px solid #87483b;
+  border-radius: 4px 10px 10px 4px;
+}
+#vdl-reseau [data-orders] label::first-line { font-weight: 700; }
+#vdl-reseau :is([data-do=finish],[data-do=compose],[data-check],[data-editer]),
+#passage-v5 [data-v5-entry], #editions-accueil button, #vdl-creative [data-png] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 46px;
+  border: 1px solid #553d27;
+  border-radius: 13px;
+  background-color: #f1d7a3;
+  color: #2c2118;
+  box-shadow: inset 0 0 0 2px #fff4d9, inset 0 0 0 3px #9b7951;
+  font-weight: 700;
+}
+#vdl-reseau :is([data-do=compose],[data-check],[data-editer])::after,
+#editions-accueil button::after {
+  content: "↗";
+  display: inline-grid;
+  place-items: center;
+  margin-left: .55em;
+  inline-size: 1.35em;
+  block-size: 1.35em;
+  background: #fff3d9;
+  border-radius: 50%;
+}
+#vdl-reseau .outils button:not(:disabled):active,
+#vdl-creative button:not(:disabled):active { transform: translateY(1px); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-effects=off]):not([data-effects=reduced]):not([data-ambience-paused=true]) #vdl-reseau :is([data-do=finish],[data-editer]):not(:disabled) {
+    background-image: linear-gradient(110deg, transparent 40%, #fff7e3b0 50%, transparent 60%);
+    background-size: 240% 100%;
+    animation: reflet-laiton 7s ease-in-out infinite;
+  }
+}
+@keyframes reflet-laiton { 0%, 50% { background-position: 100%; } 80%, 100% { background-position: 0%; } }
+#vdl-creative [data-photo-notice] {
+  padding: .65em .8em;
+  border-inline-start: 3px solid #edc17f;
+  background: #263746;
+  color: #fff2dc;
+}
+
+/* The texture already fades to alpha zero on all four edges. */
+#vdl-creative .creative-light .vdl-field,
+.village-champ .vdl-field {
+  inset: -36% -16%;
+  background-size: 100% 100%;
+  mask-image: none;
+}
+
+/* Le bandeau partage une seule lumière entre titre, récit et progression.
+   Le champ absolu est peint au niveau -1 dans le bandeau, sous toute l’encre.
+   Les titres des dialogues conservent leur propre contexte isolé. */
+.hero[data-editorial-home] {
+  position: relative;
+  isolation: isolate;
+}
+.hero[data-editorial-home] #hero-title.village-encre {
+  position: static;
+  isolation: auto;
+  z-index: auto;
+  overflow: visible;
+  background: radial-gradient(ellipse closest-side, #1017217a 35%, transparent 100%);
+}
+
+/* Réserves locales à bords diffus, sans déplacer les commandes. */
+.hero[data-editorial-home] .hero-copy .eyebrow {
+  border-radius: 9px;
+  width: fit-content;
+  max-width: 100%;
+  color: #ffdfab;
+  background-color: #131923a6;
+  box-shadow: 0 0 18px 13px #131923a6;
+}
+.hero[data-editorial-home] .progress-panel {
+  background-color: #141c2a66;
+  box-shadow: 0 0 22px 16px #141c2a66;
+}
+.hero[data-editorial-home] .progress-panel :is(.progress-kicker, .progress-caption, .progress-line span) {
+  color: #f4efdf;
+  opacity: 1;
+}
+.hero[data-editorial-home] .hero-copy :is(#hero-description, #hero-action) {
+  color: #fff8e9;
+  background-color: #10172466;
+  box-shadow: 0 0 20px 15px #10172466;
+}
+
+/* Accueil : seul le champ décoratif s'efface au contact de la guirlande. */
+.hero[data-editorial-home] .village-champ {
+  mask-image: linear-gradient(transparent, #0002 12%, #000b 32%, #000 50%);
+}
+
+/* Les nappes se prolongent sous les deux accès, puis s’effacent avant les miniatures. */
+#passage-v5, #editions-accueil {
+  position: relative;
+  z-index: 1;
+}
+.app-shell .chapter-index {
+  isolation: isolate;
+}
+.chapter-index .index-heading::before, .chapter-index .index-heading::after {
+  content: "";
+  position: absolute;
+  inset: -214px 0 -36px;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(18px);
+  mask-image: linear-gradient(transparent, black 15%, black 69%, transparent);
+  background:
+    radial-gradient(ellipse 43% 50% at 23% 30%, #b19a78, transparent 80%),
+    radial-gradient(ellipse 43% 53% at 76% 66%, #784941, transparent 85%);
+  opacity: .09;
+}
+.chapter-index .index-heading::after {
+  background:
+    radial-gradient(ellipse 48% 48% at 74% 25%, #7596ae, transparent 83%),
+    radial-gradient(ellipse 50% 48% at 25% 70%, #485a8c, transparent 80%);
+}
+@keyframes souffle-maisons {
+  from { transform: translateX(-3%) scaleX(.92); opacity: .05; }
+  to   { transform: translateX(3%) scaleX(.92); opacity: .135; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-effects="off"], [data-effects="reduced"], [data-ambience-paused="true"]) .chapter-index .index-heading::before {
+    animation: souffle-maisons 12s ease-in-out infinite alternate;
+  }
+  html:not([data-effects="off"], [data-effects="reduced"], [data-ambience-paused="true"]) .chapter-index .index-heading::after {
+    animation: souffle-maisons 15s ease-in-out -3s infinite alternate-reverse;
+  }
+}
+.app-shell .recovery-settings {
+  background-image: linear-gradient(var(--village-ground), transparent 54px);
+}
+
+/* Original AVIF au premier plan, JPEG de la même photo en dessous.
+   Le chargement différé reste géré par data-await-photos. */
+.chapter-index:not([data-await-photos]) [data-recovery-chapter=wishes] .card-art {
+  background-image: var(--media-post-thumb, url('/v2-integrated/assets/post-thumb.avif')),
+    url('/v5/reseau/photos/post-thumb.jpg');
+}
+.chapter-index:not([data-await-photos]) [data-recovery-chapter=snow] .card-art {
+  background-image: var(--media-workshop-thumb, url('/v2-integrated/assets/workshop-thumb.avif')),
+    url('/v5/reseau/photos/workshop-thumb.jpg');
+}
+.chapter-index:not([data-await-photos]) [data-recovery-chapter=gifts] .card-art {
+  background-image: var(--media-chalet-thumb, url('/v2-integrated/assets/chalet-thumb.avif')),
+    url('/v5/reseau/photos/chalet-thumb.jpg');
+}
