@@ -15,7 +15,7 @@ function entry(container,label,action){
 const passage=document.createElement('nav');
 passage.id='passage-v5';passage.setAttribute('aria-label','Rejoindre les Échoppes');
 document.querySelector('#village').after(passage);
-entry(passage,'Passage des Échoppes · Le Réseau des Lumières →',hashStreet);
+entry(passage,'Passage des Échoppes · Le Réseau des Lumières',hashStreet);
 passage.firstChild.className='primary-link';
 const adventure=document.querySelector('#adventure-dialog');
 function links(){

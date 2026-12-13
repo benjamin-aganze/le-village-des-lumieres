@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const types={html:'text/html; charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',jpg:'image/jpeg',avif:'image/avif',woff2:'font/woff2',webp:'image/webp',png:'image/png',mp4:'video/mp4',mp3:'audio/mpeg'};
+const types={html:'text/html; charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',svg:'image/svg+xml',json:'application/json',jpg:'image/jpeg',avif:'image/avif',woff2:'font/woff2',webp:'image/webp',png:'image/png',mp4:'video/mp4',mp3:'audio/mpeg'};
 const server=http.createServer(async(req,res)=>{
  try{
   const u=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

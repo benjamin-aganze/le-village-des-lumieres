@@ -16,6 +16,21 @@ function mountLinks(){
 for(const id of ['grand-atelier','adventure-dialog']){const el=document.getElementById(id);if(el)new MutationObserver(mountLinks).observe(el,{subtree:true,childList:true});}
 mountLinks();
 
+function protectHomeButtonInk(button, direction){
+ if(!button)return;
+ const ink=document.createElement('span');
+ ink.className='vdl-cta-ink';
+ ink.textContent=button.textContent.trimEnd();
+ const arrow=document.createElement('span');
+ arrow.className='vdl-cta-direction';
+ arrow.setAttribute('aria-hidden','true');
+ arrow.textContent=direction;
+ ink.append(arrow);
+ button.replaceChildren(ink);
+}
+protectHomeButtonInk(document.querySelector('#passage-v5 > button'), '→');
+protectHomeButtonInk(document.querySelector('#editions-accueil > button'), '↗');
+
 const fields=new Map();
 function dress(){
  const live=new Map();

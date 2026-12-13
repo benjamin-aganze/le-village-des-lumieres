@@ -139,3 +139,8 @@ v5/reseau/storage.mjs
 v5/reseau/studio-final.mjs
 v5/reseau/tirage.mjs
 v5/reseau/village-final.mjs
+site/v2-integrated/assets/icons/lucide/LICENSE
+site/v2-integrated/assets/icons/lucide/gift.svg
+site/v2-integrated/assets/icons/lucide/mail.svg
+site/v2-integrated/assets/icons/lucide/snowflake.svg
+site/v2-integrated/assets/icons/lucide/tree-pine.svg

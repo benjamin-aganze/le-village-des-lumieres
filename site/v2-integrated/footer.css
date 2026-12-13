@@ -149,7 +149,6 @@
 .chapter-index .index-heading p,.place-intro {text-wrap:pretty}
 .chapter-index .index-heading p {font:400 clamp(15px,1.15vw,18px)/1.6 var(--font-body)}
 .village-section .scene-destinations .spot {gap:10px;font:600 clamp(14px,1.1vw,17px)/1.35 var(--font-heading)}
-.scene-destinations .spot svg {width:23px;height:23px;flex:none;fill:none;stroke:#dfc28d;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:600px){.app-shell .countdown {flex-direction:column;align-items:stretch}.app-shell #countdown-values {flex:auto}}
 @media(prefers-reduced-motion:no-preference){html:not([data-effects=off]) .countdown::before {animation:veille-perlee 8s ease-in-out infinite alternate}}
 @keyframes veille-perlee {to{transform:translateY(6px);opacity:.68}}
@@ -227,7 +226,6 @@
 .pearl-option {display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
 .pearl-option input {width:20px;height:20px;accent-color:#ddc18e}
 .pearl-option small {display:block;font:400 13px/1.5 var(--font-body);color:#d6cfc3}
-.village-section .scene-destinations .spot:is(:hover,:focus-visible,:active) svg {stroke:#ffedc5;filter:drop-shadow(0 0 3px #eec67c75)}
 @media(max-width:600px){
  .app-shell .countdown {min-height:145px;gap:12px}
  .app-shell .countdown:is([data-feast=christmas],[data-feast=newyear]) {min-height:168px}
@@ -257,4 +255,22 @@
 }
 @media(min-width:389px) and (max-width:500px){
  .hero .hero-copy #hero-title em {font-family:"Instrument Serif","Village Serif de secours",serif}
+}
+.scene-destinations .spot-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  flex: none;
+  background: #dfc28d;
+  mask: var(--vdl-spot-icon) center / contain no-repeat;
+}
+.scene-destinations .spot-wishes { --vdl-spot-icon: url("assets/icons/lucide/mail.svg"); }
+.scene-destinations .spot-snow { --vdl-spot-icon: url("assets/icons/lucide/snowflake.svg"); }
+.scene-destinations .spot-gifts { --vdl-spot-icon: url("assets/icons/lucide/gift.svg"); }
+.scene-destinations .spot-tree { --vdl-spot-icon: url("assets/icons/lucide/tree-pine.svg"); }
+.scene-destinations .spot:is(:hover, :focus-visible, :active) .spot-icon { background: #ffedc5; }
+@media (forced-colors: active) {
+  .scene-destinations .spot .spot-icon {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
 }

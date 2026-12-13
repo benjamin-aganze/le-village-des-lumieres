@@ -12,6 +12,7 @@
 | Inter | [Notice SIL OFL 1.1 et copyright](site/v2-integrated/assets/fonts/inter-OFL.txt) |
 | Instrument Serif | [Notice SIL OFL 1.1 et copyright](site/v2-integrated/assets/fonts/instrumentserif-OFL.txt) |
 | GSAP 3.13.0 | Copyright GreenSock / Webflow. Bibliothèque intégrée à l’expérience web, avec son en-tête original et sa [notice](site/v2-integrated/vendor/LICENSE-NOTICE.md). Sa [licence standard](https://gsap.com/community/standard-license/) s’applique |
+| Icônes des quatre destinations | [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0/icons), tracés d’origine `mail`, `snowflake`, `gift`, `tree-pine`. [Licence ISC et notice Feather](site/v2-integrated/assets/icons/lucide/LICENSE). Les SVG sont affichés à 20 px et teintés en CSS. |
 | Captures du README, de la galerie V5 et du manuel | Vues documentaires de l’expérience et exemples fictifs. Les captures saisonnières utilisent une simulation de la date. Les licences des éléments représentés et les notices des fontes restent applicables. |
 
 Les ressources tierces conservent leurs conditions individuelles. La présence d’une sortie générée ne constitue pas une garantie d’exclusivité.
