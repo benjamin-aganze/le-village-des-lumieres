@@ -1,3 +1,9 @@
+## 12 décembre 2026 · Boutons d’accueil et polissage V5
+
+La [V5 publique](https://le-village-des-lumieres.pages.dev/) sert le déploiement `f240ed47-7e6d-4a26-a8c4-94b7af0f41c6` issu du commit applicatif `1a537d0f868c230d44d9aea26188eb4fdc09b738`. Le paquet comporte 148 fichiers, règles Pages incluses. SHA-256 `e06b4e77f3afa73f66fc338ccd65cf9e3e38601263a523c9e0a253d20f5777cf`. Pour un retour arrière, la V5 précédente `50109770-cd1b-4246-9f2d-4c41555758d8` a été vérifiée sur le domaine public avant le téléversement. Le projet utilise Direct Upload et la synchronisation GitHub est indépendante.
+
+Le propriétaire a validé les deux accès sur mobile et ordinateur. **Passage des Échoppes** et **Studio des Lumières** déclenchent l’animation du gabarit au clic. Les cibles tactiles mesurent 44 px et le mouvement réduit ouvre directement la destination. Les quatre icônes Lucide et leurs licences restent présentes. Les 67 tests et les huit empreintes du moteur Réseau sont conformes. [Galerie actualisée](images/GALERIE_V5.md) · [Manuel 2.0](manuals/village/README.md)
+
 ## 12 décembre 2026 · Publication V5 et manuel officiel
 
 La V5 est en Production au déploiement `b44b87d4-08a1-446d-a47e-fa212e16dabf`. Le commit applicatif publié est `c9b7da86f869930535eef94362fe415084e7de40`, issu du checkpoint local `c09d326`. Le déploiement V4 `7fc57fd7-bacc-41ca-a822-4b9ca5d70533` est la cible de retour documentée. Le lot de vitrine rassemble les captures et le manuel 2.0. [Galerie](images/GALERIE_V5.md) · [Manuel](manuals/village/README.md)

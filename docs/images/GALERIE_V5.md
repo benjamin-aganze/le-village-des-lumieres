@@ -4,9 +4,9 @@ Les vues proviennent du paquet V5 qualifié ou de sa recette de publication. Les
 
 ## L’accueil et les maisons
 
-![Panorama à 1440 px et guirlande](v5/accueil-desktop.jpg)
+![Panorama à 1440 px, guirlande, destinations Lucide, Passage des Échoppes et Studio des Lumières](v5/accueil-desktop.jpg)
 
-[Accueil mobile](v5/accueil-mobile.jpg) · [Pont des Souhaits, vue historique](v5/pont.jpg)
+[Accueil mobile et boutons compacts](v5/accueil-mobile.jpg) · [Pont des Souhaits, vue historique](v5/pont.jpg)
 
 ![Cartes avec les décors de la Poste, de l’Atelier et du Chalet](v5/maisons.jpg)
 

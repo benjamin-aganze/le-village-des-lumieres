@@ -2,7 +2,7 @@
 
 ## Distribution V5
 
-Le paquet public de 143 fichiers conserve le lecteur historique et les célébrations automatiques. La copie de recette simule le calendrier et désactive le signal distant. Les commandes de distribution ci-dessous documentent le cycle historique. Utilisez la fabrication V5 pour reconstituer le paquet publié. [Fabrication V5](INSTALLATION.md) · [Captures en temps simulé](images/GALERIE_V5.md#les-fêtes-en-simulation-locale)
+Le paquet public de 148 fichiers conserve le lecteur historique et les célébrations automatiques. La copie de recette simule le calendrier et désactive le signal distant. Les commandes de distribution ci-dessous documentent le cycle historique. Utilisez la fabrication V5 pour reconstituer le paquet publié. [Fabrication V5](INSTALLATION.md) · [Captures en temps simulé](images/GALERIE_V5.md#les-fêtes-en-simulation-locale)
 
 Le Village officiel peut recevoir un signal de célébration pendant une visite. Noël fait apparaître un cadeau lumineux et six vœux sur la piste 04 *Mobile et contrôle partout* (35 s). Pour le Nouvel An, une comète dessine un cadran, 2027 apparaît au centre et 27 salves accompagnent la piste 03 *Jingling Sleigh Bells* (45 s). La bannière et ses comptes à rebours suivent America/Toronto. Les spectacles automatiques existants gardent leur horloge locale du navigateur. [Jouer au Village](https://le-village-des-lumieres.pages.dev/).
 

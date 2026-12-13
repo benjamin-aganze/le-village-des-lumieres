@@ -28,13 +28,13 @@ Conception du Village · **Benjamin Aganze M.**
 Une lettre confiée à Mira, un éclat de givre façonné chez Éloi, puis un cadeau assemblé chez Alba. Ces trois gestes vous mènent au Grand Sapin. Le Village propose douze activités historiques et quatre jeux V5, avec des chemins courts pour jouer ou créer dès l’accueil.
 
 1. **Suivre l’histoire.** Choisissez **Commencer l’aventure** ou le repère de la Poste. Une porte encore fermée indique le geste qui lui manque. Les quêtes s’enchaînent de la Poste au Sapin.
-2. **Jouer dès maintenant.** Sous le bandeau, ouvrez **Passage des Échoppes · Le Réseau des Lumières**. Dans le Passage, vous pouvez rejoindre la Table ou choisir l’un des trois autres jeux.
+2. **Jouer dès maintenant.** Sous le bandeau, ouvrez **Passage des Échoppes**. Dans le Passage, vous pouvez rejoindre la Table ou choisir l’un des trois autres jeux.
 3. **Créer dès maintenant.** **Studio des Lumières**, sous le Passage, ouvre une édition. Pour le Studio des souhaits et le Grand Atelier, suivez l’histoire jusqu’au Sapin.
 4. **Se repérer.** Le panorama associe un repère à chaque maison et une étoile au Sapin. Les boutons sous la scène offrent les mêmes destinations. Le **Carnet** rassemble le chemin, les découvertes et les créations.
 
 ![L’accueil du Village avec la guirlande et le panorama](../../images/v5/accueil-desktop.jpg)
 
-*Figure 1. Après la lanterne, les repères restent utilisables au clavier et au toucher. Le Village ne demande aucun compte visiteur.*
+*Figure 1. Sous le panorama, enveloppe, flocon, cadeau et sapin signalent les destinations. Le Passage et le Studio sont accessibles au clavier et au toucher.*
 
 <a id="maisons"></a>
 ## 02 · La Poste, l’Atelier et le Chalet
@@ -79,7 +79,7 @@ Le **Passage des Échoppes** ouvre également les quatre jeux V5. Chaque jeu a s
 <a id="reseau"></a>
 ## 04 · Le Réseau des Lumières
 
-Depuis l’accueil, ouvrez **Passage des Échoppes · Le Réseau des Lumières**, puis **Prendre place à l’établi**. Le but est d’alimenter les fenêtres demandées sans surcharger les conduits, les sources ou les relais.
+Depuis l’accueil, ouvrez **Passage des Échoppes**, puis **Prendre place à l’établi**. Le but est d’alimenter les fenêtres demandées sans surcharger les conduits, les sources ou les relais.
 
 - **Lire le plan.** Choisissez un lieu dans **Inspecter un lieu**. Les boutons de vannes offrent la même commande sans passer par le dessin. Les conduits actifs changent l’état du réseau.
 - **Essayer.** Ouvrez une vanne au départ de la source et observez la fenêtre ou l’état du relais. Une vanne ouverte peut rester sans débit si rien ne l’alimente. En cas de surcharge, relisez le message puis fermez une branche ou créez un autre chemin.

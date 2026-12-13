@@ -13,6 +13,10 @@ Le paquet complet conserve le noyau historique et superpose les modules V5 depui
 | Portefeuille IndexedDB | `portefeuille.mjs` conserve jusqu’à vingt projets, avec contrôle de révision. Les photos restent en mémoire pendant l’édition. Le stockage du Grand Atelier et la progression historique restent distincts. |
 | Living Chromatic Technology | `v5/design-system/chromatic.mjs` et les CSS V5 composent les champs animés derrière les textes et contrôles. Les photographies ont leur propre zone. Les replis JPEG proviennent des mêmes images. |
 
+### Encre des commandes animées
+
+Les reflets, ombres et animations décoratives ne doivent jamais interrompre la visibilité du texte ou des icônes d’un composant interactif. La surface, le décor lumineux, l’encre opaque et le focus restent des couches distinctes. Qualifier les boutons pendant plusieurs cycles complets, au repos puis au survol, au focus, à la pression et à la reprise. Vérifier aussi le rendu statique en mouvement réduit. Effectuer toute manipulation de diagnostic ou de contraste sur un passage séparé de la captation de réception.
+
 Le tableau qui suit documente le noyau historique conservé. [Fabrication du paquet statique](INSTALLATION.md) · [Manuel](manuals/village/README.md)
 
 `site/index.html` est le point d’entrée. Le serveur de développement expose le contenu de `site/`. Les chemins relatifs, l’affichage mobile et l’ordre de chargement des bundles reprennent l’édition du 20 novembre 2026.

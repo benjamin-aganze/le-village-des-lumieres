@@ -6,7 +6,7 @@ Une nuit d’hiver à traverser. Un souhait à confier à Mira, un éclat à fa�
 
 [Entrer dans le Village](https://le-village-des-lumieres.pages.dev/) · [Manuel officiel PDF](docs/manuals/village/MANUEL_VILLAGE.pdf) · [Galerie V5](docs/images/GALERIE_V5.md)
 
-![Le village en hiver, éclairé sous sa guirlande](docs/images/v5/accueil-desktop.jpg)
+![Village en hiver, guirlande, destinations et accès au Passage et au Studio](docs/images/v5/accueil-desktop.jpg)
 
 ## Seize expériences, trois maisons
 
